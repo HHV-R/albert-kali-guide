@@ -1,1 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أساسيات التحكم في الملفات ونظام كالي لينكس - Albert Gonzalez</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Tahoma", "Arial", sans-serif;
+    }
 
+    body {
+      background: #030b08;
+      color: #d7fff0;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(0,255,120,0.08), transparent 35%),
+        linear-gradient(rgba(0,255,120,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,120,0.03) 1px, transparent 1px);
+      background-size: auto, 40px 40px, 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+      position: relative;
+      z-index: 1;
+      padding: 30px 0 60px;
+    }
+
+    .hero {
+      border: 1px solid rgba(0,255,140,0.25);
+      background: rgba(0, 20, 10, 0.7);
+      box-shadow: 0 0 25px rgba(0,255,120,0.08);
+      border-radius: 22px;
+      padding: 35px 22px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .glitch {
+      font-size: clamp(34px, 7vw, 78px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #35ff83;
+      text-shadow:
+        0 0 5px #35ff83,
+        0 0 14px rgba(53,255,131,0.7),
+        0 0 30px rgba(53,255,131,0.25);
+      margin-bottom: 18px;
+    }
+
+    .name-box {
+      display: inline-block;
+      padding: 12px 26px;
+      border: 1px solid rgba(0,255,120,0.35);
+      border-radius: 14px;
+      color: #8fffd0;
+      margin-bottom: 18px;
+      font-size: 26px;
+      font-weight: bold;
+      box-shadow: inset 0 0 18px rgba(0,255,120,0.08);
+    }
+
+    .subtitle-ar {
+      font-size: clamp(20px, 3vw, 34px);
+      color: #d5fff2;
+      margin-bottom: 10px;
+    }
+
+    .subtitle-en {
+      font-size: clamp(14px, 2vw, 22px);
+      color: #61f7a9;
+      letter-spacing: 2px;
+    }
+
+    .top-bar {
+      margin: 28px 0
