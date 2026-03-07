@@ -3,34 +3,24 @@
 
 <head>
 <meta charset="UTF-8">
-<title>Kali Linux Elite Academy</title>
+<title>Kali Linux Elite Academy - الأسطورة</title>
 <style>
-body{
-background:#0a0a0a;
-color:#00ff9c;
-font-family:monospace;
-margin:0;
-}
-header{
-background:black;
-text-align:center;
-padding:25px;
-border-bottom:2px solid #00ff9c;
-}
-h1{margin:0;font-size:34px;}
+body{background:#0a0a0a;color:#00ff9c;font-family:monospace;margin:0;}
+header{background:black;text-align:center;padding:25px;border-bottom:2px solid #00ff9c;}
+h1{margin:0;font-size:36px;}
 nav{background:#111;text-align:center;padding:10px;}
-nav button{
-background:#00ff9c;border:none;padding:10px 15px;margin:4px;cursor:pointer;font-weight:bold;
-}
-section{display:none;padding:40px;max-width:1100px;margin:auto;}
+nav button{background:#00ff9c;border:none;padding:10px 18px;margin:4px;cursor:pointer;font-weight:bold;}
+section{display:none;padding:30px;max-width:1200px;margin:auto;}
 .active{display:block;}
 .card{background:#111;padding:25px;margin:20px 0;border:1px solid #00ff9c22;}
 h2{color:#00ff9c;}
-#terminal{background:black;height:250px;overflow:auto;padding:10px;margin-bottom:10px;}
+#terminal{background:black;height:300px;overflow:auto;padding:10px;margin-bottom:10px;}
 #cmd{width:100%;background:black;border:none;color:#00ff9c;padding:10px;font-family:monospace;}
 #certCanvas{border:1px solid #00ff9c;margin-top:10px;}
-input{padding:10px;font-family:monospace;}
+input, button{padding:10px;font-family:monospace;margin:4px;}
 footer{text-align:center;background:black;padding:20px;margin-top:40px;}
+.challenge{background:#111;padding:10px;margin:10px 0;border:1px solid #00ff9c44;}
+.completed{color:#0f0;font-weight:bold;}
 </style>
 </head>
 
@@ -38,7 +28,7 @@ footer{text-align:center;background:black;padding:20px;margin-top:40px;}
 
 <header>
 <h1>ALBERT GONZALEZ</h1>
-<p>Kali Linux Elite Academy</p>
+<p>Kali Linux Elite Academy - النسخة الأسطورية</p>
 </header>
 
 <nav>
@@ -49,7 +39,8 @@ footer{text-align:center;background:black;padding:20px;margin-top:40px;}
 <button onclick="openPage('security')">الأمن السيبراني</button>
 <button onclick="openPage('tools')">أدوات كالي</button>
 <button onclick="openPage('terminalPage')">Terminal</button>
-<button onclick="openPage('exam')">اختبار</button>
+<button onclick="openPage('lab')">مختبر التدريب</button>
+<button onclick="openPage('exam')">اختبارات</button>
 <button onclick="openPage('certificate')">الشهادة</button>
 <button onclick="openPage('ai')">مساعد AI</button>
 <button onclick="channel()">القناة</button>
@@ -58,11 +49,10 @@ footer{text-align:center;background:black;padding:20px;margin-top:40px;}
 <!-- الرئيسية -->
 <section id="start" class="active">
 <div class="card">
-<h2>مرحبا بك في منصة Kali Linux الاحترافية</h2>
-<p>
-هذه المنصة مصممة لتعليم الأمن السيبراني من الصفر حتى الاحتراف.<br>
-المسار الكامل: Linux → Networking → Programming → Security → Kali Tools
-</p>
+<h2>مرحبا بك في Kali Linux Elite Academy - النسخة الأسطورية</h2>
+<p>منصة احترافية لتعليم الأمن السيبراني من الصفر حتى الاحتراف.<br>
+المسار الكامل: Linux → Networking → Programming → Security → Kali Tools</p>
+<p>ابدأ بالدروس، وابدأ التدريب، وأكمل الاختبارات لتحصل على شهادتك!</p>
 </div>
 </section>
 
@@ -72,13 +62,13 @@ footer{text-align:center;background:black;padding:20px;margin-top:40px;}
 <h2>أساسيات Linux</h2>
 <p>لينكس هو أساس Kali Linux. أهم الأوامر:</p>
 <pre>
-ls
-cd
-pwd
-mkdir
-rm
-sudo
-apt install
+ls       : عرض الملفات
+cd       : الدخول لمجلد
+pwd      : معرفة المسار الحالي
+mkdir    : إنشاء مجلد
+rm       : حذف ملف
+sudo     : تنفيذ الأمر بصلاحيات المدير
+apt install : تثبيت برامج
 </pre>
 </div>
 </section>
@@ -87,12 +77,13 @@ apt install
 <section id="network">
 <div class="card">
 <h2>الشبكات</h2>
-<p>لفهم أدوات الاختراق يجب فهم الشبكات.</p>
+<p>لفهم أدوات الاختراق يجب فهم الشبكات:</p>
 <ul>
 <li>IP Address</li>
 <li>Ports</li>
 <li>TCP / UDP</li>
 <li>DNS</li>
+<li>OSI Model</li>
 </ul>
 <p>أمثلة منافذ: 80 → HTTP, 443 → HTTPS, 22 → SSH</p>
 </div>
@@ -102,7 +93,8 @@ apt install
 <section id="programming">
 <div class="card">
 <h2>البرمجة</h2>
-<p>أفضل لغات الأمن السيبراني: Python, Bash, JavaScript</p>
+<p>أفضل لغات الأمن السيبراني:</p>
+<ul><li>Python</li><li>Bash</li><li>JavaScript</li></ul>
 <pre>
 # مثال Python
 print("Hello Security")
@@ -141,16 +133,36 @@ print("Hello Security")
 <!-- Terminal -->
 <section id="terminalPage">
 <div class="card">
-<h2>Terminal التدريب</h2>
+<h2>Terminal تفاعلي</h2>
 <div id="terminal"></div>
 <input id="cmd" placeholder="اكتب أمر مثل help">
+</div>
+</section>
+
+<!-- Lab -->
+<section id="lab">
+<div class="card">
+<h2>مختبر التدريب</h2>
+<p>تحديات CTF للتدريب على الاختراق:</p>
+<div class="challenge">
+<span>1. اكتشف عنوان IP للجهاز الهدف.</span>
+<button onclick="completeChallenge(this)">تم</button>
+</div>
+<div class="challenge">
+<span>2. استخدم nmap لمسح الشبكة.</span>
+<button onclick="completeChallenge(this)">تم</button>
+</div>
+<div class="challenge">
+<span>3. تحليل حزمة شبكة باستخدام Wireshark.</span>
+<button onclick="completeChallenge(this)">تم</button>
+</div>
 </div>
 </section>
 
 <!-- Exam -->
 <section id="exam">
 <div class="card">
-<h2>اختبار المعرفة</h2>
+<h2>اختبارات المعرفة</h2>
 <button onclick="startExam()">ابدأ الاختبار</button>
 <p id="examBox"></p>
 </div>
@@ -183,13 +195,11 @@ print("Hello Security")
 </footer>
 
 <script>
-// التنقل بين الأقسام
+// Navigation
 function openPage(id){
 document.querySelectorAll("section").forEach(s=>s.classList.remove("active"))
 document.getElementById(id).classList.add("active")
 }
-
-// رابط القناة
 function channel(){ window.open("https://t.me/KaliLinux_Arabic") }
 
 // Terminal
@@ -209,11 +219,20 @@ else log("command not found")
 cmd.value=""
 }
 })
-log("Kali Training Terminal"); log("type help");
+log("Kali Training Terminal")
+log("type help")
+
+// Challenges
+function completeChallenge(btn){
+btn.previousElementSibling.classList.add("completed")
+btn.disabled=true
+btn.innerText="تم ✔"
+}
 
 // Exam
 function startExam(){
-document.getElementById("examBox").innerHTML="سؤال: ما وظيفة Nmap ؟ <br><br>فحص الشبكات واكتشاف الأجهزة."
+document.getElementById("examBox").innerHTML=
+"سؤال: ما وظيفة Nmap ؟ <br><br>فحص الشبكات واكتشاف الأجهزة."
 }
 
 // Certificate
@@ -239,10 +258,9 @@ link.click()
 // AI Placeholder
 async function askAI(){
 let q=document.getElementById("aiQuestion").value
-// هذه مجرد واجهة، تحتاج API Key للتكامل الحقيقي
-document.getElementById("aiAnswer").innerText="جواب تلقائي على السؤال: '"+q+"' (تحتاج OpenAI API لتعمل فعلياً)"
+document.getElementById("aiAnswer").innerText=
+"جواب تلقائي على السؤال: '"+q+"' (لتشغيل AI حقيقي تحتاج OpenAI API)"
 }
 </script>
-
 </body>
 </html>
