@@ -1,96 +1,94 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
+
 <meta charset="UTF-8">
-<title>Kali Linux Beginner Guide</title>
+<title>Kali Linux Cyber Platform</title>
 
 <style>
 
 body{
-background:#0a0a0a;
-color:#e6e6e6;
-font-family:Tahoma;
+background:#020202;
+color:#00ff9c;
+font-family:monospace;
 margin:0;
-line-height:1.9;
 }
 
 header{
-background:#000;
-padding:30px;
+background:black;
+padding:20px;
 text-align:center;
 border-bottom:2px solid #00ff9c;
 }
 
-header h1{
-color:#00ff9c;
-font-size:40px;
+h1{
 margin:0;
-}
-
-header p{
-color:#bbb;
+font-size:34px;
 }
 
 nav{
-background:#050505;
-padding:15px;
+background:#0a0a0a;
+padding:10px;
 text-align:center;
-border-bottom:1px solid #222;
 }
 
-nav a{
-color:#00ff9c;
-margin:10px;
-text-decoration:none;
+nav button{
+background:#00ff9c;
+border:none;
+padding:10px 20px;
+margin:5px;
+cursor:pointer;
 font-weight:bold;
 }
 
 section{
-padding:40px;
-max-width:1100px;
-margin:auto;
+display:none;
+padding:30px;
 }
 
-h2{
-color:#00ff9c;
-border-right:4px solid #00ff9c;
-padding-right:10px;
+.active{
+display:block;
 }
 
 .card{
 background:#111;
-padding:25px;
+padding:20px;
 margin:20px 0;
-border-radius:8px;
-border:1px solid #1a1a1a;
+border:1px solid #00ff9c33;
 }
 
-code{
-background:#000;
-padding:5px 10px;
+#terminal{
+background:black;
+height:400px;
+overflow:auto;
+padding:15px;
+}
+
+#input{
+width:100%;
+background:black;
 color:#00ff9c;
+border:none;
+outline:none;
+font-family:monospace;
+font-size:16px;
 }
 
 footer{
-background:#000;
+background:black;
 text-align:center;
-padding:25px;
+padding:20px;
 margin-top:40px;
-border-top:2px solid #00ff9c;
 }
 
-.button{
-display:inline-block;
-padding:12px 25px;
-background:#00ff9c;
-color:#000;
-font-weight:bold;
-text-decoration:none;
-border-radius:5px;
-margin-top:15px;
+.tool{
+padding:10px;
+border-bottom:1px solid #222;
 }
 
 </style>
+
 </head>
 
 <body>
@@ -99,278 +97,54 @@ margin-top:15px;
 
 <h1>ALBERT GONZALEZ</h1>
 
-<p>
-دليل المبتدئين للاحتراف في Kali Linux
-</p>
+<p>Kali Linux Learning Platform</p>
 
 </header>
 
 <nav>
 
-<a href="#linux">لينكس</a>
-<a href="#network">الشبكات</a>
-<a href="#programming">البرمجة</a>
-<a href="#security">أمن المعلومات</a>
-<a href="#tools">أدوات كالي</a>
-<a href="#training">التدريب</a>
+<button onclick="openPage('home')">الرئيسية</button>
+
+<button onclick="openPage('terminalPage')">Terminal</button>
+
+<button onclick="openPage('tools')">أدوات Kali</button>
+
+<button onclick="openPage('learning')">التعلم</button>
+
+<button onclick="openPage('lab')">مختبر التدريب</button>
+
+<button onclick="channel()">القناة</button>
 
 </nav>
 
-<section>
-
-<h2>
-🔐 ماذا يحتاج المبتدئ في Kali Linux ليصبح محترفاً؟
-</h2>
+<section id="home" class="active">
 
 <div class="card">
 
-كثير من المبتدئين يعتقدون أن تثبيت Kali Linux يعني أنه أصبح هاكر أو محترف في الأمن السيبراني.
+🔐 هذه منصة تعليمية لمحاكاة بيئة Kali Linux.
 
-لكن الحقيقة أن Kali Linux مجرد نظام يحتوي أدوات.
+تعلم:
 
-الاحتراف الحقيقي يعتمد على أربع ركائز أساسية:
+• Linux  
+• Networking  
+• Programming  
+• Cyber Security  
 
-• فهم نظام لينكس  
-• فهم الشبكات  
-• تعلم البرمجة  
-• دراسة أمن المعلومات  
-
-بدون هذه الأساسيات لن تستطيع فهم أدوات Kali Linux.
+ابدأ باستخدام التيرمنال أو استكشف الأدوات.
 
 </div>
 
 </section>
 
-<section id="linux">
-
-<h2>🐧 أولاً: تعلم أساسيات نظام لينكس</h2>
+<section id="terminalPage">
 
 <div class="card">
 
-لينكس هو النظام الذي يعمل عليه Kali Linux.
+<h3>Terminal</h3>
 
-لذلك يجب فهم كيفية استخدام التيرمنال وإدارة النظام.
+<div id="terminal"></div>
 
-أهم الأوامر التي يجب أن يعرفها المبتدئ:
-
-<br><br>
-
-عرض الملفات
-
-<br>
-
-<code>ls</code>
-
-<br><br>
-
-الدخول إلى مجلد
-
-<br>
-
-<code>cd folder</code>
-
-<br><br>
-
-معرفة مكانك داخل النظام
-
-<br>
-
-<code>pwd</code>
-
-<br><br>
-
-إنشاء مجلد
-
-<br>
-
-<code>mkdir folder</code>
-
-<br><br>
-
-حذف ملف
-
-<br>
-
-<code>rm file</code>
-
-<br><br>
-
-تشغيل أمر بصلاحيات المدير
-
-<br>
-
-<code>sudo command</code>
-
-<br><br>
-
-المبتدئ يجب أن يتعلم أيضاً:
-
-• إدارة المستخدمين  
-• إدارة الصلاحيات  
-• إدارة الحزم عبر apt  
-• التعامل مع الخدمات  
-
-مثال تثبيت برنامج:
-
-<br><br>
-
-<code>sudo apt install nmap</code>
-
-</div>
-
-</section>
-
-<section id="network">
-
-<h2>🌐 ثانياً: فهم الشبكات Networking</h2>
-
-<div class="card">
-
-بدون فهم الشبكات لن تفهم أغلب أدوات Kali.
-
-يجب تعلم المفاهيم التالية:
-
-<br><br>
-
-IP Address
-
-هو العنوان الخاص بكل جهاز داخل الشبكة.
-
-مثال:
-
-<br>
-
-192.168.1.1
-
-<br><br>
-
-Ports
-
-كل خدمة في الجهاز تعمل عبر منفذ.
-
-مثال:
-
-80 → مواقع الويب  
-21 → FTP  
-22 → SSH  
-
-<br><br>
-
-TCP / UDP
-
-بروتوكولات نقل البيانات عبر الشبكة.
-
-<br><br>
-
-DNS
-
-النظام الذي يحول اسم الموقع إلى IP.
-
-مثال:
-
-google.com → 142.250.190.78
-
-<br><br>
-
-OSI Model
-
-نموذج يشرح كيفية انتقال البيانات عبر الشبكة ويتكون من 7 طبقات.
-
-</div>
-
-</section>
-
-<section id="programming">
-
-<h2>💻 ثالثاً: تعلم البرمجة</h2>
-
-<div class="card">
-
-المحترف لا يعتمد فقط على الأدوات.
-
-بل يستطيع كتابة أدواته الخاصة.
-
-أفضل لغات للمبتدئين في مجال الأمن:
-
-<br><br>
-
-Python
-
-تستخدم لكتابة أدوات الاختراق وتحليل البيانات.
-
-مثال بسيط:
-
-<br><br>
-
-<code>
-
-print("Hello Hacker")
-
-</code>
-
-<br><br>
-
-Bash
-
-لغة سكربت تعمل داخل لينكس لتشغيل الأوامر تلقائياً.
-
-<br><br>
-
-JavaScript
-
-مهمة لفهم ثغرات مواقع الويب مثل XSS.
-
-</div>
-
-</section>
-
-<section id="security">
-
-<h2>🛡️ رابعاً: فهم أمن المعلومات</h2>
-
-<div class="card">
-
-الأمن السيبراني يعتمد على فهم كيفية عمل الهجمات.
-
-يجب دراسة مفاهيم مثل:
-
-<br><br>
-
-Vulnerabilities
-
-نقاط ضعف في النظام يمكن استغلالها.
-
-<br><br>
-
-Exploits
-
-كود يستخدم لاستغلال الثغرة.
-
-<br><br>
-
-Privilege Escalation
-
-رفع الصلاحيات داخل النظام بعد اختراقه.
-
-<br><br>
-
-Web Security
-
-أمن مواقع الويب.
-
-<br><br>
-
-ومن أهم المراجع:
-
-OWASP Top 10
-
-وهي قائمة بأشهر ثغرات مواقع الويب.
-
-مثل:
-
-SQL Injection  
-XSS  
-Broken Authentication
+<input id="input" placeholder="اكتب أمر هنا">
 
 </div>
 
@@ -378,95 +152,91 @@ Broken Authentication
 
 <section id="tools">
 
-<h2>🧰 أدوات Kali Linux</h2>
-
 <div class="card">
 
-أهم الأدوات التي يجب أن يتعلمها المبتدئ:
+<h3>أهم أدوات Kali Linux</h3>
 
-<br><br>
+<div class="tool">Nmap - فحص الشبكات</div>
 
-Nmap
+<div class="tool">Wireshark - تحليل الشبكة</div>
 
-لفحص الشبكات واكتشاف الأجهزة.
+<div class="tool">Metasploit - اختبار الثغرات</div>
 
-<br><br>
+<div class="tool">Burp Suite - اختبار مواقع الويب</div>
 
-Metasploit
+<div class="tool">Hydra - اختبار كلمات المرور</div>
 
-إطار عمل لاستغلال الثغرات.
+<div class="tool">John The Ripper - تحليل كلمات المرور</div>
 
-<br><br>
-
-Burp Suite
-
-لاختبار أمان مواقع الويب.
-
-<br><br>
-
-Wireshark
-
-تحليل حركة الشبكة.
-
-<br><br>
-
-Hydra
-
-تخمين كلمات المرور.
-
-<br><br>
-
-لكن الأهم هو فهم كيف تعمل الأداة وليس فقط حفظ الأوامر.
+<div class="tool">Aircrack-ng - اختبار WiFi</div>
 
 </div>
 
 </section>
 
-<section id="training">
-
-<h2>🎯 التدريب العملي</h2>
+<section id="learning">
 
 <div class="card">
 
-أفضل طريقة للتعلم هي الممارسة العملية.
+<h3>Linux</h3>
 
-يمكنك التدريب عبر منصات مثل:
+أوامر أساسية:
 
-<br><br>
+ls  
+cd  
+pwd  
+mkdir  
+rm  
+sudo
 
-TryHackMe
+</div>
 
-<br>
+<div class="card">
 
-Hack The Box
+<h3>Networking</h3>
 
-<br>
+IP Address  
+TCP / UDP  
+DNS  
+Ports  
+OSI Model
 
-PortSwigger Labs
+</div>
 
-<br><br>
+<div class="card">
 
-هذه المنصات توفر مختبرات حقيقية لتعلم الاختراق الأخلاقي.
+<h3>Programming</h3>
+
+Python  
+Bash  
+JavaScript
+
+</div>
+
+<div class="card">
+
+<h3>Cyber Security</h3>
+
+Vulnerabilities  
+Exploits  
+Privilege Escalation  
+OWASP Top 10
 
 </div>
 
 </section>
 
-<section>
-
-<h2>📢 قناتنا التعليمية</h2>
+<section id="lab">
 
 <div class="card">
 
-لمزيد من الشروحات حول Kali Linux والأمن السيبراني تابع قناتنا:
+<h3>مختبر التدريب</h3>
 
-<br><br>
+اختبار معرفتك:
 
-<a class="button" href="https://t.me/KaliLinux_Arabic">
+<button onclick="quiz()">ابدأ الاختبار</button>
 
-Telegram Channel
-
-</a>
+<p id="quiz"></p>
 
 </div>
 
@@ -474,9 +244,136 @@ Telegram Channel
 
 <footer>
 
-© Cyber Security Guide
+<button onclick="channel()">Telegram Channel</button>
 
 </footer>
+
+<script>
+
+function openPage(id){
+
+document.querySelectorAll("section").forEach(s=>{
+
+s.classList.remove("active")
+
+})
+
+document.getElementById(id).classList.add("active")
+
+}
+
+function channel(){
+
+window.open("https://t.me/KaliLinux_Arabic")
+
+}
+
+const terminal=document.getElementById("terminal")
+const input=document.getElementById("input")
+
+function print(text){
+
+terminal.innerHTML+=text+"<br>"
+terminal.scrollTop=terminal.scrollHeight
+
+}
+
+input.addEventListener("keydown",function(e){
+
+if(e.key==="Enter"){
+
+let cmd=input.value
+
+print("> "+cmd)
+
+command(cmd)
+
+input.value=""
+
+}
+
+})
+
+function command(cmd){
+
+switch(cmd){
+
+case "help":
+
+print("commands: help tools linux network whoami clear")
+
+break
+
+case "whoami":
+
+print("kali_student")
+
+break
+
+case "tools":
+
+print("Nmap / Metasploit / BurpSuite / Wireshark")
+
+break
+
+case "linux":
+
+print("Linux commands: ls cd pwd sudo")
+
+break
+
+case "network":
+
+print("IP / TCP / UDP / DNS / Ports")
+
+break
+
+case "nmap":
+
+print("Nmap is a network scanner used in security testing.")
+
+break
+
+case "clear":
+
+terminal.innerHTML=""
+
+break
+
+default:
+
+print("command not found")
+
+}
+
+}
+
+function quiz(){
+
+let q=document.getElementById("quiz")
+
+q.innerHTML="ما هو المنفذ الافتراضي للويب؟<br><br>"
+
+let b1=document.createElement("button")
+b1.innerText="80"
+
+b1.onclick=function(){q.innerHTML="✔ صحيح"}
+
+let b2=document.createElement("button")
+b2.innerText="21"
+
+b2.onclick=function(){q.innerHTML="✖ خطأ"}
+
+q.appendChild(b1)
+q.appendChild(document.createElement("br"))
+q.appendChild(b2)
+
+}
+
+print("Kali Linux Terminal Simulation")
+print("type help")
+
+</script>
 
 </body>
 </html>
