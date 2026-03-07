@@ -1,179 +1,165 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kali Linux Mega Guide V10 | Albert Gonzalez</title>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Tajawal:wght@300;500;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <style>
-    :root {
-      --kali-blue: #2c89ff; --neon: #00ff41; --bg: #030506;
-      --panel: #0a0c10; --border: #1a1d23; --text: #d1d5db;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: 'Tajawal', sans-serif; overflow-x: hidden; }
-    .mono { font-family: 'Share Tech Mono', monospace; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة كالي لينكس الشاملة V11 | Albert Gonzalez</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Tajawal:wght@300;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --kali-blue: #2c89ff; --neon-green: #00ff41; --bg-dark: #030506;
+            --panel: #0a0c10; --border: #1a1d23; --text: #d1d5db; --warn: #ff3e3e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { background: var(--bg-dark); color: var(--text); font-family: 'Tajawal', sans-serif; overflow-x: hidden; }
+        .mono { font-family: 'Share Tech Mono', monospace; }
 
-    /* Matrix Rain Overlay */
-    #matrix { position: fixed; inset: 0; z-index: -1; opacity: 0.1; pointer-events: none; }
+        /* Matrix Overlay */
+        #matrix { position: fixed; inset: 0; z-index: -1; opacity: 0.08; pointer-events: none; }
 
-    /* Sidebar System */
-    .layout { display: flex; min-height: 100vh; }
-    .sidebar {
-      width: 300px; background: var(--panel); border-left: 1px solid var(--border);
-      position: sticky; top: 0; height: 100vh; padding: 25px; display: flex; flex-direction: column;
-    }
-    .brand { text-align: center; margin-bottom: 40px; }
-    .brand h1 { color: var(--kali-blue); font-size: 32px; letter-spacing: 2px; }
+        /* Layout */
+        .app-container { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+        
+        /* Sidebar */
+        .sidebar {
+            background: var(--panel); border-left: 1px solid var(--border);
+            position: sticky; top: 0; height: 100vh; padding: 20px; overflow-y: auto;
+        }
+        .brand { text-align: center; margin-bottom: 30px; border-bottom: 2px solid var(--kali-blue); padding-bottom: 15px; }
+        .brand h1 { color: var(--kali-blue); font-size: 28px; letter-spacing: 2px; }
 
-    /* Navigation Buttons */
-    .nav-btn {
-      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
-      color: #9ca3af; padding: 15px; margin-bottom: 10px; border-radius: 12px;
-      cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 12px;
-      text-decoration: none; font-size: 14px;
-    }
-    .nav-btn:hover, .nav-btn.active { 
-      background: rgba(44, 137, 255, 0.1); border-color: var(--kali-blue); color: #fff;
-      transform: translateX(-5px);
-    }
+        .nav-link {
+            display: block; padding: 12px 15px; margin-bottom: 8px; background: rgba(255,255,255,0.02);
+            border: 1px solid transparent; color: #9ca3af; text-decoration: none; border-radius: 8px;
+            transition: 0.3s; font-size: 13px; cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active { background: rgba(44, 137, 255, 0.1); border-color: var(--kali-blue); color: #fff; }
 
-    /* Main Content */
-    .main { flex: 1; padding: 40px; max-width: 1200px; margin: 0 auto; }
-    .hero {
-      background: linear-gradient(135deg, #0d1117 0%, #05070a 100%);
-      padding: 50px; border-radius: 24px; border: 1px solid var(--border);
-      margin-bottom: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-    }
+        /* Content Area */
+        .main-stage { padding: 40px; max-width: 1100px; margin: 0 auto; }
+        .section { display: none; animation: slideUp 0.5s ease forwards; }
+        .section.active { display: block; }
 
-    /* Professional Content Cards */
-    .content-section { display: none; animation: fadeIn 0.5s ease; }
-    .content-section.active { display: block; }
-    
-    .cyber-card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 20px; padding: 35px; margin-bottom: 30px;
-    }
-    .cyber-card h2 { color: var(--kali-blue); margin-bottom: 25px; border-right: 5px solid var(--kali-blue); padding-right: 15px; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Multi-Terminal Display */
-    .terminal-window {
-      background: #000; border-radius: 12px; border: 1px solid #222;
-      overflow: hidden; margin: 25px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-    }
-    .term-bar { background: #161b22; padding: 12px 20px; display: flex; justify-content: space-between; }
-    .term-body { padding: 25px; color: var(--neon); font-size: 14px; line-height: 1.6; direction: ltr; text-align: left; }
-    
-    /* Tables for Data */
-    .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    .data-table th, .data-table td { padding: 18px; border: 1px solid #1f2937; text-align: right; }
-    .data-table th { background: rgba(44, 137, 255, 0.1); color: var(--kali-blue); }
+        /* Info Cards */
+        .cyber-card {
+            background: var(--panel); border: 1px solid var(--border);
+            border-radius: 15px; padding: 30px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .cyber-card h2 { color: var(--kali-blue); margin-bottom: 20px; border-right: 4px solid var(--kali-blue); padding-right: 15px; }
+        .cyber-card h3 { color: var(--neon-green); margin: 20px 0 10px; }
 
-    /* Telegram Professional Box */
-    .tg-box {
-      background: rgba(36, 161, 222, 0.1); border: 1px dashed #24A1DE;
-      padding: 20px; border-radius: 16px; margin-top: auto; text-align: center;
-    }
-    .tg-btn {
-      display: block; background: #24A1DE; color: white !important;
-      padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; margin-top: 10px;
-    }
+        /* Terminal Display */
+        .terminal {
+            background: #000; border-radius: 10px; border: 1px solid #222; margin: 15px 0; overflow: hidden;
+        }
+        .term-header { background: #161b22; padding: 10px 15px; font-size: 12px; color: #555; display: flex; justify-content: space-between; }
+        .term-body { padding: 20px; color: var(--neon-green); font-size: 14px; direction: ltr; text-align: left; line-height: 1.6; }
 
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
+        /* Badge Colors */
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 5px; font-size: 11px; margin-left: 5px; font-weight: bold; }
+        .b-danger { background: rgba(255, 62, 62, 0.1); color: #ff3e3e; border: 1px solid #ff3e3e; }
+        .b-info { background: rgba(44, 137, 255, 0.1); color: #2c89ff; border: 1px solid #2c89ff; }
+
+        /* Footer Telegram */
+        .tg-footer {
+            background: linear-gradient(45deg, #24A1DE, #2c89ff);
+            padding: 20px; border-radius: 12px; text-align: center; margin-top: 40px;
+        }
+        .tg-footer a { color: white; text-decoration: none; font-weight: 800; font-size: 18px; }
+    </style>
 </head>
 <body>
 
 <canvas id="matrix"></canvas>
 
-<div class="layout">
-  <aside class="sidebar">
-    <div class="brand">
-      <h1 class="mono">KALI V10</h1>
-      <p style="color: var(--kali-blue); font-size: 10px;">ALBERT GONZALEZ ACADEMY</p>
-    </div>
-    
-    <nav>
-      <div class="nav-btn active" onclick="show('home')"><i class="fas fa-home"></i> الواجهة الرئيسية</div>
-      <div class="nav-btn" onclick="show('basics')"><i class="fas fa-terminal"></i> الأساسيات (من الصفر)</div>
-      <div class="nav-btn" onclick="show('tools')"><i class="fas fa-tools"></i> أدوات الاختراق</div>
-      <div class="nav-btn" onclick="show('web')"><i class="fas fa-globe"></i> ثغرات الويب</div>
-      <div class="nav-btn" onclick="show('network')"><i class="fas fa-wifi"></i> اختبار الشبكات</div>
-      <div class="nav-btn" onclick="show('roadmap')"><i class="fas fa-map-signs"></i> خارطة الطريق</div>
-    </nav>
-
-    <div class="tg-box">
-      <div class="mono" style="color: var(--neon); font-size: 20px;">142,500+</div>
-      <p style="font-size: 11px;">عضو في القناة الرسمية</p>
-      <a href="https://t.me/KaliLinux_Arabic" target="_blank" class="tg-btn"><i class="fab fa-telegram"></i> انضم إلينا</a>
-    </div>
-  </aside>
-
-  <main class="main">
-    
-    <div id="home" class="content-section active">
-      <div class="hero">
-        <h1 style="font-size: 48px; margin-bottom: 20px;">دليلك الشامل لـ <span style="color: var(--kali-blue);">Kali Linux</span></h1>
-        <p style="font-size: 18px; color: #9ca3af; line-height: 1.8;">تم تصميم هذه النسخة لتكون المرجع الأول عربياً لكل من يريد دخول عالم الأمن السيبراني باحترافية. ابدأ من الأساسيات وصولاً إلى تنفيذ الثغرات المعقدة.</p>
-        <div style="display: flex; gap: 20px; margin-top: 30px;">
-          <button class="nav-btn" style="background: var(--kali-blue); color: white;" onclick="show('basics')">ابدأ التعلم الآن</button>
-          <button class="nav-btn" onclick="window.open('https://t.me/KaliLinux_Arabic')">القناة الرسمية</button>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="brand">
+            <h1 class="mono">KALI V11</h1>
+            <p style="color:var(--kali-blue); font-size:10px;">ALBERT GONZALEZ GUIDE</p>
         </div>
-      </div>
-    </div>
+        <nav id="nav-list">
+            <div class="nav-link active" onclick="showTab('vulnerabilities')"><i class="fas fa-bug"></i> دليل الثغرات الشامل</div>
+            <div class="nav-link" onclick="showTab('tools')"><i class="fas fa-toolbox"></i> أهم 200 أداة</div>
+            <div class="nav-link" onclick="showTab('commands')"><i class="fas fa-terminal"></i> موسوعة الأوامر</div>
+            <div class="nav-link" onclick="showTab('web-hacking')"><i class="fas fa-globe"></i> اختراق الويب (Web App)</div>
+            <div class="nav-link" onclick="showTab('basics')"><i class="fas fa-graduation-cap"></i> أساسيات الصفر</div>
+        </nav>
+        <div style="margin-top:auto; padding:15px; background:rgba(255,255,255,0.03); border-radius:10px; text-align:center;">
+            <p style="font-size:11px; color:#8b949e;">تابعنا للحصول على التحديثات</p>
+            <a href="https://t.me/KaliLinux_Arabic" target="_blank" style="color:var(--kali-blue); font-weight:bold; text-decoration:none;">@KaliLinux_Arabic</a>
+        </div>
+    </aside>
 
-    <div id="basics" class="content-section">
-      <div class="cyber-card">
-        <h2>إتقان سطر الأوامر (Terminal Mastery)</h2>
-        <p>أساس الهكر هو التعامل مع النظام كأنه جزء من عقلك. إليك أهم الأوامر التي لا غنى عنها:</p>
+    <main class="main-stage">
         
-        <table class="data-table">
-          <thead>
-            <tr><th>الأمر</th><th>الوظيفة العميقة</th><th>ملاحظة الخبير</th></tr>
-          </thead>
-          <tbody>
-            <tr><td class="mono">ls -laR</td><td>عرض الملفات والمجلدات الفرعية بشكل تكراري</td><td>يكشف الملفات المخفية بعمق</td></tr>
-            <tr><td class="mono">grep -r "pass"</td><td>البحث عن كلمة معينة داخل كل الملفات</td><td>مهم جداً عند تحليل السجلات</td></tr>
-            <tr><td class="mono">chmod 700</td><td>إعطاء صلاحيات كاملة للمالك فقط</td><td>يستخدم لتأمين السكربتات الخاصة</td></tr>
-          </tbody>
-        </table>
+        <div id="vulnerabilities" class="section active">
+            <div class="cyber-card">
+                <h2>دليل الثغرات الأمنية (Vulnerability Guide)</h2>
+                <p>هنا تجد شرحاً لأخطر أنواع الثغرات التي يتم البحث عنها في اختبارات الاختراق:</p>
+                
+                <h3>1. حقن قواعد البيانات (SQL Injection) <span class="badge b-danger">Critical</span></h3>
+                <p>تحدث عندما يتمكن المهاجم من التلاعب بالاستعلامات المرسلة لقاعدة البيانات لسحب معلومات حساسة.</p>
+                <div class="terminal">
+                    <div class="term-header"><span>Exploitation Method</span></div>
+                    <div class="term-body mono">
+                        # Manual testing for vulnerability<br>
+                        ' OR 1=1 --<br>
+                        # Automating with SQLmap<br>
+                        sqlmap -u "http://site.com?id=1" --dbs --random-agent
+                    </div>
+                </div>
 
-        <div class="terminal-window">
-          <div class="term-bar"><span class="mono">kali@albert:~# basics</span></div>
-          <div class="term-body mono">
-            # تحديث النظام وتنظيف الملفات الزائدة<br>
-            root@kali:~# apt update && apt upgrade -y && apt autoremove<br><br>
-            # البحث عن مسار أداة معينة في النظام<br>
-            root@kali:~# which nmap<br>
-            /usr/bin/nmap
-          </div>
+                <h3>2. البرمجة عبر المواقع (XSS) <span class="badge b-info">High</span></h3>
+                <p>حقن سكربتات خبيثة (JavaScript) في صفحات الويب لتنفيذها في متصفح الضحية لسرقة الكوكيز.</p>
+
+                <h3>3. رفع الملفات الخبيثة (RCE / File Upload) <span class="badge b-danger">Critical</span></h3>
+                <p>رفع ملف "Shell" على السيرفر للتحكم الكامل بالجهاز عن بُعد.</p>
+            </div>
         </div>
-      </div>
-    </div>
 
-    <div id="tools" class="content-section">
-      <div class="cyber-card">
-        <h2>موسوعة أدوات كالي (200+ أداة)</h2>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-          <div class="cyber-card" style="margin:0; padding:20px; background: rgba(0,255,65,0.02);">
-            <h4 style="color: var(--neon);">Nmap</h4>
-            <p style="font-size:13px;">أداة الاستطلاع رقم 1 لكشف المنافذ والخدمات ونظام التشغيل.</p>
-            <div class="mono" style="font-size:11px; margin-top:10px; color: var(--kali-blue);">nmap -sV -A target.com</div>
-          </div>
-          <div class="cyber-card" style="margin:0; padding:20px; background: rgba(44,137,255,0.02);">
-            <h4 style="color: var(--kali-blue);">Burp Suite</h4>
-            <p style="font-size:13px;">المنصة الأقوى لاعتراض طلبات الويب وتحليل الثغرات مثل SQLi و XSS.</p>
-          </div>
+        <div id="tools" class="section">
+            <div class="cyber-card">
+                <h2>أهم أدوات كالي لينكس وشرحها</h2>
+                <p>كالي يحتوي على مئات الأدوات، إليك التصنيف الاحترافي لها:</p>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                    <div class="cyber-card" style="margin:0; padding:15px;">
+                        <h4 style="color:var(--kali-blue)">Nmap (الاستطلاع)</h4>
+                        <p style="font-size:12px;">ملك فحص الشبكات، يستخدم لمعرفة المنافذ المفتوحة والخدمات.</p>
+                        <code class="mono" style="color:var(--neon-green)">nmap -sV -A target_ip</code>
+                    </div>
+                    <div class="cyber-card" style="margin:0; padding:15px;">
+                        <h4 style="color:var(--kali-blue)">Metasploit (الاستغلال)</h4>
+                        <p style="font-size:12px;">إطار عمل ضخم يحتوي على آلاف الثغرات الجاهزة للتنفيذ.</p>
+                        <code class="mono" style="color:var(--neon-green)">msfconsole -q</code>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
 
-  </main>
+        <div id="commands" class="section">
+            <div class="cyber-card">
+                <h2>موسوعة الأوامر (Command Reference)</h2>
+                <p>إدارة النظام تعتمد على إتقان هذه الأوامر في الطرفية:</p>
+                
+                <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+                    <tr style="background:var(--kali-blue); color:white;"><th style="padding:10px;">الأمر</th><th>الوظيفة</th></tr>
+                    <tr><td class="mono" style="padding:10px; border:1px solid #333;">sudo apt update</td><td style="border:1px solid #333;">تحديث قائمة المستودعات</td></tr>
+                    <tr><td class="mono" style="padding:10px; border:1px solid #333;">ls -lah</td><td style="border:1px solid #333;">عرض كافة الملفات بتفصيل وحجم واضح</td></tr>
+                    <tr><td class="mono" style="padding:10px; border:1px solid #333;">grep -i "pass" file</td><td style="border:1px solid #333;">البحث عن كلمة بغض النظر عن حالة الأحرف</td></tr>
+                </table>
+            </div>
+        </div>
+
+    </main>
 </div>
 
 <script>
-// Matrix Effect Logic
+// Matrix Background Logic
 const canvas = document.getElementById('matrix');
 const ctx = canvas.getContext('2d');
 canvas.width = window.innerWidth;
@@ -183,206 +169,27 @@ const fontSize = 14;
 const columns = canvas.width / fontSize;
 const drops = Array(Math.floor(columns)).fill(1);
 
-function draw() {
-  ctx.fillStyle = "rgba(3, 5, 6, 0.05)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#00ff41";
-  ctx.font = fontSize + "px monospace";
-  for (let i = 0; i < drops.length; i++) {
-    const text = letters.charAt(Math.floor(Math.random() * letters.length));
-    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-    drops[i]++;
-  }
+function drawMatrix() {
+    ctx.fillStyle = "rgba(3, 5, 6, 0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#00ff41";
+    ctx.font = fontSize + "px monospace";
+    for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+    }
 }
-setInterval(draw, 50);
+setInterval(drawMatrix, 50);
 
-// Navigation System
-function show(id) {
-  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  event.currentTarget.classList.add('active');
-}
-</script>
-</body>
-</html>
-      color: var(--text-gray); padding: 20px; border-radius: 12px;
-      cursor: pointer; transition: 0.3s; text-align: center;
-    }
-    .tab-btn i { font-size: 24px; display: block; margin-bottom: 10px; color: var(--kali-blue); }
-    .tab-btn:hover, .tab-btn.active { 
-      border-color: var(--neon-green); color: #fff; background: rgba(0, 255, 65, 0.05);
-      transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-    }
-
-    /* Content Sections */
-    .content-area { min-height: 500px; }
-    .section-view { display: none; animation: fadeIn 0.4s ease forwards; }
-    .section-view.active { display: block; }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Info Cards */
-    .info-card {
-      background: var(--card-bg); border: 1px solid var(--border);
-      border-radius: 15px; padding: 30px; margin-bottom: 25px;
-    }
-    .info-card h2 { color: var(--kali-blue); margin-bottom: 20px; border-right: 4px solid var(--kali-blue); padding-right: 15px; }
-    
-    /* Terminal Block */
-    .terminal {
-      background: #000; border-radius: 10px; border: 1px solid #333;
-      margin: 20px 0; overflow: hidden;
-    }
-    .term-head { background: #1a1a1a; padding: 10px; display: flex; gap: 8px; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; }
-    .term-body { padding: 20px; color: var(--neon-green); direction: ltr; text-align: left; font-size: 14px; }
-
-    /* Detailed Table */
-    .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    .data-table th, .data-table td { padding: 15px; border: 1px solid var(--border); text-align: right; }
-    .data-table th { background: #161b22; color: var(--kali-blue); }
-
-    /* Telegram Branding */
-    .tg-cta {
-      background: linear-gradient(90deg, #24A1DE, #2c89ff);
-      padding: 20px; border-radius: 15px; text-align: center; margin-top: 50px;
-    }
-    .tg-link { color: #fff; text-decoration: none; font-weight: 900; font-size: 20px; }
-  </style>
-</head>
-<body>
-
-<canvas id="canvas"></canvas>
-
-<div class="app-container">
-  <header>
-    <div class="logo-glitch mono">KALI LINUX</div>
-    <p style="color:var(--text-gray)">Albert Gonzalez — الدليل العربي العملاق للاحتراف</p>
-  </header>
-
-  <nav class="nav-tabs">
-    <div class="tab-btn active" onclick="openTab('basics')"><i class="fas fa-book-open"></i> أساسيات الصفر</div>
-    <div class="tab-btn" onclick="openTab('tools')"><i class="fas fa-tools"></i> أهم الأدوات</div>
-    <div class="tab-btn" onclick="openTab('web')"><i class="fas fa-globe"></i> اختراق الويب</div>
-    <div class="tab-btn" onclick="openTab('network')"><i class="fas fa-network-wired"></i> الشبكات</div>
-    <div class="tab-btn" onclick="openTab('roadmap')"><i class="fas fa-map-signs"></i> خطة التعلم</div>
-  </nav>
-
-  <div class="content-area">
-
-    <div id="basics" class="section-view active">
-      <div class="info-card">
-        <h2>أساسيات كالي من الصفر</h2>
-        <p>البداية الحقيقية تبدأ من فهم هيكلية النظام وإدارة الملفات بشكل احترافي.</p>
-        
-        <table class="data-table">
-          <thead>
-            <tr><th>الأمر</th><th>الوظيفة</th><th>مثال عملي</th></tr>
-          </thead>
-          <tbody>
-            <tr><td class="mono">pwd</td><td>معرفة المسار الحالي</td><td class="mono">/root/home</td></tr>
-            <tr><td class="mono">ls -la</td><td>عرض كل الملفات (حتى المخفية)</td><td class="mono">ls -la /etc</td></tr>
-            <tr><td class="mono">chmod</td><td>تعديل صلاحيات الملفات</td><td class="mono">chmod +x script.sh</td></tr>
-          </tbody>
-        </table>
-
-        <div class="terminal">
-          <div class="term-head">
-            <div class="dot" style="background:#ff5f56"></div>
-            <div class="dot" style="background:#ffbd2e"></div>
-            <div class="dot" style="background:#27c93f"></div>
-          </div>
-          <div class="term-body mono">
-            # تحديث النظام والمستودعات بالكامل<br>
-            root@kali:~# sudo apt update && sudo apt full-upgrade -y<br><br>
-            # إضافة مستخدم جديد بصلاحيات محددة<br>
-            root@kali:~# adduser albert_student
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="tools" class="section-view">
-      <div class="info-card">
-        <h2>أهم أدوات كالي لينكس</h2>
-        <p>كالي يحتوي على أكثر من 200 أداة، إليك الأهم وكيفية عملها بالتفصيل:</p>
-        
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px;">
-          <div style="background:#161b22; padding:20px; border-radius:10px;">
-            <h4 style="color:var(--neon-green)">Nmap</h4>
-            <p style="font-size:13px;">أداة فحص المنافذ والشبكات وكشف الخدمات.</p>
-            <code style="color:var(--kali-blue)">nmap -sV -p- target.com</code>
-          </div>
-          <div style="background:#161b22; padding:20px; border-radius:10px;">
-            <h4 style="color:var(--neon-green)">Metasploit</h4>
-            <p style="font-size:13px;">إطار عمل شامل لاستغلال الثغرات والتحكم.</p>
-            <code style="color:var(--kali-blue)">msfconsole -q</code>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="roadmap" class="section-view">
-      <div class="info-card">
-        <h2>خطة تعلم 30 يوم</h2>
-        <p>اتبع هذا المسار لتتحول من مبتدئ إلى محترف منظم:</p>
-        <ul style="margin-right:20px; margin-top:15px; color:var(--text-gray)">
-          <li>الأسبوع 1: إتقان سطر الأوامر (Bash) وإدارة الملفات.</li>
-          <li>الأسبوع 2: فهم بروتوكولات الشبكة (TCP/IP, DNS, HTTP).</li>
-          <li>الأسبوع 3: تعلم أدوات الاستطلاع (OSINT & Scanning).</li>
-          <li>الأسبوع 4: تنفيذ الثغرات داخل بيئة المختبر (Labs).</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="tg-cta">
-    <a href="https://t.me/KaliLinux_Arabic" target="_blank" class="tg-link">
-      <i class="fab fa-telegram"></i> انضم للقناة الرسمية: KaliLinux_Arabic
-    </a>
-  </div>
-
-  <footer style="text-align:center; padding:50px; color:var(--text-gray); font-size:12px;">
-    root@kali:~# 2026 Edition | Developed by Albert Gonzalez Academy
-  </footer>
-</div>
-
-<script>
 // Tab Switching System
-function openTab(id) {
-  document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  
-  document.getElementById(id).classList.add('active');
-  event.currentTarget.classList.add('active');
+function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
 }
-
-// Matrix Background Effect
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
-const fontSize = 14;
-const columns = canvas.width / fontSize;
-const drops = Array(Math.floor(columns)).fill(1);
-
-function draw() {
-  ctx.fillStyle = "rgba(5, 6, 8, 0.05)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#00ff41";
-  ctx.font = fontSize + "px monospace";
-  for (let i = 0; i < drops.length; i++) {
-    const text = letters.charAt(Math.floor(Math.random() * letters.length));
-    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-    drops[i]++;
-  }
-}
-setInterval(draw, 50);
 </script>
 
 </body>
