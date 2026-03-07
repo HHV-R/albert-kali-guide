@@ -1,40 +1,342 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أساسيات التحكم في الملفات ونظام كالي لينكس - Albert Gonzalez</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Tahoma", "Arial", sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albert Gonzalez — Cyber Security Guide</title>
 
-    body {
-      background: #030b08;
-      color: #d7fff0;
-      overflow-x: hidden;
-      position: relative;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at top, rgba(0,255,120,0.08), transparent 35%),
-        linear-gradient(rgba(0,255,120,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,255,120,0.03) 1px, transparent 1px);
-      background-size: auto, 40px 40px, 40px 40px;
-      pointer-events: none;
-      z-index: 0;
-    }
+<style>
 
-    .container {
-      width: min(1100px, 92%);
-      margin: auto;
+:root{
+--bg:#050708;
+--card:#0c1114;
+--border:#172023;
+--green:#00ff41;
+--cyan:#00e5ff;
+--text:#a8ffdc;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'Tajawal',sans-serif;
+overflow-x:hidden;
+}
+
+/* MATRIX BACKGROUND */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:0;
+opacity:.06;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:60px 20px;
+border-bottom:1px solid var(--border);
+position:relative;
+}
+
+.title{
+font-family:'Share Tech Mono',monospace;
+font-size:60px;
+color:var(--green);
+text-shadow:0 0 15px var(--green);
+letter-spacing:5px;
+}
+
+.name{
+margin-top:10px;
+display:inline-block;
+border:1px solid var(--green);
+padding:10px 30px;
+font-family:'Share Tech Mono';
+letter-spacing:4px;
+color:var(--green);
+box-shadow:0 0 10px rgba(0,255,65,.3);
+}
+
+.subtitle{
+margin-top:10px;
+font-size:14px;
+color:#6fd4b1;
+}
+
+/* GRID */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:40px 20px;
+position:relative;
+z-index:2;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+/* CARD */
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+padding:20px;
+border-radius:6px;
+cursor:pointer;
+transition:.3s;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-4px);
+border-color:var(--green);
+box-shadow:0 0 15px rgba(0,255,65,.25);
+}
+
+.card-title{
+font-family:'Share Tech Mono';
+color:var(--green);
+font-size:20px;
+margin-bottom:10px;
+}
+
+.card-desc{
+font-size:14px;
+opacity:.8;
+}
+
+/* TERMINAL */
+
+.terminal{
+display:none;
+margin-top:15px;
+background:#020505;
+border:1px solid #0f1b16;
+padding:15px;
+font-family:'Share Tech Mono';
+font-size:13px;
+color:#72ffb6;
+border-radius:4px;
+}
+
+.copy{
+margin-top:10px;
+padding:5px 12px;
+border:1px solid var(--green);
+background:none;
+color:var(--green);
+cursor:pointer;
+font-family:'Share Tech Mono';
+}
+
+.copy:hover{
+background:var(--green);
+color:#000;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:40px;
+font-size:12px;
+color:#3f7a67;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+
+<div class="title">KALI LINUX</div>
+
+<div class="name">Albert Gonzalez</div>
+
+<div class="subtitle">
+Kali Linux File Management Basics
+</div>
+
+</header>
+
+
+<div class="container">
+
+<div class="grid">
+
+<!-- CARD -->
+
+<div class="card" onclick="toggle(this)">
+
+<div class="card-title">ls</div>
+
+<div class="card-desc">
+عرض محتويات المجلد
+</div>
+
+<div class="terminal">
+root@kali:~# ls<br>
+root@kali:~# ls -l<br>
+root@kali:~# ls -la
+<br>
+<button class="copy" onclick="copy('ls')">COPY</button>
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="card" onclick="toggle(this)">
+
+<div class="card-title">pwd</div>
+
+<div class="card-desc">
+عرض المسار الحالي
+</div>
+
+<div class="terminal">
+root@kali:~# pwd
+<br>
+/
+<br>
+<button class="copy" onclick="copy('pwd')">COPY</button>
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="card" onclick="toggle(this)">
+
+<div class="card-title">cd</div>
+
+<div class="card-desc">
+التنقل بين المجلدات
+</div>
+
+<div class="terminal">
+root@kali:~# cd /etc<br>
+root@kali:~# cd ..<br>
+root@kali:~# cd /folder
+<br>
+<button class="copy" onclick="copy('cd')">COPY</button>
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="card" onclick="toggle(this)">
+
+<div class="card-title">tree</div>
+
+<div class="card-desc">
+عرض بنية المجلدات
+</div>
+
+<div class="terminal">
+root@kali:~# tree<br>
+root@kali:~# tree -L 2
+<br>
+<button class="copy" onclick="copy('tree')">COPY</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<footer>
+
+Albert Gonzalez | Cyber Security Guide
+
+</footer>
+
+
+<script>
+
+/* MATRIX */
+
+const c = document.getElementById("matrix");
+const ctx = c.getContext("2d");
+
+c.height = window.innerHeight;
+c.width = window.innerWidth;
+
+const letters = "01";
+const fontSize = 14;
+const columns = c.width / fontSize;
+const drops = [];
+
+for(let x=0;x<columns;x++)
+drops[x]=1;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,c.width,c.height);
+
+ctx.fillStyle="#0f0";
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const text=letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>c.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,33);
+
+/* TOGGLE */
+
+function toggle(card){
+
+let term = card.querySelector(".terminal");
+
+term.style.display = term.style.display==="block"?"none":"block";
+
+}
+
+/* COPY */
+
+function copy(cmd){
+
+navigator.clipboard.writeText(cmd);
+
+alert("Copied: "+cmd);
+
+}
+
+</script>
+
+</body>
+</html>      margin: auto;
       position: relative;
       z-index: 1;
       padding: 30px 0 60px;
