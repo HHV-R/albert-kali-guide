@@ -2,244 +2,994 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>Kali Linux Academy</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>خارطة طريق المبتدئ — KaliLinux Arabic</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
-body{
-  background:#0a0a0a;
-  color:#00ff9c;
-  font-family:monospace;
-  margin:0;
+/* ══════════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════════ */
+:root {
+  --void: #000305;
+  --deep: #020609;
+  --surface: #050d10;
+  --border: #0d2020;
+  --border2: #0a1a1a;
+
+  --neon: #00ffe0;
+  --neon2: #00bfa5;
+  --neon3: #00796b;
+  --acid: #b2ff59;
+  --fire: #ff6b35;
+  --blood: #e53935;
+  --gold: #ffd600;
+  --violet: #7c4dff;
+  --ice: #40c4ff;
+
+  --text: #cce8e0;
+  --text2: #7fada6;
+  --text3: #3d6962;
+  --dim: #122420;
+
+  --glow-n: 0 0 20px rgba(0,255,224,.35);
+  --glow-n2: 0 0 10px rgba(0,255,224,.18);
+  --glow-a: 0 0 16px rgba(178,255,89,.3);
+  --glow-f: 0 0 16px rgba(255,107,53,.3);
 }
-header{background:black;text-align:center;padding:25px;border-bottom:2px solid #00ff9c;}
-h1{margin:0;font-size:36px;}
-nav{background:#111;text-align:center;padding:10px;}
-nav button{
-  background:#00ff9c;
-  border:none;
-  padding:10px 18px;
-  margin:4px;
-  cursor:pointer;
-  font-weight:bold;
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--void);
+  color:var(--text);
+  font-family:'Cairo', sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
 }
-section{display:none;padding:30px;max-width:1200px;margin:auto;}
-.active{display:block;}
-.card{background:#111;padding:25px;margin:20px 0;border:1px solid #00ff9c22;}
-h2{color:#00ff9c;}
-input, button{padding:10px;font-family:monospace;margin:4px;}
-#terminal{background:black;height:300px;overflow:auto;padding:10px;margin-bottom:10px;}
-#cmd{width:100%;background:black;border:none;color:#00ff9c;padding:10px;font-family:monospace;}
-.challenge{background:#111;padding:10px;margin:10px 0;border:1px solid #00ff9c44;}
-.completed{color:#0f0;font-weight:bold;}
+a { text-decoration:none; color:inherit; }
+button { font-family:inherit; cursor:pointer; border:none; }
+img { max-width:100%; }
+
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:var(--void); }
+::-webkit-scrollbar-thumb { background:var(--neon3); border-radius:2px; }
+
+/* ══════════════════════════════════
+   CANVAS + OVERLAYS
+══════════════════════════════════ */
+#bg-canvas {
+  position:fixed; inset:0;
+  opacity:.06; pointer-events:none; z-index:0;
+}
+.scanlines {
+  position:fixed; inset:0;
+  background:repeating-linear-gradient(
+    0deg,transparent,transparent 3px,
+    rgba(0,255,224,.012) 3px,rgba(0,255,224,.012) 4px
+  );
+  pointer-events:none; z-index:1;
+}
+.vignette {
+  position:fixed; inset:0;
+  background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.85) 100%);
+  pointer-events:none; z-index:1;
+}
+
+/* ══════════════════════════════════
+   NOISE TEXTURE
+══════════════════════════════════ */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:2; opacity:.4;
+}
+
+/* ══════════════════════════════════
+   LAYOUT WRAPPER
+══════════════════════════════════ */
+.wrap { position:relative; z-index:10; }
+
+/* ══════════════════════════════════
+   NAVIGATION
+══════════════════════════════════ */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:999;
+  height:60px;
+  background:rgba(0,3,5,.94);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  display:flex; align-items:center;
+  padding:0 32px; gap:20px;
+}
+.nav-brand {
+  font-family:'Share Tech Mono',monospace;
+  font-size:.85rem; color:var(--neon);
+  text-shadow:var(--glow-n2);
+  letter-spacing:3px; white-space:nowrap;
+}
+.nav-brand span { color:var(--acid); }
+.nav-sep { flex:1; }
+.nav-links { display:flex; gap:6px; }
+.nav-link {
+  font-family:'Share Tech Mono',monospace;
+  font-size:.62rem; letter-spacing:1px;
+  padding:5px 12px; border-radius:3px;
+  border:1px solid var(--border);
+  color:var(--text3); background:transparent;
+  cursor:pointer; transition:all .2s;
+}
+.nav-link:hover, .nav-link.on {
+  border-color:var(--neon); color:var(--neon);
+  background:rgba(0,255,224,.04);
+  text-shadow:var(--glow-n2);
+}
+.nav-tg {
+  display:flex; align-items:center; gap:7px;
+  font-family:'Share Tech Mono',monospace; font-size:.65rem;
+  background:rgba(0,255,224,.06); border:1px solid rgba(0,255,224,.2);
+  color:var(--neon); padding:6px 14px; border-radius:3px;
+  transition:all .2s;
+}
+.nav-tg:hover { background:rgba(0,255,224,.13); box-shadow:var(--glow-n2); }
+
+/* ══════════════════════════════════
+   HERO SECTION
+══════════════════════════════════ */
+.hero {
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:100px 24px 60px;
+  text-align:center;
+  position:relative;
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(0,255,224,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,224,.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);
+}
+
+@keyframes heroIn {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:none; }
+}
+.hero > * { animation:heroIn .8s ease both; }
+.hero > *:nth-child(2) { animation-delay:.1s; }
+.hero > *:nth-child(3) { animation-delay:.2s; }
+.hero > *:nth-child(4) { animation-delay:.3s; }
+.hero > *:nth-child(5) { animation-delay:.4s; }
+.hero > *:nth-child(6) { animation-delay:.5s; }
+
+.hero-eyebrow {
+  font-family:'Share Tech Mono',monospace;
+  font-size:.65rem; letter-spacing:6px;
+  color:var(--neon2); border:1px solid rgba(0,255,224,.2);
+  background:rgba(0,255,224,.04);
+  padding:6px 20px; border-radius:2px;
+  margin-bottom:30px; display:inline-block;
+}
+.hero-skull {
+  font-size:4rem; margin-bottom:16px;
+  filter:drop-shadow(0 0 20px rgba(0,255,224,.4));
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+.hero-title {
+  font-size:clamp(2rem,5vw,3.6rem);
+  font-weight:900; line-height:1.15;
+  margin-bottom:16px;
+  background:linear-gradient(135deg, var(--neon) 0%, var(--acid) 40%, var(--neon) 80%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(0,255,224,.3));
+}
+.hero-title span {
+  background:linear-gradient(135deg, var(--fire) 0%, var(--gold) 100%);
+  -webkit-background-clip:text; background-clip:text;
+}
+.hero-sub {
+  font-size:1.05rem; color:var(--text2);
+  max-width:600px; line-height:1.8;
+  margin-bottom:12px;
+}
+.hero-tag {
+  font-family:'Share Tech Mono',monospace;
+  font-size:.72rem; color:var(--text3);
+  letter-spacing:3px; margin-bottom:44px;
+}
+.hero-cta {
+  display:flex; gap:14px; flex-wrap:wrap; justify-content:center;
+  margin-bottom:56px;
+}
+.btn-primary {
+  font-family:'Share Tech Mono',monospace; font-size:.8rem;
+  padding:14px 32px; border-radius:4px; letter-spacing:2px;
+  background:var(--neon); color:#000;
+  font-weight:700; transition:all .3s;
+  box-shadow:var(--glow-n);
+}
+.btn-primary:hover { background:#fff; box-shadow:0 0 30px rgba(0,255,224,.6); transform:translateY(-2px); }
+.btn-secondary {
+  font-family:'Share Tech Mono',monospace; font-size:.8rem;
+  padding:14px 32px; border-radius:4px; letter-spacing:2px;
+  background:transparent; color:var(--neon);
+  border:1px solid rgba(0,255,224,.35);
+  transition:all .3s;
+}
+.btn-secondary:hover { border-color:var(--neon); background:rgba(0,255,224,.07); transform:translateY(-2px); }
+
+.hero-warning {
+  max-width:520px;
+  background:rgba(229,57,53,.06);
+  border:1px solid rgba(229,57,53,.22);
+  border-right:3px solid var(--blood);
+  border-radius:4px; padding:14px 18px;
+  font-size:.82rem; color:#ef9a9a;
+  line-height:1.7; text-align:right;
+}
+.hero-warning strong { color:var(--blood); }
+
+/* scroll indicator */
+.scroll-hint {
+  position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  font-family:'Share Tech Mono',monospace; font-size:.55rem;
+  color:var(--text3); letter-spacing:2px;
+  animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);} }
+
+/* ══════════════════════════════════
+   SECTION LAYOUT
+══════════════════════════════════ */
+section { padding:90px 24px; position:relative; }
+.container { max-width:1100px; margin:0 auto; }
+
+.sec-tag {
+  font-family:'Share Tech Mono',monospace;
+  font-size:.6rem; letter-spacing:5px;
+  display:inline-flex; align-items:center; gap:8px;
+  margin-bottom:14px;
+}
+.sec-title {
+  font-size:clamp(1.6rem,3.5vw,2.4rem);
+  font-weight:900; margin-bottom:14px;
+  line-height:1.2;
+}
+.sec-lead {
+  font-size:.95rem; color:var(--text2);
+  line-height:1.85; max-width:680px;
+  margin-bottom:50px;
+}
+
+/* Glowing divider */
+.glow-line {
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--neon), transparent);
+  margin:0 0 60px;
+  opacity:.3;
+}
+
+/* ══════════════════════════════════
+   TRUTH SECTION
+══════════════════════════════════ */
+.truth-section { background:var(--deep); }
+.truth-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px; margin-bottom:50px;
+}
+.truth-card {
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:10px; padding:28px;
+  position:relative; overflow:hidden;
+  transition:all .3s;
+}
+.truth-card::before {
+  content:''; position:absolute;
+  top:0; right:0; left:0; height:2px;
+}
+.truth-card.myth::before { background:linear-gradient(90deg, transparent, var(--blood)); }
+.truth-card.real::before { background:linear-gradient(90deg, transparent, var(--neon)); }
+.truth-card:hover { transform:translateY(-4px); }
+.truth-card.myth:hover { border-color:rgba(229,57,53,.3); box-shadow:0 8px 40px rgba(229,57,53,.12); }
+.truth-card.real:hover { border-color:rgba(0,255,224,.3); box-shadow:0 8px 40px rgba(0,255,224,.12); }
+.truth-badge {
+  font-family:'Share Tech Mono',monospace; font-size:.58rem;
+  padding:3px 10px; border-radius:2px; letter-spacing:3px;
+  margin-bottom:14px; display:inline-block;
+}
+.myth .truth-badge { background:rgba(229,57,53,.08); border:1px solid rgba(229,57,53,.2); color:var(--blood); }
+.real .truth-badge { background:rgba(0,255,224,.06); border:1px solid rgba(0,255,224,.18); color:var(--neon); }
+.truth-title { font-size:1.05rem; font-weight:700; margin-bottom:10px; }
+.myth .truth-title { color:#ef9a9a; }
+.real .truth-title { color:var(--neon); }
+.truth-text { font-size:.84rem; color:var(--text2); line-height:1.75; }
+
+/* ══════════════════════════════════
+   ROADMAP SECTION
+══════════════════════════════════ */
+.roadmap-section { background:var(--void); }
+
+.phases-nav {
+  display:flex; gap:8px; flex-wrap:wrap;
+  margin-bottom:50px;
+}
+.phase-btn {
+  font-family:'Share Tech Mono',monospace; font-size:.68rem;
+  padding:8px 18px; border-radius:4px; letter-spacing:2px;
+  background:var(--surface); border:1px solid var(--border2);
+  color:var(--text3); cursor:pointer; transition:all .25s;
+}
+.phase-btn:hover { border-color:rgba(0,255,224,.3); color:var(--text); }
+.phase-btn.on { background:rgba(0,255,224,.08); border-color:var(--neon); color:var(--neon); }
+
+.phase { display:none; }
+.phase.on { display:block; animation:phaseIn .3s ease; }
+@keyframes phaseIn { from{opacity:0;transform:translateY(12px);} to{opacity:1;transform:none;} }
+
+.phase-header {
+  display:flex; align-items:center; gap:18px;
+  margin-bottom:36px; padding:24px;
+  background:var(--surface); border-radius:10px;
+  border:1px solid var(--border2);
+  position:relative; overflow:hidden;
+}
+.phase-header::after {
+  content:''; position:absolute;
+  bottom:0; right:0; left:0; height:1px;
+}
+.phase-icon { font-size:2.6rem; }
+.phase-meta {}
+.phase-num {
+  font-family:'Share Tech Mono',monospace; font-size:.6rem;
+  letter-spacing:4px; color:var(--text3); margin-bottom:4px;
+}
+.phase-title { font-size:1.4rem; font-weight:900; margin-bottom:5px; }
+.phase-desc { font-size:.84rem; color:var(--text2); line-height:1.6; }
+.phase-time {
+  margin-right:auto; margin-left:0;
+  font-family:'Share Tech Mono',monospace; font-size:.65rem;
+  background:rgba(0,255,224,.06); border:1px solid rgba(0,255,224,.15);
+  color:var(--neon); padding:8px 16px; border-radius:4px;
+  white-space:nowrap; text-align:center; line-height:1.5;
+}
+
+/* Topic Cards */
+.topics { display:grid; gap:16px; }
+.topic {
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:8px; overflow:hidden;
+  transition:border-color .2s;
+}
+.topic:hover { border-color:rgba(0,255,224,.2); }
+.topic-header {
+  padding:16px 20px;
+  display:flex; align-items:center; gap:12px;
+  cursor:pointer; user-select:none;
+  background:rgba(0,0,0,.15);
+  border-bottom:1px solid transparent;
+  transition:all .2s;
+}
+.topic.open .topic-header { border-bottom-color:var(--border2); }
+.topic-icon { font-size:1.1rem; }
+.topic-name { font-size:.95rem; font-weight:700; color:var(--text); flex:1; }
+.topic-badge {
+  font-family:'Share Tech Mono',monospace; font-size:.55rem;
+  padding:2px 8px; border-radius:2px; letter-spacing:2px;
+}
+.topic-toggle {
+  font-family:'Share Tech Mono',monospace; font-size:.7rem;
+  color:var(--text3); transition:transform .3s;
+  width:22px; text-align:center;
+}
+.topic.open .topic-toggle { transform:rotate(90deg); color:var(--neon); }
+.topic-body { display:none; padding:24px; }
+.topic.open .topic-body { display:block; animation:bodyIn .25s ease; }
+@keyframes bodyIn { from{opacity:0;} to{opacity:1;} }
+
+/* Inside topics */
+.t-intro { font-size:.87rem; color:var(--text2); line-height:1.82; margin-bottom:22px; padding:14px; background:rgba(0,255,224,.03); border-right:2px solid var(--neon); border-radius:3px; }
+
+.subsec-title {
+  font-family:'Share Tech Mono',monospace; font-size:.67rem;
+  letter-spacing:3px; color:var(--text3);
+  margin:20px 0 12px;
+  display:flex; align-items:center; gap:8px;
+}
+.subsec-title::after { content:''; flex:1; height:1px; background:var(--border2); }
+
+/* Terminal block */
+.terminal {
+  background:#010508;
+  border:1px solid #0a1a12;
+  border-radius:6px; overflow:hidden;
+  margin:14px 0; font-family:'Share Tech Mono',monospace;
+}
+.term-bar {
+  background:#040c08;
+  padding:7px 12px;
+  display:flex; align-items:center; gap:5px;
+  border-bottom:1px solid #0a1a12;
+}
+.dot { width:8px; height:8px; border-radius:50%; }
+.d1{background:#ff5f57;} .d2{background:#febc2e;} .d3{background:#28c840;}
+.term-title { font-size:.53rem; color:var(--text3); margin-right:auto; margin-left:0; letter-spacing:2px; }
+.cpbtn {
+  font-size:.53rem; background:transparent;
+  border:1px solid var(--dim); color:var(--text3);
+  padding:2px 7px; border-radius:2px; cursor:pointer;
+  transition:all .15s;
+}
+.cpbtn:hover { border-color:var(--neon); color:var(--neon); }
+.cpbtn.done { border-color:var(--neon); color:var(--neon); }
+.term-body {
+  padding:14px 16px;
+  font-size:.74rem; line-height:2.0;
+}
+.p { color:#00d0a0; }   /* prompt */
+.c { color:#e0e6e0; }   /* command */
+.cm { color:#1a3a2a; font-style:italic; }  /* comment */
+.o { color:#5a8a6a; }   /* output */
+.hl { color:var(--neon); }   /* highlight */
+.hy { color:var(--gold); }   /* yellow */
+.hr { color:#ff6b6b; }       /* red */
+.hv { color:#b388ff; }       /* violet */
+.ha { color:var(--acid); }   /* acid green */
+
+/* Info / Warning / Tip boxes */
+.box { border-radius:5px; padding:14px 16px; margin:14px 0; font-size:.83rem; line-height:1.78; }
+.box-t { font-family:'Share Tech Mono',monospace; font-size:.6rem; letter-spacing:2px; margin-bottom:6px; display:flex; align-items:center; gap:6px; }
+.info { background:rgba(64,196,255,.04); border:1px solid rgba(64,196,255,.15); border-right:3px solid var(--ice); color:#b0e0f5; }
+.warn { background:rgba(255,214,0,.04); border:1px solid rgba(255,214,0,.15); border-right:3px solid var(--gold); color:#c8b000; }
+.tip { background:rgba(0,255,224,.04); border:1px solid rgba(0,255,224,.15); border-right:3px solid var(--neon); color:var(--text2); }
+.danger { background:rgba(229,57,53,.04); border:1px solid rgba(229,57,53,.15); border-right:3px solid var(--blood); color:#ef9a9a; }
+
+/* Concept cards */
+.concepts { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; margin:14px 0; }
+.concept {
+  background:var(--void); border:1px solid var(--border2);
+  border-radius:6px; padding:16px;
+  transition:all .2s;
+}
+.concept:hover { border-color:rgba(0,255,224,.25); background:rgba(0,255,224,.02); }
+.concept-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.concept-icon { font-size:.9rem; }
+.concept-title { font-weight:700; font-size:.88rem; color:var(--neon); }
+.concept-title.acid { color:var(--acid); }
+.concept-title.fire { color:var(--fire); }
+.concept-title.gold { color:var(--gold); }
+.concept-title.violet { color:#b388ff; }
+.concept-title.ice { color:var(--ice); }
+.concept-desc { font-size:.78rem; color:var(--text2); line-height:1.65; }
+
+/* Table */
+.tbl { width:100%; border-collapse:collapse; margin:14px 0; font-size:.79rem; }
+.tbl th { background:rgba(0,255,224,.05); color:var(--neon); font-family:'Share Tech Mono',monospace; font-size:.64rem; padding:9px 12px; text-align:right; border:1px solid var(--border2); letter-spacing:1px; }
+.tbl td { padding:9px 12px; border:1px solid var(--border2); color:var(--text2); vertical-align:top; line-height:1.55; }
+.tbl tr:hover td { background:rgba(0,255,224,.015); }
+.tc { font-family:'Share Tech Mono',monospace; color:var(--gold); font-size:.76rem; }
+
+/* Steps */
+.steps { display:flex; flex-direction:column; gap:12px; margin:14px 0; }
+.step { display:flex; gap:14px; background:var(--void); border:1px solid var(--border2); border-radius:7px; padding:14px; transition:all .2s; }
+.step:hover { border-color:rgba(0,255,224,.2); }
+.step-n { width:32px; height:32px; min-width:32px; border-radius:50%; border:1px solid rgba(0,255,224,.3); background:rgba(0,255,224,.06); display:flex; align-items:center; justify-content:center; font-family:'Share Tech Mono',monospace; font-size:.75rem; color:var(--neon); }
+.step-b { flex:1; }
+.step-t { font-weight:700; color:var(--text); font-size:.88rem; margin-bottom:3px; }
+.step-d { font-size:.79rem; color:var(--text2); line-height:1.6; }
+.step-d code { font-family:'Share Tech Mono',monospace; color:var(--neon); font-size:.75rem; background:rgba(0,255,224,.06); padding:1px 5px; border-radius:2px; }
+
+/* Quick ref */
+.qref { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:7px; margin:14px 0; }
+.qitem { background:var(--void); border:1px solid var(--border2); border-radius:4px; padding:9px 12px; cursor:pointer; transition:all .15s; }
+.qitem:hover { border-color:var(--neon); background:rgba(0,255,224,.025); }
+.qi-cmd { font-family:'Share Tech Mono',monospace; font-size:.75rem; color:var(--neon); margin-bottom:3px; }
+.qi-cmd.acid { color:var(--acid); }
+.qi-cmd.fire { color:var(--fire); }
+.qi-cmd.gold { color:var(--gold); }
+.qi-cmd.violet { color:#b388ff; }
+.qi-desc { font-size:.7rem; color:var(--text2); }
+
+/* ══════════════════════════════════
+   TRAINING PLATFORM SECTION
+══════════════════════════════════ */
+.platform-section {
+  background:var(--deep);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.platform-hero {
+  text-align:center; margin-bottom:60px;
+}
+.platform-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'Share Tech Mono',monospace; font-size:.62rem;
+  letter-spacing:4px; color:var(--acid);
+  border:1px solid rgba(178,255,89,.2); background:rgba(178,255,89,.05);
+  padding:6px 18px; border-radius:2px; margin-bottom:20px;
+}
+.platform-title { font-size:clamp(1.6rem,4vw,2.5rem); font-weight:900; margin-bottom:14px; }
+.platform-sub { font-size:.92rem; color:var(--text2); line-height:1.8; max-width:600px; margin:0 auto 40px; }
+
+/* Our platform - featured */
+.our-platform {
+  background:var(--surface);
+  border:1px solid rgba(0,255,224,.25);
+  border-radius:14px; padding:36px;
+  position:relative; overflow:hidden;
+  margin-bottom:50px;
+  box-shadow:0 0 60px rgba(0,255,224,.08), inset 0 0 60px rgba(0,255,224,.02);
+}
+.our-platform::before {
+  content:''; position:absolute;
+  top:0; right:0; left:0; height:2px;
+  background:linear-gradient(90deg, transparent, var(--neon), transparent);
+}
+.op-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:36px; align-items:center; }
+.op-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:'Share Tech Mono',monospace; font-size:.62rem; letter-spacing:3px;
+  color:var(--neon); border:1px solid rgba(0,255,224,.25);
+  background:rgba(0,255,224,.07); padding:5px 14px; border-radius:2px;
+  margin-bottom:16px;
+}
+.op-title { font-size:1.7rem; font-weight:900; color:var(--neon); margin-bottom:10px; text-shadow:var(--glow-n2); }
+.op-desc { font-size:.88rem; color:var(--text2); line-height:1.82; margin-bottom:22px; }
+.op-features { display:flex; flex-direction:column; gap:9px; margin-bottom:26px; }
+.op-feat { display:flex; align-items:flex-start; gap:10px; font-size:.83rem; color:var(--text2); }
+.op-feat-icon { color:var(--neon); font-size:.8rem; margin-top:2px; }
+.op-stats { display:flex; gap:24px; margin-bottom:28px; }
+.op-stat .n { font-family:'Share Tech Mono',monospace; font-size:1.4rem; color:var(--neon); }
+.op-stat .l { font-size:.72rem; color:var(--text3); }
+.op-join-btn {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:'Share Tech Mono',monospace; font-size:.82rem; letter-spacing:2px;
+  padding:14px 28px; border-radius:5px;
+  background:var(--neon); color:#000; font-weight:700;
+  transition:all .3s; box-shadow:var(--glow-n);
+}
+.op-join-btn:hover { background:#fff; box-shadow:0 0 40px rgba(0,255,224,.6); transform:translateY(-2px); }
+.op-visual {
+  background:var(--void); border:1px solid var(--border2);
+  border-radius:8px; overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+.op-vis-bar { background:rgba(0,255,224,.04); padding:8px 14px; display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--border2); }
+.op-vis-body { padding:16px; }
+.op-vis-row { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:4px; margin-bottom:6px; font-size:.78rem; transition:background .15s; }
+.op-vis-row:hover { background:rgba(0,255,224,.04); }
+.op-vis-row .num { font-family:'Share Tech Mono',monospace; font-size:.6rem; color:var(--text3); width:20px; }
+.op-vis-row .name { flex:1; color:var(--text); }
+.op-vis-row .tag { font-family:'Share Tech Mono',monospace; font-size:.58rem; padding:2px 7px; border-radius:2px; }
+.op-vis-row .prog { font-family:'Share Tech Mono',monospace; font-size:.7rem; }
+.t-beg { background:rgba(0,255,224,.06); border:1px solid rgba(0,255,224,.15); color:var(--neon); }
+.t-int { background:rgba(255,214,0,.06); border:1px solid rgba(255,214,0,.15); color:var(--gold); }
+.t-pro { background:rgba(229,57,53,.06); border:1px solid rgba(229,57,53,.15); color:var(--blood); }
+
+/* Other platforms grid */
+.ext-platforms { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+.ext-card {
+  background:var(--surface); border:1px solid var(--border2);
+  border-radius:8px; padding:22px;
+  transition:all .25s;
+}
+.ext-card:hover { transform:translateY(-4px); border-color:rgba(0,255,224,.2); box-shadow:0 8px 30px rgba(0,0,0,.4); }
+.ext-logo { font-size:1.8rem; margin-bottom:12px; }
+.ext-name { font-weight:700; font-size:1rem; margin-bottom:6px; }
+.ext-desc { font-size:.8rem; color:var(--text2); line-height:1.68; margin-bottom:14px; }
+.ext-tags { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:16px; }
+.ext-tag { font-family:'Share Tech Mono',monospace; font-size:.55rem; padding:2px 7px; border-radius:2px; background:rgba(0,255,224,.05); border:1px solid rgba(0,255,224,.12); color:var(--neon2); }
+.ext-link { font-family:'Share Tech Mono',monospace; font-size:.65rem; color:var(--text3); letter-spacing:1px; transition:color .15s; }
+.ext-link:hover { color:var(--neon); }
+
+/* ══════════════════════════════════
+   TOOLS SECTION
+══════════════════════════════════ */
+.tools-section { background:var(--void); }
+.tools-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.tool-card {
+  background:var(--surface); border:1px solid var(--border2);
+  border-radius:8px; overflow:hidden;
+  transition:all .25s;
+}
+.tool-card:hover { transform:translateY(-4px); }
+.tool-card:hover.t-n { border-color:var(--neon); box-shadow:0 0 20px rgba(0,255,224,.1); }
+.tool-card:hover.t-a { border-color:var(--acid); box-shadow:0 0 20px rgba(178,255,89,.1); }
+.tool-card:hover.t-f { border-color:var(--fire); box-shadow:0 0 20px rgba(255,107,53,.1); }
+.tool-card:hover.t-g { border-color:var(--gold); box-shadow:0 0 20px rgba(255,214,0,.1); }
+.tool-card:hover.t-v { border-color:#b388ff; box-shadow:0 0 20px rgba(179,136,255,.1); }
+.tool-card:hover.t-i { border-color:var(--ice); box-shadow:0 0 20px rgba(64,196,255,.1); }
+.tool-head { padding:14px 16px; background:rgba(0,0,0,.2); border-bottom:1px solid var(--border2); display:flex; align-items:center; gap:10px; }
+.tool-ico { font-size:1.1rem; }
+.tool-name { font-family:'Share Tech Mono',monospace; font-size:.85rem; flex:1; }
+.t-n .tool-name { color:var(--neon); }
+.t-a .tool-name { color:var(--acid); }
+.t-f .tool-name { color:var(--fire); }
+.t-g .tool-name { color:var(--gold); }
+.t-v .tool-name { color:#b388ff; }
+.t-i .tool-name { color:var(--ice); }
+.tool-level { font-family:'Share Tech Mono',monospace; font-size:.55rem; padding:2px 7px; border-radius:2px; }
+.tool-body { padding:14px 16px; }
+.tool-desc { font-size:.79rem; color:var(--text2); margin-bottom:12px; line-height:1.65; }
+
+/* ══════════════════════════════════
+   MINDSET SECTION
+══════════════════════════════════ */
+.mindset-section { background:var(--deep); }
+.mindset-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+.mindset-card {
+  background:var(--surface); border:1px solid var(--border2);
+  border-radius:10px; padding:26px;
+  position:relative; overflow:hidden;
+  transition:all .3s;
+}
+.mindset-card::after {
+  content:''; position:absolute;
+  bottom:0; right:0; left:0; height:1px;
+  opacity:0; transition:opacity .3s;
+}
+.mindset-card:hover { transform:translateY(-5px); }
+.mindset-card:hover::after { opacity:1; }
+.m-icon { font-size:2rem; margin-bottom:14px; display:block; }
+.m-title { font-size:1rem; font-weight:700; margin-bottom:10px; }
+.m-text { font-size:.82rem; color:var(--text2); line-height:1.75; }
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer {
+  background:var(--void);
+  border-top:1px solid var(--border);
+  padding:50px 24px 30px;
+  text-align:center;
+}
+.footer-logo { font-family:'Share Tech Mono',monospace; font-size:1.1rem; color:var(--neon); text-shadow:var(--glow-n2); letter-spacing:4px; margin-bottom:12px; }
+.footer-sub { font-size:.82rem; color:var(--text3); margin-bottom:24px; }
+.footer-links { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-bottom:30px; }
+.footer-link { font-family:'Share Tech Mono',monospace; font-size:.65rem; letter-spacing:2px; color:var(--text3); transition:color .15s; }
+.footer-link:hover { color:var(--neon); }
+.footer-copy { font-family:'Share Tech Mono',monospace; font-size:.55rem; color:var(--dim); letter-spacing:2px; }
+
+/* ══════════════════════════════════
+   PROGRESS BAR
+══════════════════════════════════ */
+.progress-bar { position:fixed; top:0; left:0; height:2px; background:var(--neon); z-index:9999; transition:width .1s; box-shadow:0 0 8px var(--neon); }
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+@media(max-width:768px) {
+  nav { padding:0 16px; gap:10px; }
+  .nav-links { display:none; }
+  .truth-grid { grid-template-columns:1fr; }
+  .op-grid { grid-template-columns:1fr; }
+  .op-visual { display:none; }
+  section { padding:60px 18px; }
+}
+@media(max-width:500px) {
+  .phases-nav { gap:6px; }
+  .phase-btn { font-size:.6rem; padding:6px 12px; }
+  .phase-header { flex-direction:column; text-align:center; }
+  .phase-time { margin:0 auto; }
+}
+
+/* Glowing border animation */
+@keyframes borderGlow {
+  0%,100% { opacity:.3; }
+  50% { opacity:1; }
+}
 </style>
 </head>
 <body>
 
-<header>
-<h1>ALBERT GONZALEZ</h1>
-<p>Kali Linux Academy - منصة تعليمية مجانية</p>
-</header>
+<!-- Progress bar -->
+<div class="progress-bar" id="prog"></div>
 
+<!-- BG Canvas -->
+<canvas id="bg-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<!-- ════════════════════ NAV ════════════════════ -->
 <nav>
-<button onclick="openPage('start')">الرئيسية</button>
-<button onclick="openPage('linux')">لينكس</button>
-<button onclick="openPage('network')">الشبكات</button>
-<button onclick="openPage('programming')">البرمجة</button>
-<button onclick="openPage('security')">الأمن السيبراني</button>
-<button onclick="openPage('tools')">أدوات Kali</button>
-<button onclick="openPage('terminalPage')">Terminal</button>
-<button onclick="openPage('lab')">مختبر CTF</button>
-<button onclick="openPage('exam')">اختبارات</button>
-<button onclick="openPage('ai')">مساعد AI</button>
-<button onclick="channel()">قناتي</button>
+  <div class="nav-brand">⬡ KALI<span>ACADEMY</span></div>
+  <div class="nav-sep"></div>
+  <div class="nav-links">
+    <button class="nav-link on" onclick="scrollTo_(0)">الرئيسية</button>
+    <button class="nav-link" onclick="scrollToId('roadmap')">خارطة الطريق</button>
+    <button class="nav-link" onclick="scrollToId('platform')">المنصة</button>
+    <button class="nav-link" onclick="scrollToId('tools')">الأدوات</button>
+  </div>
+  <a href="https://t.me/KaliLinux_Arabic" target="_blank" class="nav-tg">
+    ✈ انضم للمجتمع
+  </a>
 </nav>
 
-<!-- الرئيسية -->
-<section id="start" class="active">
-<div class="card">
-<h2>مرحباً بك في Kali Linux Academy</h2>
-<p>منصة تعليمية مجانية لتعلم الأمن السيبراني والتدريب العملي على أوامر Kali Linux.</p>
-<p>ابدأ بالدروس، طبق الأوامر في Terminal، وتحدى نفسك في مختبر CTF!</p>
-</div>
+<div class="wrap">
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">⬡ خارطة طريق المبتدئ ⬡</div>
+  <div class="hero-skull">💀</div>
+  <h1 class="hero-title">
+    من <span>صفر</span> إلى<br>محترف أمن سيبراني
+  </h1>
+  <p class="hero-sub">
+    الدليل الشامل والصريح لكل من يريد دخول عالم الأمن السيبراني — ليس بالأمنيات، بل بالطريق الصحيح والخطوات الحقيقية
+  </p>
+  <div class="hero-tag">LINUX · NETWORKING · PROGRAMMING · SECURITY</div>
+  <div class="hero-cta">
+    <a href="#roadmap" class="btn-primary" onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'});return false;">⬡ ابدأ خارطة الطريق</a>
+    <a href="https://t.me/KaliLinux_Arabic" target="_blank" class="btn-secondary">✈ قناة تيليغرام</a>
+  </div>
+  <div class="hero-warning">
+    <strong>⚠️ تحذير قانوني:</strong> أي استخدام لأدوات الأمن السيبراني على أنظمة بدون إذن صريح جريمة يعاقب عليها القانون. التعلم فقط على بيئات التدريب المرخصة.
+  </div>
+  <div class="scroll-hint">
+    <span>↓ SCROLL</span>
+  </div>
 </section>
 
-<!-- Linux -->
-<section id="linux">
-<div class="card">
-<h2>أساسيات Linux</h2>
-<p>لينكس هو أساس Kali Linux. أهم الأوامر:</p>
-<pre>
-ls       : عرض الملفات
-cd       : الدخول لمجلد
-pwd      : معرفة المسار الحالي
-mkdir    : إنشاء مجلد
-rm       : حذف ملف
-sudo     : تنفيذ الأمر بصلاحيات المدير
-apt install : تثبيت برامج
-</pre>
-<p>تطبيق عملي: انتقل للمختبر وجرب الأوامر.</p>
-</div>
+<!-- ════════════════════ TRUTH SECTION ════════════════════ -->
+<section class="truth-section">
+  <div class="container">
+    <span class="sec-tag" style="color:var(--blood)">⬡ &nbsp;الحقيقة أولاً</span>
+    <h2 class="sec-title">كالي لينكس <span style="color:var(--blood)">ليس</span> بطاقة مرور</h2>
+    <p class="sec-lead">كثير من المبتدئين يعتقدون أن تثبيت Kali Linux = هاكر. الحقيقة مختلفة تماماً. تعرف على الفرق بين الوهم والواقع.</p>
+    <div class="glow-line"></div>
+    <div class="truth-grid">
+      <div class="truth-card myth">
+        <div class="truth-badge">❌ خرافة</div>
+        <div class="truth-title">تثبيت Kali = هاكر</div>
+        <div class="truth-text">كثير من المبتدئين يثبتون Kali ويعتقدون أنهم أصبحوا محترفين. لكن كالي مجرد توزيعة لينكس فيها أدوات — بدون فهم الأساسيات لن تفهم حتى ما تفعله هذه الأدوات.</div>
+      </div>
+      <div class="truth-card real">
+        <div class="truth-badge">✓ الواقع</div>
+        <div class="truth-title">الاحتراف يبدأ بالأساسيات</div>
+        <div class="truth-text">محترف الأمن السيبراني يفهم كيف تعمل الأنظمة قبل كيف يخترقها. Linux + Networking + Programming + Security Concepts هذا الترتيب الصحيح.</div>
+      </div>
+      <div class="truth-card myth">
+        <div class="truth-badge">❌ خرافة</div>
+        <div class="truth-title">حفظ الأوامر = إتقان الأداة</div>
+        <div class="truth-text">تشغيل <code style="font-family:monospace;color:#ff8a80">nmap -A target</code> بدون فهم ما تعنيه النتيجة لا قيمة له. الأدوات وسيلة، والفهم هو الهدف.</div>
+      </div>
+      <div class="truth-card real">
+        <div class="truth-badge">✓ الواقع</div>
+        <div class="truth-title">الفهم قبل الأوامر</div>
+        <div class="truth-text">اسأل نفسك دائماً: لماذا؟ لماذا هذا الأمر؟ ماذا يعمل داخلياً؟ هذا التفكير هو ما يصنع الفرق بين مستخدم عادي ومحترف حقيقي.</div>
+      </div>
+      <div class="truth-card myth">
+        <div class="truth-badge">❌ خرافة</div>
+        <div class="truth-title">الاختراق = شاشات خضراء بالأفلام</div>
+        <div class="truth-text">الاختراق الحقيقي هو ساعات من الاستطلاع، وتحليل بيانات، وقراءة documentation، ومحاولات فاشلة. لا شيء من صورة الأفلام.</div>
+      </div>
+      <div class="truth-card real">
+        <div class="truth-badge">✓ الواقع</div>
+        <div class="truth-title">الصبر والمثابرة أساس النجاح</div>
+        <div class="truth-text">أقل تقدير للوصول لمستوى مقبول هو 6-12 شهر من الدراسة المنتظمة والتدريب العملي. كل من تراه محترفاً الآن مر بهذه المرحلة.</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- Network -->
-<section id="network">
-<div class="card">
-<h2>الشبكات</h2>
-<p>لفهم أدوات الاختراق يجب فهم الشبكات:</p>
-<ul>
-<li>IP Address</li>
-<li>Ports</li>
-<li>TCP / UDP</li>
-<li>DNS</li>
-<li>OSI Model</li>
-</ul>
-<p>أمثلة منافذ: 80 → HTTP, 443 → HTTPS, 22 → SSH</p>
-</div>
-</section>
+<!-- ════════════════════ ROADMAP ════════════════════ -->
+<section class="roadmap-section" id="roadmap">
+  <div class="container">
+    <span class="sec-tag" style="color:var(--neon)">⬡ &nbsp;خارطة الطريق</span>
+    <h2 class="sec-title" style="color:var(--neon)">المسار الكامل<br><span style="color:var(--text2);font-size:.7em;font-weight:400">4 مراحل أساسية للاحتراف</span></h2>
+    <p class="sec-lead">هذه خارطة الطريق الكاملة التي يتبعها كل محترف أمن سيبراني. لا تتجاهل أي مرحلة — كل مرحلة تبني على السابقة.</p>
 
-<!-- Programming -->
-<section id="programming">
-<div class="card">
-<h2>البرمجة</h2>
-<p>أفضل لغات الأمن السيبراني:</p>
-<ul><li>Python</li><li>Bash</li><li>JavaScript</li></ul>
-<pre>
-# مثال Python
-print("Hello Security")
-</pre>
-</div>
-</section>
+    <div class="phases-nav" id="phases-nav">
+      <button class="phase-btn on" onclick="showPhase('p1',this)">🐧 المرحلة 1 — Linux</button>
+      <button class="phase-btn" onclick="showPhase('p2',this)">🌐 المرحلة 2 — Networking</button>
+      <button class="phase-btn" onclick="showPhase('p3',this)">💻 المرحلة 3 — Programming</button>
+      <button class="phase-btn" onclick="showPhase('p4',this)">🔐 المرحلة 4 — Security</button>
+    </div>
 
-<!-- Security -->
-<section id="security">
-<div class="card">
-<h2>الأمن السيبراني</h2>
-<ul>
-<li>Vulnerabilities</li>
-<li>Exploits</li>
-<li>Privilege Escalation</li>
-<li>Web Security</li>
-</ul>
-<p>أشهر الثغرات: SQL Injection, XSS</p>
-</div>
-</section>
+    <!-- PHASE 1: LINUX -->
+    <div class="phase on" id="p1">
+      <div class="phase-header">
+        <div class="phase-icon">🐧</div>
+        <div class="phase-meta">
+          <div class="phase-num">PHASE 01 / 04</div>
+          <div class="phase-title" style="color:var(--neon)">أساسيات Linux</div>
+          <div class="phase-desc">قبل Kali يجب فهم Linux نفسه — الطرفية، نظام الملفات، الصلاحيات، إدارة النظام</div>
+        </div>
+        <div class="phase-time">⏱ مدة التعلم<br><strong style="color:var(--neon);font-size:1.2rem">4–8 أسابيع</strong></div>
+      </div>
 
-<!-- Tools -->
-<section id="tools">
-<div class="card">
-<h2>أدوات Kali</h2>
-<ul>
-<li>Nmap</li>
-<li>Metasploit</li>
-<li>Burp Suite</li>
-<li>Wireshark</li>
-<li>Hydra</li>
-</ul>
-</div>
-</section>
+      <div class="topics">
+        <!-- T1 -->
+        <div class="topic" id="t1">
+          <div class="topic-header" onclick="toggleTopic('t1')">
+            <span class="topic-icon">🖥️</span>
+            <span class="topic-name">لماذا Linux؟ وما الفرق مع ويندوز؟</span>
+            <span class="topic-badge" style="background:rgba(0,255,224,.06);border:1px solid rgba(0,255,224,.15);color:var(--neon)">أساسي</span>
+            <span class="topic-toggle">›</span>
+          </div>
+          <div class="topic-body">
+            <div class="t-intro">Linux نظام تشغيل مفتوح المصدر يشغّل 96% من خوادم الإنترنت، كل الـ Android، وأغلب الأجهزة الذكية. في عالم الأمن السيبراني، معظم أدوات الاختراق والتحليل مبنية لـ Linux لأنه يعطيك تحكماً كاملاً في كل شيء.</div>
+            <div class="concepts">
+              <div class="concept"><div class="concept-head"><span class="concept-icon">🌳</span><span class="concept-title">Open Source</span></div><div class="concept-desc">كودك مصدر Linux متاح للجميع — يمكنك تعديله، فهم كيف يعمل، وبناء أدواتك عليه. هذا أساس في الأمن السيبراني.</div></div>
+              <div class="concept"><div class="concept-head"><span class="concept-icon">🔐</span><span class="concept-title acid">الصلاحيات الكاملة</span></div><div class="concept-desc">في Linux لديك تحكم كامل في كل process، كل ملف، كل اتصال شبكة. ويندوز يخفي كثيراً من هذه التفاصيل.</div></div>
+              <div class="concept"><div class="concept-head"><span class="concept-icon">⚡</span><span class="concept-title fire">الأداء</span></div><div class="concept-desc">أخف وأسرع من ويندوز — يعمل بسلاسة حتى على أجهزة قديمة. مثالي للـ VMs والسيرفرات.</div></div>
+              <div class="concept"><div class="concept-head"><span class="concept-icon">🛠️</span><span class="concept-title gold">بيئة الاختراق</span></div><div class="concept-desc">كل أدوات الاختراق الكبيرة مثل Metasploit وWireshark وBurp Suite تعمل بشكل أفضل على Linux.</div></div>
+            </div>
+            <div class="subsec-title">⬡ &nbsp;توزيعات تعلّمها قبل Kali</div>
+            <div class="steps">
+              <div class="step"><div class="step-n">1</div><div class="step-b"><div class="step-t">Ubuntu — للتعلم الأساسي</div><div class="step-d">ابدأ بـ Ubuntu أو Debian لتعلم أساسيات Linux. واجهته صديقة للمبتدئين ومجتمعه ضخم. ثبّته في <code>VirtualBox</code> بجانب ويندوز.</div></div></div>
+              <div class="step"><div class="step-n">2</div><div class="step-b"><div class="step-t">استخدمه يومياً</div><div class="step-d">غيّر متصفحك، ملاحظاتك، وأعمالك اليومية لـ Linux. الاستخدام اليومي أسرع طريقة للتعلم الحقيقي.</div></div></div>
+              <div class="step"><div class="step-n">3</div><div class="step-b"><div class="step-t">ثم انتقل لـ Kali</div><div class="step-d">بعد إتقان الأساسيات، Kali ستصبح سهلة لأنها مبنية على Debian — نفس الأساس.</div></div></div>
+            </div>
+          </div>
+        </div>
 
-<!-- Terminal -->
-<section id="terminalPage">
-<div class="card">
-<h2>Terminal تفاعلي</h2>
-<div id="terminal"></div>
-<input id="cmd" placeholder="اكتب أمر مثل help">
-</div>
-</section>
+        <!-- T2 -->
+        <div class="topic" id="t2">
+          <div class="topic-header" onclick="toggleTopic('t2')">
+            <span class="topic-icon">📁</span>
+            <span class="topic-name">نظام الملفات وهيكل Linux</span>
+            <span class="topic-badge" style="background:rgba(0,255,224,.06);border:1px solid rgba(0,255,224,.15);color:var(--neon)">أساسي</span>
+            <span class="topic-toggle">›</span>
+          </div>
+          <div class="topic-body">
+            <div class="t-intro">في Linux كل شيء ملف — الأقراص، الشبكة، العمليات، حتى الأجهزة. فهم هيكل المجلدات أساسي لأي عمل في الأمن السيبراني.</div>
+            <table class="tbl">
+              <tr><th>المجلد</th><th>المحتوى</th><th>أهميته في الأمن</th></tr>
+              <tr><td class="tc">/</td><td>جذر كل النظام</td><td>نقطة انطلاق كل مسار</td></tr>
+              <tr><td class="tc">/etc</td><td>ملفات الإعداد</td><td>⭐ كلمات مرور، إعداد SSH، خدمات</td></tr>
+              <tr><td class="tc">/var/log</td><td>سجلات النظام</td><td>⭐ آثار الاختراق، تحليل الأدلة</td></tr>
+              <tr><td class="tc">/home</td><td>ملفات المستخدمين</td><td>ملفات شخصية، مفاتيح SSH</td></tr>
+              <tr><td class="tc">/root</td><td>مجلد المدير</td><td>أعلى صلاحية في النظام</td></tr>
+              <tr><td class="tc">/tmp</td><td>ملفات مؤقتة</td><td>⭐ يُستخدم كثيراً في الـ exploits</td></tr>
+              <tr><td class="tc">/opt</td><td>برامج إضافية</td><td>الأدوات الأمنية المثبتة يدوياً</td></tr>
+              <tr><td class="tc">/proc</td><td>معلومات العمليات</td><td>⭐ كنز للتحليل الجنائي</td></tr>
+              <tr><td class="tc">/dev</td><td>الأجهزة كملفات</td><td>الأقراص، الشبكة كملفات</td></tr>
+              <tr><td class="tc">/usr/share</td><td>موارد البرامج</td><td>WordLists، NSE Scripts في Kali</td></tr>
+            </table>
+            <div class="subsec-title">⬡ &nbsp;أوامر التنقل الأساسية</div>
+            <div class="terminal">
+              <div class="term-bar"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><span class="term-title">filesystem navigation</span><button class="cpbtn" onclick="CP(this,'pwd && ls -la && cd /etc && ls | head -20')">نسخ</button></div>
+              <div class="term-body">
+<span class="cm"># أين أنا الآن؟</span><br>
+<span class="p">user@kali:~$ </span><span class="c">pwd</span><br>
+<span class="o">/root</span><br><br>
+<span class="cm"># عرض محتوى المجلد بالتفاصيل</span><br>
+<span class="p">user@kali:~$ </span><span class="c">ls -la</span><br>
+<span class="o">total 40</span><br>
+<span class="o">drwx------ 5 root root 4096 Jan  1 10:00 .</span><br>
+<span class="o">-rw-r--r-- 1 root root  570 Jan  1 10:00 .bashrc</span><br><br>
+<span class="cm"># الانتقال بين المجلدات</span><br>
+<span class="p">user@kali:~$ </span><span class="c">cd /etc</span>       <span class="cm"> ← انتقل لمجلد</span><br>
+<span class="p">user@kali:/etc$ </span><span class="c">cd ..</span>     <span class="cm"> ← مجلد أعلى</span><br>
+<span class="p">user@kali:/$ </span><span class="c">cd ~</span>        <span class="cm"> ← المجلد الرئيسي</span><br>
+<span class="p">user@kali:~$ </span><span class="c">cd -</span>        <span class="cm"> ← المجلد السابق</span><br><br>
+<span class="cm"># شجرة المجلدات (مفيدة جداً)</span><br>
+<span class="p">user@kali:~$ </span><span class="c">tree -L 2 /etc</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-<!-- Lab -->
-<section id="lab">
-<div class="card">
-<h2>مختبر CTF</h2>
-<p>تحديات للتدريب العملي:</p>
-<div class="challenge">
-<span>1. اكتشف عنوان IP للجهاز الهدف.</span>
-<button onclick="completeChallenge(this)">تم</button>
-</div>
-<div class="challenge">
-<span>2. استخدم nmap لمسح الشبكة.</span>
-<button onclick="completeChallenge(this)">تم</button>
-</div>
-<div class="challenge">
-<span>3. تحليل حزمة شبكة باستخدام Wireshark.</span>
-<button onclick="completeChallenge(this)">تم</button>
-</div>
-</div>
-</section>
+        <!-- T3 -->
+        <div class="topic" id="t3">
+          <div class="topic-header" onclick="toggleTopic('t3')">
+            <span class="topic-icon">⌨️</span>
+            <span class="topic-name">الطرفية — Terminal القوة الحقيقية</span>
+            <span class="topic-badge" style="background:rgba(178,255,89,.06);border:1px solid rgba(178,255,89,.15);color:var(--acid)">مهم جداً</span>
+            <span class="topic-toggle">›</span>
+          </div>
+          <div class="topic-body">
+            <div class="t-intro">الطرفية هي قلب Linux — ليست مجرد "شاشة سوداء". كل ما تفعله بالواجهة الرسومية يمكن فعله بسطر أوامر واحد، وغالباً أسرع وأقوى.</div>
+            <div class="terminal">
+              <div class="term-bar"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><span class="term-title">terminal mastery</span><button class="cpbtn" onclick="CP(this,'# اختصارات: Ctrl+C=إيقاف, Ctrl+L=مسح, Tab=إكمال')">نسخ</button></div>
+              <div class="term-body">
+<span class="cm"># ═══ الاختصارات الضرورية ═══</span><br>
+<span class="hl">Ctrl+C</span>  <span class="cm">= إيقاف الأمر الجاري فوراً</span><br>
+<span class="hl">Ctrl+L</span>  <span class="cm">= مسح الشاشة (مثل clear)</span><br>
+<span class="hl">Ctrl+Z</span>  <span class="cm">= إيقاف مؤقت وإرسال للخلفية</span><br>
+<span class="hl">Ctrl+R</span>  <span class="cm">= بحث تكراري في سجل الأوامر</span><br>
+<span class="hl">Tab</span>     <span class="cm">= إكمال تلقائي (اضغطه دائماً!)</span><br>
+<span class="hl">↑ / ↓</span>   <span class="cm">= التنقل في الأوامر السابقة</span><br>
+<span class="hl">!!</span>      <span class="cm">= تكرار آخر أمر</span><br>
+<span class="hl">!nmap</span>   <span class="cm">= تشغيل آخر أمر يبدأ بـ nmap</span><br><br>
+<span class="cm"># ═══ إدارة الطرفية ═══</span><br>
+<span class="p">user@kali:~$ </span><span class="c">history</span>                  <span class="cm"> # سجل كل أوامرك</span><br>
+<span class="p">user@kali:~$ </span><span class="c">history | grep nmap</span>      <span class="cm"> # بحث في السجل</span><br>
+<span class="p">user@kali:~$ </span><span class="c">man ls</span>                   <span class="cm"> # دليل أي أمر (q=خروج)</span><br>
+<span class="p">user@kali:~$ </span><span class="c">ls --help</span>                <span class="cm"> # مساعدة سريعة</span><br>
+<span class="p">user@kali:~$ </span><span class="c">which nmap</span>               <span class="cm"> # أين مثبتة الأداة؟</span><br>
+<span class="p">user@kali:~$ </span><span class="c">type nmap</span>                <span class="cm"> # نوع الأمر</span><br><br>
+<span class="cm"># ═══ tmux — ضروري للمحترفين ═══</span><br>
+<span class="p">user@kali:~$ </span><span class="c">tmux new -s hack</span>         <span class="cm"> # جلسة جديدة</span><br>
+<span class="hl">Ctrl+b c</span>  <span class="cm">= نافذة جديدة</span><br>
+<span class="hl">Ctrl+b %</span>  <span class="cm">= تقسيم عمودي</span><br>
+<span class="hl">Ctrl+b "</span>  <span class="cm">= تقسيم أفقي</span><br>
+<span class="hl">Ctrl+b d</span>  <span class="cm">= فصل (الجلسة تبقى حية!)</span><br>
+<span class="p">user@kali:~$ </span><span class="c">tmux attach -t hack</span>      <span class="cm"> # العودة للجلسة</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-<!-- Exam -->
-<section id="exam">
-<div class="card">
-<h2>اختبارات المعرفة</h2>
-<button onclick="startExam()">ابدأ الاختبار</button>
-<p id="examBox"></p>
-</div>
-</section>
+        <!-- T4 -->
+        <div class="topic" id="t4">
+          <div class="topic-header" onclick="toggleTopic('t4')">
+            <span class="topic-icon">🔐</span>
+            <span class="topic-name">الصلاحيات — Permission System</span>
+            <span class="topic-badge" style="background:rgba(255,107,53,.06);border:1px solid rgba(255,107,53,.15);color:var(--fire)">حرج للأمن</span>
+            <span class="topic-toggle">›</span>
+          </div>
+          <div class="topic-body">
+            <div class="t-intro">نظام الصلاحيات في Linux هو مفهوم أساسي في الأمن السيبراني — فهمه ضروري سواء للدفاع (تأمين السيرفرات) أو الهجوم (PrivEsc و SUID exploitation).</div>
+            <div class="terminal">
+              <div class="term-bar"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><span class="term-title">permissions & users</span><button class="cpbtn" onclick="CP(this,'ls -la && chmod 755 script.sh && sudo -l')">نسخ</button></div>
+              <div class="term-body">
+<span class="cm"># قراءة الصلاحيات:</span><br>
+<span class="o">-rwxr-xr-x  1  root  users  4096  file.sh</span><br>
+<span class="cm">#  │││││││││</span><br>
+<span class="cm">#  │└┤└┤└┤  └── آخرون (r-x = 5)</span><br>
+<span class="cm">#  │ │ │ └──── مجموعة (r-x = 5)</span><br>
+<span class="cm">#  │ └─┘ ────── مالك (rwx = 7)</span><br>
+<span class="cm">#  └────────── نوع (- ملف، d مجلد)</span><br>
+<span class="cm"># r=4 قراءة | w=2 كتابة | x=1 تنفيذ</span><br><br>
+<span class="cm"># تغيير الصلاحيات</span><br>
+<span class="p">user@kali:~$ </span><span class="c">chmod 755 script.sh</span>         <span class="cm"> # rwxr-xr-x</span><br>
+<span class="p">user@kali:~$ </span><span class="c">chmod 644 config.txt</span>        <span class="cm"> # rw-r--r--</span><br>
+<span class="p">user@kali:~$ </span><span class="c">chmod 600 private_key.pem</span>   <span class="cm"> # rw------- (ضروري لمفاتيح SSH)</span><br>
+<span class="p">user@kali:~$ </span><span class="c">chmod +x script.sh</span>          <span class="cm"> # إضافة تنفيذ</span><br><br>
+<span class="cm"># ═══ مفهوم sudo و root ═══</span><br>
+<span class="p">user@kali:~$ </span><span class="c">whoami</span>  <span class="o">→ kali</span>            <span class="cm"> # المستخدم الحالي</span><br>
+<span class="p">user@kali:~$ </span><span class="c">sudo whoami</span>  <span class="o">→ root</span>       <span class="cm"> # تنفيذ كـ root</span><br>
+<span class="p">user@kali:~$ </span><span class="c">sudo -l</span>                     <span class="cm"> # ← الأمر الأول في PrivEsc!</span><br>
+<span class="p">user@kali:~$ </span><span class="c">id</span>                          <span class="cm"> # UID, GID, المجموعات</span><br><br>
+<span class="cm"># ═══ SUID — تصعيد الصلاحيات ═══</span><br>
+<span class="cm"># ملفات SUID تشتغل بصلاحيات مالكها وليس من ينفذها</span><br>
+<span class="p">user@kali:~$ </span><span class="c">find / -perm -u=s -type f 2>/dev/null</span>  <span class="cm"> # ← مهم جداً!</span>
+              </div>
+            </div>
+            <div class="box tip"><div class="box-t">💡 نصيحة</div>gtfobins.github.io موقع يحتوي على طرق استغلال كل binary لديه SUID أو sudo. احفظ هذا الرابط.</div>
+          </div>
+        </div>
 
-<!-- AI -->
-<section id="ai">
-<div class="card">
-<h2>مساعد AI</h2>
-<input id="aiQuestion" placeholder="اسأل عن Kali Linux">
-<button onclick="askAI()">اسأل</button>
-<p id="aiAnswer"></p>
-</div>
-</section>
-
-<footer>
-<p>&copy; 2026 Kali Linux Academy</p>
-</footer>
-
-<script>
-// Navigation
-function openPage(id){
-document.querySelectorAll("section").forEach(s=>s.classList.remove("active"))
-document.getElementById(id).classList.add("active")
-}
-
-// Telegram
-function channel(){ window.open("https://t.me/KaliLinux_Arabic") }
-
-// Terminal
-const terminal=document.getElementById("terminal")
-const cmd=document.getElementById("cmd")
-function log(text){ if(terminal) { terminal.innerHTML+=text+"<br>"; terminal.scrollTop=terminal.scrollHeight; } }
-if(cmd){
-cmd.addEventListener("keydown",function(e){
-if(e.key==="Enter"){
-let c=cmd.value
-log("> "+c)
-if(c==="help") log("commands: help linux tools whoami clear")
-else if(c==="whoami") log("kali_student")
-else if(c==="linux") log("ls cd pwd sudo mkdir rm")
-else if(c==="tools") log("nmap metasploit burp wireshark")
-else if(c==="clear") terminal.innerHTML=""
-else log("command not found")
-cmd.value=""
-}
-})
-if(terminal) { log("Kali Terminal"); log("type help"); }
-}
-
-// Challenges
-function completeChallenge(btn){
-btn.previousElementSibling.classList.add("completed")
-btn.disabled=true
-btn.innerText="تم ✔"
-}
-
-// Exam
-function startExam(){
-document.getElementById("examBox").innerHTML=
-"سؤال: ما وظيفة Nmap ؟ <br><br>الإجابة: فحص الشبكات واكتشاف الأجهزة."
-}
-
-// AI Placeholder
-function askAI(){
-let q=document.getElementById("aiQuestion").value
-document.getElementById("aiAnswer").innerText=
-"جواب تلقائي على السؤال: '"+q+"' (لتشغيل AI حقيقي تحتاج OpenAI API)"
-}
-</script>
-
-</body>
-</html>
+        <!-- T5 -->
+        <div class="topic" id="t5">
+          <div class="topic-header" onclick="toggleTopic('t5')">
+            <span class="topic-icon">⚡</span>
+            <span class="topic-name">العمليات، Pipes والـ Redirection</span>
+            <span class="topic-badge" style="background:rgba(0,255,224,.06);border:1px solid rgba(0,255,224,.15);color:var(--neon)">أساسي</span>
+            <span class="topic-toggle">›</span>
+          </div>
+          <div class="topic-body">
+            <div class="t-intro">القوة الحقيقية للطرفية تأتي من ربط الأوامر ببعضها عبر Pipes. هذا ما يميّز محترف Linux عن مستخدم عادي — يمكنك بناء "خط إنتاج" من أوامر بسيطة ينجز مهام معقدة.</div>
+            <div class="terminal">
+              <div class="term-bar"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><span class="term-title">pipes, redirection, processes</span><button class="cpbtn" onclick="CP(this,'nmap -sV target | tee scan.txt && grep open scan.txt')">نسخ</button></div>
+              <div class="term-body">
+<span class="cm"># ═══ Redirection ═══</span><br>
+<span class="p">user@kali:~$ </span><span class="c">nmap target > scan.txt</span>         <span class="cm"> # حفظ في ملف (يستبدل)</span><br>
+<span class="p">user@kali:~$ </span><span class="c">nmap target >> scan.txt</span>        <span class="cm"> # إضافة للنهاية</span><br>
+<span class="p">user@kali:~$ </span><span class="c">nmap target 2>/dev/null</span>        <span class="cm"> # تجاهل الأخطاء</span><br>
+<span class="p">user@kali:~$ </span><span class="c">nmap target 2>&1 | less</span>        <span class="cm"> # دمج stdout+stderr</span><br><br>
+<span class="cm"># ═══ Pipes | ═══</span><br>
+<span class="p">user@kali:~$ </span><span class="c">cat /etc/passwd | grep bash</span>    <span class="cm"> # المستخدمين الذين لهم bash</span><br>
+<span class="p">user@kali:~$ </span><span class="c">ls -la | sort -k5 -rn | head -10</span> <span class="cm"> # أكبر 10 ملفات</span><br>
+<span class="p">user@kali:~$ </span><span class="c">nmap -sV target | tee scan.txt</span> <span class="cm"> # شاشة + ملف في آن واحد!</span><br>
+<span class="p">user@kali:~$ </span><span class="c">cat ips.txt | sort | uniq</span>       <span class="cm"> # إزالة التكرار</span><br><br>
+<span class="cm"># ═══ grep — بحث قوي ═══</span><br>
+<span class="p">user@kali:~$ </span><span class="c">grep "root" /etc/passwd</span>        <span class="cm"> # بحث في ملف</span><br>
+<span class="p">user@kali:~$ </span><span class="c">grep -r "password" /etc/ 2>/dev/null</span> <span class="cm"> # بحث تكراري</span><br>
+<span class="p">user@kali:~$ </span><span class="c">grep -i -n "error" log.txt</span>    <span class="cm"> # غير حساس + أرقام</span><br>
+<span class="p">user@kali:~$ </span><span class="c">grep -v "nologin" /etc/passwd</span>  <span class="cm"> # استثناء</span><br><br>
+<span class="cm"># ═══ find ═══</span><br>
+<span class="p">user@kali:~$ </span><span class="c">find / -name "*.conf" 2>/dev/null</span>   <span class="cm"> # بالاسم</span><br>
+<span class="p">user@kali:~$ </span><span class="c">find / -perm -4000 2>/dev/null</span>      <span class="cm"> # SUID files</span><br>
+<span class="p">user@kali:~$ </span><span class="c">find / -mtime -1 2>/dev/null</span>        <span class
