@@ -3,48 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Albert Gonzalez | Kali Linux Arabic Master Guide</title>
-
+  <title>Kali Linux Arabic Master Guide | Albert Gonzalez</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-
   <style>
     :root{
-      --bg:#040708;
-      --bg2:#071012;
-      --panel:#0b1417;
-      --panel2:#0f1b1f;
-      --card:#0a1315;
-      --line:#17383e;
+      --bg:#030607;
+      --bg2:#071114;
+      --panel:#091416;
+      --panel2:#0d1a1d;
+      --card:#0b1417;
+      --line:#14343a;
       --green:#00ff84;
-      --green-soft:#00d46d;
+      --green2:#00d46d;
       --cyan:#00d9ff;
+      --blue:#65b9ff;
       --yellow:#ffd54f;
-      --red:#ff6565;
-      --text:#defff4;
-      --muted:#8fb8ae;
-      --dim:#6f8f87;
+      --red:#ff6666;
+      --text:#ddfff4;
+      --muted:#8db8ad;
+      --dim:#6f8f86;
       --glow:0 0 18px rgba(0,255,132,.12);
       --glow-strong:0 0 28px rgba(0,255,132,.22);
       --radius:18px;
+      --sidebar:300px;
     }
 
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
-
-    html{
-      scroll-behavior:smooth;
-    }
-
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{
       font-family:'Tajawal',sans-serif;
       background:
-        radial-gradient(circle at top center, rgba(0,255,132,.08), transparent 26%),
-        linear-gradient(180deg,#020506 0%, #04090a 20%, #071113 100%);
+        radial-gradient(circle at top center, rgba(0,255,132,.07), transparent 25%),
+        linear-gradient(180deg,#020506 0%,#050b0d 30%,#071114 100%);
       color:var(--text);
       min-height:100vh;
       overflow-x:hidden;
@@ -71,89 +63,183 @@
       pointer-events:none;
     }
 
-    .wrap{
+    .app{
       position:relative;
       z-index:2;
-      width:min(1280px,94%);
-      margin:auto;
-      padding:20px 0 80px;
+      display:grid;
+      grid-template-columns: var(--sidebar) 1fr;
+      min-height:100vh;
     }
 
-    .topbar{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-bottom:16px;
-      border:1px solid rgba(23,56,62,.95);
-      background:rgba(9,18,20,.95);
-      border-radius:16px;
-      padding:12px 14px;
+    .sidebar{
+      position:sticky;
+      top:0;
+      height:100vh;
+      overflow:auto;
+      padding:18px 14px 22px;
+      border-left:1px solid rgba(20,52,58,.95);
+      background:linear-gradient(180deg, rgba(9,20,22,.98), rgba(7,13,15,.98));
       box-shadow:var(--glow);
     }
 
-    .brand-mini{
+    .brand{
+      border:1px solid rgba(0,255,132,.18);
+      background:linear-gradient(180deg, rgba(0,255,132,.08), rgba(0,255,132,.02));
+      border-radius:22px;
+      padding:18px 14px;
+      text-align:center;
+      box-shadow:var(--glow);
+      margin-bottom:14px;
+    }
+
+    .brand .ascii{
+      font-family:'Share Tech Mono',monospace;
+      font-size:34px;
+      color:var(--green);
+      text-shadow:0 0 14px rgba(0,255,132,.6);
+      line-height:1;
+      letter-spacing:3px;
+      margin-bottom:10px;
+      font-weight:700;
+    }
+
+    .brand .name{
+      display:inline-block;
+      border:1px solid rgba(0,255,132,.18);
+      border-radius:999px;
+      padding:8px 12px;
+      background:rgba(255,255,255,.02);
+      font-family:'Share Tech Mono',monospace;
+      font-size:12px;
+      margin-bottom:10px;
+    }
+
+    .brand p{
+      color:var(--muted);
+      line-height:1.85;
+      font-size:13px;
+    }
+
+    .search-box{
       display:flex;
       align-items:center;
       gap:10px;
-      flex-wrap:wrap;
+      border:1px solid rgba(20,52,58,.95);
+      border-radius:14px;
+      padding:10px 12px;
+      background:rgba(9,18,20,.96);
+      box-shadow:var(--glow);
+      margin-bottom:14px;
     }
 
-    .brand-badge{
+    .search-box input{
+      width:100%;
+      border:none;
+      background:transparent;
+      outline:none;
+      color:var(--text);
+      font-family:'Tajawal',sans-serif;
+      font-size:14px;
+    }
+
+    .side-stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .mini{
+      border:1px solid rgba(20,52,58,.95);
+      border-radius:14px;
+      padding:12px;
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      box-shadow:var(--glow);
+      text-align:center;
+    }
+
+    .mini .n{
       font-family:'Share Tech Mono',monospace;
       color:var(--green);
       font-size:20px;
       font-weight:700;
-      text-shadow:0 0 12px rgba(0,255,132,.6);
+      margin-bottom:4px;
     }
 
-    .owner-badge{
-      border:1px solid rgba(0,255,132,.18);
-      background:rgba(0,255,132,.04);
-      border-radius:999px;
-      padding:6px 10px;
+    .mini .t{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.7;
+    }
+
+    .menu-title{
+      color:var(--dim);
       font-family:'Share Tech Mono',monospace;
       font-size:12px;
-      color:#dcfff2;
+      letter-spacing:1px;
+      margin:10px 4px 8px;
+      text-transform:uppercase;
     }
 
-    .topbar-right{
+    .nav-list{
+      display:grid;
+      gap:8px;
+    }
+
+    .nav-btn{
+      width:100%;
+      text-align:right;
+      border:1px solid rgba(20,52,58,.95);
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      color:var(--text);
+      border-radius:14px;
+      padding:12px 14px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s ease;
+      box-shadow:var(--glow);
+      font-family:'Tajawal',sans-serif;
       display:flex;
       align-items:center;
+      justify-content:space-between;
       gap:8px;
-      flex-wrap:wrap;
     }
 
-    .chip{
-      border:1px solid rgba(255,255,255,.05);
-      background:rgba(255,255,255,.02);
-      border-radius:999px;
-      padding:6px 10px;
-      font-size:12px;
-      color:#ddfff2;
+    .nav-btn:hover,.nav-btn.active{
+      color:var(--green);
+      border-color:rgba(0,255,132,.32);
+      transform:translateY(-1px);
+      box-shadow:var(--glow-strong);
+    }
+
+    .content{
+      padding:20px 20px 70px;
+      min-width:0;
+    }
+
+    .mobile-top{
+      display:none;
+      margin-bottom:12px;
+    }
+
+    .mobile-toggle{
+      width:100%;
+      border:none;
+      border-radius:14px;
+      padding:12px 14px;
+      cursor:pointer;
+      color:var(--green);
       font-family:'Share Tech Mono',monospace;
-    }
-
-    .live-dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:var(--green);
-      box-shadow:0 0 14px rgba(0,255,132,.9);
-      animation:pulse 1.6s infinite;
-    }
-
-    @keyframes pulse{
-      0%,100%{transform:scale(1);opacity:1}
-      50%{transform:scale(.8);opacity:.7}
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      border:1px solid rgba(20,52,58,.95);
+      box-shadow:var(--glow);
     }
 
     .hero{
-      border:1px solid rgba(23,56,62,.95);
-      background:linear-gradient(180deg, rgba(9,18,20,.97), rgba(7,13,15,.95));
+      border:1px solid rgba(20,52,58,.95);
+      background:linear-gradient(180deg, rgba(9,18,20,.98), rgba(7,13,15,.96));
       border-radius:28px;
-      padding:30px 24px;
+      padding:28px 24px;
       box-shadow:var(--glow-strong);
       position:relative;
       overflow:hidden;
@@ -164,26 +250,26 @@
       content:"";
       position:absolute;
       bottom:0;
-      right:50%;
-      transform:translateX(50%);
-      width:min(620px,86%);
+      left:50%;
+      transform:translateX(-50%);
+      width:min(700px,85%);
       height:1px;
       background:linear-gradient(90deg, transparent, var(--green), transparent);
-      box-shadow:0 0 14px rgba(0,255,132,.35);
+      box-shadow:0 0 16px rgba(0,255,132,.35);
     }
 
     .hero-grid{
       display:grid;
-      grid-template-columns:1.3fr .9fr;
+      grid-template-columns:1.2fr .9fr;
       gap:18px;
       align-items:center;
     }
 
     .hero h1{
-      font-size:clamp(24px,4vw,46px);
-      color:#f4fff9;
-      margin-bottom:12px;
+      font-size:clamp(26px,4vw,48px);
       line-height:1.2;
+      color:#f3fff8;
+      margin-bottom:12px;
     }
 
     .hero p{
@@ -210,34 +296,73 @@
       font-family:'Share Tech Mono',monospace;
     }
 
-    .side-panels{
+    .hero-panels{
       display:grid;
       gap:10px;
     }
 
-    .panel-box{
-      border:1px solid rgba(23,56,62,.95);
+    .panel{
+      border:1px solid rgba(20,52,58,.95);
       background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
       border-radius:16px;
       padding:14px;
       box-shadow:var(--glow);
     }
 
-    .panel-box h3{
+    .panel h3{
       color:var(--green);
       font-family:'Share Tech Mono',monospace;
       font-size:15px;
       margin-bottom:8px;
     }
 
-    .panel-box p{
+    .panel p{
       color:#defff4;
-      line-height:1.85;
+      line-height:1.8;
       font-size:14px;
     }
 
-    .warn-banner,
-    .safe-banner{
+    .status-line{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      border:1px solid rgba(20,52,58,.95);
+      border-radius:16px;
+      padding:12px 14px;
+      background:rgba(9,18,20,.95);
+      box-shadow:var(--glow);
+      margin-bottom:16px;
+    }
+
+    .status-left,.status-right{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .chip{
+      border:1px solid rgba(255,255,255,.05);
+      background:rgba(255,255,255,.02);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      color:#ddfff2;
+      font-family:'Share Tech Mono',monospace;
+    }
+
+    .live-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 14px rgba(0,255,132,.9);
+      animation:pulse 1.6s infinite;
+    }
+
+    .warn,.safe{
       border-radius:16px;
       padding:15px 16px;
       line-height:1.95;
@@ -245,92 +370,44 @@
       box-shadow:var(--glow);
     }
 
-    .warn-banner{
-      border:1px solid rgba(255,101,101,.20);
-      background:linear-gradient(180deg, rgba(36,10,10,.56), rgba(18,8,8,.76));
+    .warn{
+      border:1px solid rgba(255,102,102,.22);
+      background:linear-gradient(180deg, rgba(35,10,10,.58), rgba(18,8,8,.76));
       color:#ffd9d9;
     }
 
-    .safe-banner{
+    .safe{
       border:1px solid rgba(0,255,132,.18);
       background:linear-gradient(180deg, rgba(8,22,18,.76), rgba(6,14,12,.80));
       color:#defff3;
     }
 
-    .quick-links{
+    .toolbar{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
       gap:10px;
       margin-bottom:18px;
     }
 
-    .nav-link-btn{
-      text-decoration:none;
+    .toolbtn{
+      border:1px solid rgba(20,52,58,.95);
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
       color:#dcfff3;
       font-weight:700;
       text-align:center;
-      border:1px solid rgba(23,56,62,.95);
-      background:linear-gradient(180deg, rgba(10,19,21,.95), rgba(7,13,15,.95));
       border-radius:14px;
       padding:12px 14px;
       transition:.22s ease;
       box-shadow:var(--glow);
       cursor:pointer;
       font-family:'Tajawal',sans-serif;
-      font-size:16px;
     }
 
-    .nav-link-btn:hover,
-    .nav-link-btn.active{
+    .toolbtn:hover,.toolbtn.active{
       color:var(--green);
-      border-color:rgba(0,255,132,.34);
+      border-color:rgba(0,255,132,.32);
       transform:translateY(-2px);
       box-shadow:var(--glow-strong);
-    }
-
-    .mini-tabs{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      justify-content:center;
-      margin-bottom:18px;
-    }
-
-    .tab-btn{
-      border:none;
-      cursor:pointer;
-      background:linear-gradient(180deg, rgba(9,18,20,.96), rgba(7,12,14,.96));
-      border:1px solid rgba(23,56,62,.95);
-      color:#ddfff4;
-      padding:10px 14px;
-      border-radius:12px;
-      transition:.2s ease;
-      box-shadow:var(--glow);
-      font-size:14px;
-      font-weight:700;
-      font-family:'Tajawal',sans-serif;
-    }
-
-    .tab-btn:hover,
-    .tab-btn.active{
-      color:var(--green);
-      border-color:rgba(0,255,132,.34);
-      transform:translateY(-1px);
-      box-shadow:var(--glow-strong);
-    }
-
-    .section{
-      display:none;
-      animation:fade .25s ease;
-    }
-
-    .section.active{
-      display:block;
-    }
-
-    @keyframes fade{
-      from{opacity:0;transform:translateY(6px)}
-      to{opacity:1;transform:translateY(0)}
     }
 
     .section-head{
@@ -341,13 +418,13 @@
       flex-wrap:wrap;
       padding:10px 4px 12px;
       border-bottom:1px solid rgba(0,255,132,.08);
-      margin:6px 0 16px;
+      margin:8px 0 16px;
     }
 
     .section-head h2{
-      font-family:'Share Tech Mono',monospace;
       color:var(--cyan);
-      font-size:clamp(18px,2.6vw,30px);
+      font-family:'Share Tech Mono',monospace;
+      font-size:clamp(20px,2.8vw,32px);
     }
 
     .section-head span{
@@ -355,22 +432,22 @@
       font-size:14px;
     }
 
-    .stats-grid{
+    .overview-stats{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
       gap:12px;
       margin-bottom:18px;
     }
 
-    .stat-card{
-      border:1px solid rgba(23,56,62,.95);
+    .stat{
+      border:1px solid rgba(20,52,58,.95);
       border-radius:16px;
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
       padding:15px;
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
       box-shadow:var(--glow);
     }
 
-    .stat-card .num{
+    .stat .num{
       font-family:'Share Tech Mono',monospace;
       color:var(--green);
       font-size:28px;
@@ -378,74 +455,151 @@
       margin-bottom:6px;
     }
 
-    .stat-card .txt{
+    .stat .txt{
       color:#dcfff3;
       line-height:1.8;
       font-size:14px;
     }
 
-    .cards{
+    #sectionsContainer{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
       gap:16px;
-      margin-bottom:20px;
     }
 
-    .card{
-      background:linear-gradient(180deg, rgba(9,18,20,.98), rgba(7,13,15,.98));
-      border:1px solid rgba(23,56,62,.95);
-      border-radius:18px;
+    .section-card{
+      border:1px solid rgba(20,52,58,.95);
+      border-radius:20px;
       overflow:hidden;
+      background:linear-gradient(180deg, rgba(9,18,20,.98), rgba(7,13,15,.98));
       box-shadow:var(--glow);
       transition:.22s ease;
     }
 
-    .card:hover{
+    .section-card:hover{
       border-color:rgba(0,255,132,.28);
       box-shadow:var(--glow-strong);
-      transform:translateY(-1px);
     }
 
-    .card-head{
+    .section-card.hidden{
+      display:none;
+    }
+
+    .section-top{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:8px;
-      padding:12px 14px;
+      gap:10px;
+      padding:14px 16px;
       background:linear-gradient(180deg, rgba(0,255,132,.08), rgba(0,255,132,.02));
       border-bottom:1px solid rgba(0,255,132,.08);
     }
 
-    .badge{
-      border-radius:999px;
+    .section-top-left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .index-badge{
+      min-width:44px;
+      height:44px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
       border:1px solid rgba(0,255,132,.18);
-      background:rgba(0,255,132,.05);
-      padding:4px 8px;
-      font-size:11px;
+      background:rgba(0,255,132,.06);
+      color:var(--green);
+      font-family:'Share Tech Mono',monospace;
+      font-weight:700;
+    }
+
+    .title-group h3{
+      font-size:20px;
+      color:#f0fff8;
+      margin-bottom:3px;
+    }
+
+    .title-group p{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .cat-badge{
+      border:1px solid rgba(255,255,255,.06);
+      background:rgba(255,255,255,.02);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
       color:#dcfff2;
       white-space:nowrap;
     }
 
-    .card-title{
-      font-family:'Share Tech Mono',monospace;
+    .expand-btn{
+      border:none;
+      cursor:pointer;
+      padding:10px 14px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(0,255,132,.14), rgba(0,255,132,.06));
       color:var(--green);
-      font-size:17px;
-      font-weight:700;
+      font-family:'Share Tech Mono',monospace;
+      font-size:12px;
+      transition:.2s ease;
     }
 
-    .card-body{
-      padding:15px 14px 14px;
+    .expand-btn:hover{
+      box-shadow:0 0 14px rgba(0,255,132,.18);
     }
 
-    .card-desc{
-      color:#dcfff4;
-      line-height:1.9;
+    .section-body{
+      padding:16px;
+      display:none;
+    }
+
+    .section-card.open .section-body{
+      display:block;
+    }
+
+    .section-intro{
+      color:#ddfff4;
+      line-height:1.95;
+      margin-bottom:14px;
       font-size:15px;
-      margin-bottom:12px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:14px;
+    }
+
+    .box{
+      border:1px solid rgba(20,52,58,.95);
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      padding:14px;
+      box-shadow:var(--glow);
+    }
+
+    .box h4{
+      color:var(--green);
+      font-family:'Share Tech Mono',monospace;
+      font-size:15px;
+      margin-bottom:10px;
+    }
+
+    .box ul{
+      padding-right:18px;
+      line-height:2;
+      color:#defff4;
+    }
+
+    .box li{
+      margin-bottom:2px;
     }
 
     .terminal{
-      border:1px solid rgba(23,56,62,.95);
+      border:1px solid rgba(20,52,58,.95);
       border-radius:12px;
       overflow:hidden;
       background:#03090a;
@@ -458,7 +612,7 @@
       justify-content:space-between;
       gap:8px;
       padding:9px 10px;
-      border-bottom:1px solid rgba(23,56,62,.75);
+      border-bottom:1px solid rgba(20,52,58,.75);
       color:var(--dim);
       font-family:'Share Tech Mono',monospace;
       font-size:11px;
@@ -469,20 +623,12 @@
       gap:6px;
     }
 
-    .dot{
-      width:9px;
-      height:9px;
-      border-radius:50%;
-    }
-
+    .dot{width:9px;height:9px;border-radius:50%}
     .dot.red{background:var(--red)}
     .dot.yellow{background:var(--yellow)}
     .dot.green{background:var(--green)}
 
-    .term-code-wrap{
-      position:relative;
-    }
-
+    .term-code-wrap{position:relative}
     .term-code{
       direction:ltr;
       text-align:left;
@@ -490,8 +636,8 @@
       padding:12px 12px 48px;
       font-family:'Share Tech Mono',monospace;
       color:#bfffe0;
-      line-height:1.9;
-      font-size:12.7px;
+      line-height:1.85;
+      font-size:12.6px;
     }
 
     .copy-btn{
@@ -509,123 +655,7 @@
       transition:.2s ease;
     }
 
-    .copy-btn:hover{
-      box-shadow:0 0 14px rgba(0,255,132,.18);
-    }
-
-    .toggle-btn{
-      margin-top:12px;
-      width:100%;
-      border:none;
-      cursor:pointer;
-      border-radius:10px;
-      padding:10px 12px;
-      background:linear-gradient(180deg, rgba(0,255,132,.12), rgba(0,255,132,.05));
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      transition:.2s ease;
-    }
-
-    .toggle-btn:hover{
-      box-shadow:0 0 14px rgba(0,255,132,.18);
-    }
-
-    .extra{
-      display:none;
-      margin-top:12px;
-      padding:12px;
-      border:1px solid rgba(0,255,132,.10);
-      border-radius:12px;
-      background:rgba(0,255,132,.03);
-      color:#dcfff2;
-      line-height:1.9;
-      font-size:14px;
-    }
-
-    .extra.show{
-      display:block;
-    }
-
-    .roadmap{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-      gap:14px;
-      margin-bottom:20px;
-    }
-
-    .step{
-      border:1px solid rgba(23,56,62,.95);
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      border-radius:16px;
-      padding:16px;
-      box-shadow:var(--glow);
-    }
-
-    .step h3{
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      font-size:18px;
-      margin-bottom:8px;
-    }
-
-    .step p{
-      color:#dcfff3;
-      line-height:1.9;
-      font-size:15px;
-    }
-
-    .glossary{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:14px;
-      margin-bottom:20px;
-    }
-
-    .glossary-item{
-      border:1px solid rgba(23,56,62,.95);
-      border-radius:16px;
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      padding:14px;
-      box-shadow:var(--glow);
-    }
-
-    .glossary-item h3{
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      font-size:17px;
-      margin-bottom:8px;
-    }
-
-    .glossary-item p{
-      color:#defff4;
-      line-height:1.85;
-      font-size:14px;
-    }
-
-    .faq{
-      display:grid;
-      gap:12px;
-      margin-bottom:20px;
-    }
-
-    .faq-item{
-      border:1px solid rgba(23,56,62,.95);
-      border-radius:16px;
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      padding:15px 16px;
-      box-shadow:var(--glow);
-    }
-
-    .faq-item h3{
-      color:var(--green);
-      margin-bottom:8px;
-      font-size:18px;
-    }
-
-    .faq-item p{
-      color:#defff4;
-      line-height:1.9;
-    }
+    .copy-btn:hover{box-shadow:0 0 14px rgba(0,255,132,.18)}
 
     .telegram{
       margin-top:28px;
@@ -677,341 +707,384 @@
       font-size:12px;
     }
 
-    @media (max-width:900px){
-      .hero-grid{
-        grid-template-columns:1fr;
+    @media (max-width:1100px){
+      .app{grid-template-columns:1fr}
+      .sidebar{
+        position:relative;
+        height:auto;
+        display:none;
+        border-left:none;
+        border-bottom:1px solid rgba(20,52,58,.95);
       }
+      .sidebar.show{display:block}
+      .mobile-top{display:block}
+      .hero-grid{grid-template-columns:1fr}
+      .content{padding:16px 16px 60px}
     }
 
-    @media (max-width:760px){
-      .cards{
-        grid-template-columns:1fr;
-      }
-
-      .quick-links{
-        grid-template-columns:repeat(2,1fr);
-      }
-
-      .stats-grid{
-        grid-template-columns:repeat(2,1fr);
-      }
+    @media (max-width:860px){
+      .grid{grid-template-columns:1fr}
     }
 
-    @media (max-width:520px){
-      .quick-links,
-      .stats-grid{
-        grid-template-columns:1fr;
-      }
+    @media (max-width:640px){
+      .toolbar,.overview-stats{grid-template-columns:1fr}
+      .side-stats{grid-template-columns:1fr 1fr}
     }
   </style>
 </head>
 <body>
   <canvas id="matrix"></canvas>
 
-  <div class="wrap">
-    <div class="topbar">
-      <div class="brand-mini">
-        <div class="brand-badge">KALI V3</div>
-        <div class="owner-badge">Albert Gonzalez</div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="ascii">KALI</div>
+        <div class="name">Albert Gonzalez</div>
+        <p>موقع عربي احترافي لكالي لينكس من الصفر إلى مستوى قوي، بتصميم خبير وتنقل كامل بين أكثر من 50 قسم.</p>
       </div>
-      <div class="topbar-right">
-        <span class="chip">Single File Fixed</span>
-        <span class="chip" id="typingStatus">root@kali:~# system knowledge online</span>
-        <span class="live-dot"></span>
+
+      <div class="search-box">
+        <span>🔎</span>
+        <input id="sidebarSearch" type="text" placeholder="ابحث عن قسم...">
       </div>
-    </div>
 
-    <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <h1>الدليل العربي المتكامل لكالي لينكس</h1>
-          <p>
-            هذه نسخة مصححة بالكامل حتى تشتغل الأقسام عند الضغط عليها بشكل صحيح.
-            تقدر الآن تتنقل بين: نظرة عامة، أدوات كالي، خطة 30 يوم، المصطلحات، وFAQ.
-          </p>
-          <p>
-            الموقع تعليمي ومنظم حتى يعطيك شكل احترافي واضح، مع أزرار نسخ للأوامر
-            ورابط قناة تليجرام شغال.
-          </p>
+      <div class="side-stats">
+        <div class="mini"><div class="n" id="secCount">55</div><div class="t">قسم</div></div>
+        <div class="mini"><div class="n">100%</div><div class="t">منظم</div></div>
+        <div class="mini"><div class="n">AR</div><div class="t">عربي</div></div>
+        <div class="mini"><div class="n">PRO</div><div class="t">واجهة</div></div>
+      </div>
 
-          <div class="hero-tags">
-            <span class="hero-tag">KALI LINUX</span>
-            <span class="hero-tag">ARABIC GUIDE</span>
-            <span class="hero-tag">SAFE LAB</span>
-            <span class="hero-tag">PRO WORKFLOW</span>
+      <div class="menu-title">sections</div>
+      <div class="nav-list" id="navList"></div>
+    </aside>
+
+    <main class="content">
+      <div class="mobile-top">
+        <button class="mobile-toggle" id="mobileToggle">☰ TOGGLE MENU</button>
+      </div>
+
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1>موسوعة كالي لينكس العربية الاحترافية</h1>
+            <p>
+              هذا الموقع يبني لك دليلًا منظمًا يبدأ من الأساسيات إلى المستوى المتقدم في Kali Linux:
+              التنصيب، المختبر الافتراضي، إدارة الملفات، الصلاحيات، النظام، الشبكات، الويب، Bash، Python،
+              الأدوات المشهورة، DFIR، OSINT، السجلات، سير العمل، وخطة تطور واضحة.
+            </p>
+            <p>
+              كل الأقسام تعمل، وكل قسم يفتح بتفاصيله، مع تنقل جانبي، بحث، ونسخ للأوامر.
+              الهدف هو بناء **موقع يبدو مصمم على يد خبير** ويعطي المتعلم أساسًا قويًا ومنظمًا.
+            </p>
+            <div class="hero-tags">
+              <span class="hero-tag">KALI LINUX</span>
+              <span class="hero-tag">ARABIC MASTER GUIDE</span>
+              <span class="hero-tag">55 SECTIONS</span>
+              <span class="hero-tag">SAFE LAB</span>
+              <span class="hero-tag">PRO DESIGN</span>
+            </div>
+          </div>
+
+          <div class="hero-panels">
+            <div class="panel">
+              <h3>WHAT YOU GET</h3>
+              <p>55 قسمًا تعليميًا، تنقل كامل، بحث مباشر، أوامر قابلة للنسخ، تصميم احترافي، وقسم تليجرام.</p>
+            </div>
+            <div class="panel">
+              <h3>LEARNING STYLE</h3>
+              <p>تعلم منظم: افهم لينكس أولاً، ثم الشبكات والويب والنظام، وبعدها الأدوات والتخصصات.</p>
+            </div>
+            <div class="panel">
+              <h3>IMPORTANT</h3>
+              <p>هذا المحتوى تعليمي وآمن. لا توجد تعليمات هجومية ضارة أو استغلالات فعلية داخل الموقع.</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="side-panels">
-          <div class="panel-box">
-            <h3>FIXED VERSION</h3>
-            <p>Buttons open sections correctly • Telegram works • Copy buttons work</p>
-          </div>
-          <div class="panel-box">
-            <h3>FOCUS</h3>
-            <p>Overview, Tools, 30 Day Plan, Glossary, FAQ, Telegram</p>
-          </div>
-          <div class="panel-box">
-            <h3>MINDSET</h3>
-            <p>Learn deeply • Stay organized • Work legally • Build your own lab</p>
-          </div>
+      <div class="status-line">
+        <div class="status-left">
+          <span class="chip">Kali GNU/Linux</span>
+          <span class="chip">Arabic Guide</span>
+          <span class="chip">55 Sections</span>
+          <span class="chip">Single File</span>
+        </div>
+        <div class="status-right">
+          <span class="chip" id="typingStatus">root@kali:~# knowledge system online</span>
+          <span class="live-dot"></span>
         </div>
       </div>
-    </section>
 
-    <div class="warn-banner">
-      <strong>تنبيه مهم:</strong>
-      هذا الموقع تعليمي فقط. استخدم كالي لينكس ضمن مختبرك أو ضمن بيئات لديك إذن قانوني واضح لاختبارها.
-    </div>
+      <div class="warn">
+        <strong>تنبيه مهم:</strong>
+        هذا الموقع تعليمي فقط. استخدم Kali Linux داخل مختبرك الشخصي أو في بيئات تملك إذنًا قانونيًا واضحًا لاختبارها.
+      </div>
 
-    <div class="safe-banner">
-      <strong>شنو راح تلقى هنا؟</strong>
-      أساسيات، أدوات كالي المشهورة، خطة 30 يوم، مصطلحات مهمة، أسئلة شائعة، وقناة التليجرام.
-    </div>
+      <div class="safe">
+        <strong>ماذا يغطي الموقع؟</strong>
+        من الصفر: المفاهيم، التنصيب، اللينكس، الملفات، الصلاحيات، الحزم، الخدمات، السجلات، الشبكات، الويب، Bash، Python،
+        Git، المختبر، الأدوات المشهورة، DFIR، OSINT، وإدارة سير العمل.
+      </div>
 
-    <div class="quick-links">
-      <button class="nav-link-btn active" data-section="overview" onclick="openSection('overview')">Overview</button>
-      <button class="nav-link-btn" data-section="tools" onclick="openSection('tools')">أدوات كالي</button>
-      <button class="nav-link-btn" data-section="roadmap" onclick="openSection('roadmap')">خطة 30 يوم</button>
-      <button class="nav-link-btn" data-section="glossary" onclick="openSection('glossary')">المصطلحات</button>
-      <button class="nav-link-btn" data-section="faq" onclick="openSection('faq')">FAQ</button>
-      <button class="nav-link-btn" data-section="telegram" onclick="openSection('telegram')">قناة التليجرام</button>
-    </div>
+      <div class="toolbar" id="topQuick"></div>
 
-    <div class="mini-tabs">
-      <button class="tab-btn active" data-section="overview" onclick="openSection('overview')">Overview</button>
-      <button class="tab-btn" data-section="tools" onclick="openSection('tools')">Tools</button>
-      <button class="tab-btn" data-section="roadmap" onclick="openSection('roadmap')">Roadmap</button>
-      <button class="tab-btn" data-section="glossary" onclick="openSection('glossary')">Glossary</button>
-      <button class="tab-btn" data-section="faq" onclick="openSection('faq')">FAQ</button>
-    </div>
-
-    <!-- OVERVIEW -->
-    <section id="overview" class="section active">
       <div class="section-head">
-        <h2>Overview — ما هو Kali Linux؟</h2>
-        <span>ابدأ بالفهم قبل الأدوات</span>
+        <h2>Overview — الخريطة العامة</h2>
+        <span>تنقل بين الأقسام وافتح التفاصيل</span>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="num">+15</div>
-          <div class="txt">أقسام ومفاهيم رئيسية تغطي الأساسيات والتخصصات المهمة.</div>
-        </div>
-        <div class="stat-card">
-          <div class="num">+20</div>
-          <div class="txt">أدوات مشهورة موضحة بشكل تعليمي ومرتب.</div>
-        </div>
-        <div class="stat-card">
-          <div class="num">30</div>
-          <div class="txt">خطة تعلم يومية منظمة من الصفر للبناء الحقيقي.</div>
-        </div>
-        <div class="stat-card">
-          <div class="num">FIX</div>
-          <div class="txt">الأزرار والأقسام الآن تعمل بشكل صحيح.</div>
-        </div>
+      <div class="overview-stats">
+        <div class="stat"><div class="num">55</div><div class="txt">قسمًا فعّالًا بتفاصيل قابلة للفتح والإغلاق.</div></div>
+        <div class="stat"><div class="num">AR</div><div class="txt">محتوى عربي منظم ومناسب للتعلم خطوة بخطوة.</div></div>
+        <div class="stat"><div class="num">PRO</div><div class="txt">واجهة احترافية بتصميم تقني قوي وواضح.</div></div>
+        <div class="stat"><div class="num">SAFE</div><div class="txt">محتوى تعليمي آمن بدون استغلالات ضارة.</div></div>
       </div>
 
-      <div class="cards">
-        <div class="card">
-          <div class="card-head">
-            <span class="badge">تعريف</span>
-            <span class="card-title">Kali Linux</span>
-          </div>
-          <div class="card-body">
-            <div class="card-desc">
-              توزيعة مبنية على Debian، معروفة في التعلم الأمني، التحليل الجنائي الرقمي، تحليل الشبكات، وإدارة الأدوات ضمن بيئات تعليمية ومختبرات قانونية.
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">
-              كالي لينكس ليس مجرد أسماء أدوات. الاحتراف الحقيقي يأتي من فهم لينكس، الشبكات، الويب، والصلاحيات قبل أي شيء آخر.
-            </div>
-          </div>
-        </div>
+      <div id="sectionsContainer"></div>
 
-        <div class="card">
-          <div class="card-head">
-            <span class="badge">عقلية</span>
-            <span class="card-title">Expert Mindset</span>
-          </div>
-          <div class="card-body">
-            <div class="card-desc">
-              الخبير لا يعتمد على كثرة الأدوات فقط، بل على التنظيم، التوثيق، وفهم السياق قبل التنفيذ.
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">
-              رتّب مختبرك، خذ ملاحظات، افهم كل أمر قبل استخدامه، وخلّي شغلك هو اللي يثبت مستواك.
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <span class="badge">مختبر</span>
-            <span class="card-title">Safe Lab</span>
-          </div>
-          <div class="card-body">
-            <div class="card-desc">
-              أفضل بداية غالبًا تكون داخل جهاز افتراضي مع شبكة معزولة ومجلدات منظمة للملاحظات والسكربتات والتقارير.
-            </div>
-            <div class="terminal">
-              <div class="term-top">
-                <span>lab structure</span>
-                <div class="term-dots">
-                  <span class="dot green"></span>
-                  <span class="dot yellow"></span>
-                  <span class="dot red"></span>
-                </div>
-              </div>
-              <div class="term-code-wrap">
-                <pre class="term-code">Host OS
- ├─ VirtualBox / VMware
- │   ├─ Kali Linux VM
- │   ├─ Practice Linux VM
- │   └─ Windows Test VM
- └─ Internal / NAT Network</pre>
-                <button class="copy-btn" onclick="copyCode(this)">COPY</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TOOLS -->
-    <section id="tools" class="section">
-      <div class="section-head">
-        <h2>Kali Tools — أدوات كالي المشهورة</h2>
-        <span>شرح مختصر وواضح</span>
-      </div>
-
-      <div class="safe-banner">
-        <strong>مهم:</strong>
-        هذا القسم تعليمي فقط. الأدوات المعروضة هنا لفهم وظيفتها ضمن مختبرات قانونية ومصرح بها.
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">استطلاع</span><span class="card-title">Nmap</span></div>
-          <div class="card-body"><div class="card-desc">أداة شهيرة لاستكشاف المضيفات والخدمات والمنافذ داخل شبكات مصرح بها.</div></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span class="badge">ويب</span><span class="card-title">Burp Suite</span></div>
-          <div class="card-body"><div class="card-desc">منصة مهمة لفهم تطبيقات الويب، الطلبات، الاستجابات، والعمل اليدوي على التفاعل.</div></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span class="badge">شبكات</span><span class="card-title">Wireshark</span></div>
-          <div class="card-body"><div class="card-desc">محلل حزم ممتاز لفهم DNS وTCP وTLS والمحادثات الشبكية بصرياً.</div></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span class="badge">إطار عمل</span><span class="card-title">Metasploit</span></div>
-          <div class="card-body"><div class="card-desc">منصة تعليمية مشهورة ضمن المختبرات القانونية لفهم السياقات الأمنية.</div></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span class="badge">لاسلكي</span><span class="card-title">Aircrack-ng</span></div>
-          <div class="card-body"><div class="card-desc">مجموعة أدوات ترتبط بفهم أمان الشبكات اللاسلكية داخل بيئات مرخصة.</div></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span class="badge">ويب</span><span class="card-title">Gobuster</span></div>
-          <div class="card-body"><div class="card-desc">يفيد في فهم البنية والمسارات والمضيفات الافتراضية ضمن بيئات الاختبار التعليمية.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ROADMAP -->
-    <section id="roadmap" class="section">
-      <div class="section-head">
-        <h2>30 Day Learning Plan — خطة 30 يوم</h2>
-        <span>ابدأ خطوة بخطوة</span>
-      </div>
-
-      <div class="roadmap">
-        <div class="step"><h3>اليوم 1</h3><p>فهم كالي لينكس وما هو ولماذا لا تبدأ بالأدوات مباشرة.</p></div>
-        <div class="step"><h3>اليوم 2</h3><p>تنصيب VM وفهم الشبكة الداخلية وSnapshots.</p></div>
-        <div class="step"><h3>اليوم 3</h3><p>التعرف على المجلدات الأساسية في لينكس.</p></div>
-        <div class="step"><h3>اليوم 4</h3><p>أوامر التنقل pwd وls وcd.</p></div>
-        <div class="step"><h3>اليوم 5</h3><p>إنشاء الملفات والمجلدات وترتيب المختبر.</p></div>
-        <div class="step"><h3>اليوم 6</h3><p>النسخ والنقل والحذف والتحرير.</p></div>
-        <div class="step"><h3>اليوم 7</h3><p>فهم الصلاحيات chmod وchown وumask.</p></div>
-        <div class="step"><h3>اليوم 8</h3><p>grep وfind وlocate.</p></div>
-        <div class="step"><h3>اليوم 9</h3><p>فهم العمليات ps وtop وhtop.</p></div>
-        <div class="step"><h3>اليوم 10</h3><p>إدارة الحزم عبر apt.</p></div>
-      </div>
-    </section>
-
-    <!-- GLOSSARY -->
-    <section id="glossary" class="section">
-      <div class="section-head">
-        <h2>Glossary — أهم المصطلحات</h2>
-        <span>مختصرات ومفاهيم لازم تفهمها</span>
-      </div>
-
-      <div class="glossary">
-        <div class="glossary-item"><h3>Terminal</h3><p>واجهة نصية للتعامل مع النظام عبر الأوامر.</p></div>
-        <div class="glossary-item"><h3>Shell</h3><p>البيئة التي تفسر الأوامر مثل Bash أو Zsh.</p></div>
-        <div class="glossary-item"><h3>Root</h3><p>أعلى صلاحية في النظام وتمثل المدير الكامل.</p></div>
-        <div class="glossary-item"><h3>Package</h3><p>برنامج أو مكون يتم تثبيته وإدارته عبر مدير حزم.</p></div>
-        <div class="glossary-item"><h3>Service</h3><p>خدمة تعمل في الخلفية مثل SSH أو Apache.</p></div>
-        <div class="glossary-item"><h3>DNS</h3><p>نظام ترجمة الأسماء إلى عناوين IP.</p></div>
-        <div class="glossary-item"><h3>HTTP</h3><p>بروتوكول الويب المستخدم لتبادل الطلبات والاستجابات.</p></div>
-        <div class="glossary-item"><h3>VM</h3><p>جهاز افتراضي يعمل داخل جهازك الأساسي.</p></div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="section">
-      <div class="section-head">
-        <h2>FAQ — الأسئلة الشائعة</h2>
-        <span>إجابات مختصرة وواضحة</span>
-      </div>
-
-      <div class="faq">
-        <div class="faq-item">
-          <h3>ليش قبل ما كانت الأزرار ما تشتغل؟</h3>
-          <p>لأن الأقسام كانت مخفية، والأزرار كانت مجرد روابط عادية. الآن صارت أزرار تفتح القسم المطلوب فعلاً.</p>
-        </div>
-        <div class="faq-item">
-          <h3>هل الأوامر تشتغل داخل الموقع؟</h3>
-          <p>لا، الأوامر داخل الموقع للعرض والنسخ فقط. تشغيلها يكون داخل Terminal في كالي لينكس.</p>
-        </div>
-        <div class="faq-item">
-          <h3>هل زر التليجرام شغال؟</h3>
-          <p>نعم، إذا ضغطت عليه الآن يفتح رابط القناة مباشرة.</p>
-        </div>
-        <div class="faq-item">
-          <h3>شنو أفضل بداية؟</h3>
-          <p>ابدأ بفهم لينكس، ثم الشبكات، ثم الويب، وبعدها الأدوات. هذا الطريق الأصح والأقوى.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- TELEGRAM -->
-    <section id="telegram" class="section">
-      <div class="telegram" id="telegram-channel">
+      <section class="telegram" id="telegramBox">
         <h3>Telegram Channel</h3>
-        <p>تابع القناة حتى تكمل شروحات كالي لينكس بالعربي وتربط الموقع مع القناة.</p>
+        <p>اربط الموقع بقناتك حتى يصير عندك موقع + قناة = منظومة تعليمية عربية أقوى.</p>
         <a class="btn" href="https://t.me/KaliLinux_Arabic" target="_blank" rel="noopener noreferrer">الدخول إلى القناة</a>
         <div class="link">https://t.me/KaliLinux_Arabic</div>
-      </div>
-    </section>
+      </section>
 
-    <footer>
-      Fixed Single-File Kali Linux Arabic Guide • Albert Gonzalez<br>
-      Educational only • Safe lab mindset • Organized learning
-    </footer>
+      <footer>
+        Kali Linux Arabic Master Guide • Albert Gonzalez<br>
+        Educational only • Safe lab mindset • Structured learning
+      </footer>
+    </main>
   </div>
 
   <script>
+    const sectionData = [
+      {cat:"الأساس",title:"ما هو Kali Linux؟",subtitle:"تعريف عام وبداية صحيحة",intro:"Kali Linux توزيعة مبنية على Debian، مشهورة في مجالات التعلم الأمني، التحليل الجنائي الرقمي، تحليل الشبكات، وإدارة الأدوات. ليست مجرد نظام يحتوي أدوات، بل بيئة يحتاج فهمها إلى أساس قوي في لينكس والشبكات.",bullets:["افهم الهدف من كالي قبل الأدوات","ابدأ بالمختبر الافتراضي أولًا","رتب تعلمك على مراحل","اجعل الفهم قبل التشغيل"],code:"whoami\nhostname\nuname -a"},
+      {cat:"الأساس",title:"لماذا تبدأ بلينكس أولًا؟",subtitle:"القاعدة التي يبنى عليها كل شيء",intro:"لا يمكن الوصول لمستوى قوي في Kali Linux دون أساس جيد في Linux. التعامل مع الملفات، الصلاحيات، الخدمات، والسجلات هو العمود الفقري لأي متعلم جاد.",bullets:["تعلم المجلدات الأساسية","افهم الصلاحيات","تعلم الأوامر اليومية","افهم كيف يعمل النظام"],code:"pwd\nls -la\ncd ~\nid"},
+      {cat:"البيئة",title:"التثبيت داخل VirtualBox",subtitle:"أفضل بداية للمبتدئ",intro:"التعلم داخل جهاز افتراضي يمنحك مرونة، Snapshots، واسترجاعًا سهلًا، لذلك هو أفضل خيار كبداية لمعظم المتعلمين.",bullets:["أنشئ VM منفصلة","خصص RAM وStorage مناسبين","استعمل snapshot قبل أي تغيير كبير","لا تعبث بالنظام الأساسي"],code:"VBoxManage --help"},
+      {cat:"البيئة",title:"التثبيت داخل VMware",subtitle:"خيار قوي ومريح",intro:"VMware خيار ممتاز أيضًا، خاصة لمن يفضله في الأداء أو الواجهة. المهم هو بناء بيئة آمنة ومنظمة.",bullets:["اختر شبكة NAT أو Internal حسب الهدف","خذ نسخة احتياطية","رتب أسماء الأجهزة الافتراضية","افصل بيئة التدريب عن العمل"],code:"vmrun -T ws list"},
+      {cat:"البيئة",title:"فهم Snapshots",subtitle:"استرجاع سريع وآمن",intro:"الـ Snapshot نقطة حفظ لحالة الجهاز الافتراضي. استخدمها قبل تثبيت أدوات كثيرة أو تعديل إعدادات حساسة.",bullets:["لقطة قبل التحديثات","لقطة قبل الأدوات الجديدة","لقطة قبل التجارب الكبيرة","استرجاع سريع عند الخطأ"],code:"# Snapshot concept only"},
+      {cat:"الملفات",title:"بنية ملفات لينكس",subtitle:"الجذر والمجلدات الأساسية",intro:"افهم مجلدات / و /home و /etc و /var و /tmp و /usr و /opt. هذا يختصر عليك وقتًا كبيرًا عند قراءة شروحات أو التعامل مع النظام.",bullets:["/ للجذر","/etc للإعدادات","/var للسجلات والبيانات المتغيرة","/home لملفات المستخدم"],code:"ls /\nls /etc\nls /var\nls /home"},
+      {cat:"الملفات",title:"أوامر التنقل الأساسية",subtitle:"pwd و ls و cd",intro:"هذه الأوامر يجب أن تصبح طبيعية بالنسبة لك. ستستخدمها يوميًا في كل شيء تقريبًا.",bullets:["pwd لمكانك الحالي","ls لعرض المحتوى","cd للتنقل","ls -la لعرض الملفات المخفية"],code:"pwd\nls\nls -la\ncd /etc\ncd ..\ncd ~"},
+      {cat:"الملفات",title:"إنشاء الملفات والمجلدات",subtitle:"mkdir و touch",intro:"رتّب ملفاتك ومشاريعك ومختبرك من أول يوم. التنظيم جزء من الاحتراف.",bullets:["استعمل mkdir للمجلدات","استعمل touch للملفات","أنشئ هيكل واضح للمشاريع","رتب notes و scripts و reports"],code:"mkdir -p ~/labs/week1\ntouch notes.txt\nmkdir project"},
+      {cat:"الملفات",title:"نسخ ونقل وحذف",subtitle:"cp و mv و rm",intro:"هذه العمليات مهمة جدًا، لكن يجب استخدامها بحذر خاصة عند الصلاحيات العالية.",bullets:["cp للنسخ","mv للنقل وإعادة التسمية","rm للحذف","تجنب الحذف غير المقصود"],code:"cp file.txt backup.txt\nmv old.txt new.txt\nrm file.txt\nrm -r folder"},
+      {cat:"الملفات",title:"عرض الملفات النصية",subtitle:"cat و less و head و tail",intro:"عرض الملفات جزء أساسي من قراءة الإعدادات والسجلات والنتائج.",bullets:["cat للعرض السريع","less للملفات الكبيرة","head للبداية","tail للنهاية"],code:"cat file.txt\nless /var/log/syslog\nhead -20 file.txt\ntail -f log.txt"},
+      {cat:"الملفات",title:"البحث داخل الملفات",subtitle:"grep و find و locate",intro:"البحث يوفر وقتًا هائلًا. كلما كبر المختبر والمشاريع، زادت أهمية هذه الأدوات.",bullets:["grep للنصوص","find للملفات","locate للبحث السريع","اجمع بينها بذكاء"],code:"grep \"root\" /etc/passwd\nfind /home -name \"*.txt\"\nlocate nmap"},
+      {cat:"التحرير",title:"محرر nano",subtitle:"أسهل محرر للمبتدئ",intro:"nano مناسب جدًا كبداية لتحرير الملفات بسرعة وبدون تعقيد.",bullets:["سهل وسريع","حفظ وخروج واضح","مناسب للتعديل السريع","جيّد للمبتدئ"],code:"nano file.txt"},
+      {cat:"التحرير",title:"محرر vim",subtitle:"أقوى مع التعود",intro:"vim محبوب عند كثير من المحترفين بسبب السرعة والمرونة. يحتاج تعودًا لكنه قوي جدًا.",bullets:["وضع إدخال","وضع أوامر","حفظ وخروج","التعود عليه مفيد"],code:"vim file.txt\n# i\n# Esc\n# :wq"},
+      {cat:"الصلاحيات",title:"فهم rwx",subtitle:"القراءة والكتابة والتنفيذ",intro:"الصلاحيات من أهم ما يميز لينكس. افهم معنى r و w و x للمالك والمجموعة والآخرين.",bullets:["r للقراءة","w للكتابة","x للتنفيذ","افهم الفرق بين الملف والمجلد"],code:"ls -l"},
+      {cat:"الصلاحيات",title:"chmod",subtitle:"تعديل الصلاحيات",intro:"استخدم chmod بحذر ووعي، لأنه يغيّر من يمكنه قراءة الملف أو تنفيذه أو تعديله.",bullets:["755 شائع للسكربتات","644 شائع للملفات النصية","استعمل +x للتنفيذ","افهم قبل التغيير"],code:"chmod 755 script.sh\nchmod +x script.sh\nchmod 644 notes.txt"},
+      {cat:"الصلاحيات",title:"chown و chgrp",subtitle:"الملكية والمجموعة",intro:"تغيير المالك والمجموعة مهم جدًا في الإدارة الصحيحة للملفات والخدمات.",bullets:["افهم المالك","افهم المجموعة","لا تعدّل عشوائيًا","راجع النتائج"],code:"chown user:user file.txt\nchgrp staff file.txt"},
+      {cat:"الصلاحيات",title:"umask",subtitle:"الصلاحيات الافتراضية",intro:"umask يحدد ما يتم حجبه من الصلاحيات عند إنشاء ملفات ومجلدات جديدة.",bullets:["افهم القيمة الحالية","جرّب ضمن المختبر","لا تغيّر بلا فهم","ينفع للإدارة المنظمة"],code:"umask\numask 027"},
+      {cat:"النظام",title:"هوية النظام",subtitle:"whoami و id و uname",intro:"هذه الأوامر مهمة لمعرفة من أنت على النظام وما هي البيئة الحالية.",bullets:["whoami للمستخدم","id للهوية والمجموعات","uname للنواة","hostname لاسم الجهاز"],code:"whoami\nid\nuname -a\nhostname"},
+      {cat:"النظام",title:"العمليات",subtitle:"ps و top و htop",intro:"فهم العمليات واستهلاك الموارد خطوة أساسية لفهم سلوك النظام.",bullets:["ps لعرض العمليات","top للمراقبة","htop لواجهة أوضح","تتبع ما يستهلك الجهاز"],code:"ps aux\ntop\nhtop"},
+      {cat:"النظام",title:"إيقاف العمليات",subtitle:"kill و pkill و killall",intro:"إيقاف العمليات يجب أن يتم بعناية، خصوصًا إذا كانت خدمة أو برنامجًا مهمًا.",bullets:["اعرف الـ PID أولاً","لا تستخدم -9 بلا داع","افهم اسم العملية","راقب النتيجة"],code:"kill 1234\nkillall firefox\npkill -f python"},
+      {cat:"النظام",title:"إدارة الحزم",subtitle:"apt و dpkg",intro:"إدارة البرامج والحزم جزء يومي من استخدام كالي. حافظ على النظام منظمًا وخفيفًا.",bullets:["apt update قبل التثبيت","لا تثبّت كل شيء","افهم remove و purge","راجع الحزم المثبتة"],code:"sudo apt update\nsudo apt upgrade -y\nsudo apt install nmap\ndpkg -l"},
+      {cat:"النظام",title:"الخدمات",subtitle:"systemctl",intro:"الخدمات هي البرامج التي تعمل في الخلفية مثل SSH وغيرها. فهمها مهم جدًا.",bullets:["status لمعرفة الحالة","start للتشغيل","stop للإيقاف","enable مع الإقلاع"],code:"sudo systemctl status ssh\nsudo systemctl start ssh\nsudo systemctl enable ssh"},
+      {cat:"النظام",title:"السجلات",subtitle:"journalctl و /var/log",intro:"السجلات من أهم مصادر الفهم الحقيقي لما يحدث في النظام.",bullets:["journalctl للخدمات","tail -f للمتابعة","راجع syslog","فهم السجلات مهارة أساسية"],code:"journalctl -xe\njournalctl -u ssh\ntail -f /var/log/syslog"},
+      {cat:"النظام",title:"المساحة والذاكرة",subtitle:"df و du و free",intro:"راقب مساحة الأقراص والذاكرة حتى لا يتعطل المختبر أو يمتلئ النظام دون أن تنتبه.",bullets:["df للأقراص","du للمجلدات","free للذاكرة","الفرز يفيد"],code:"df -h\ndu -sh /home\nfree -h"},
+      {cat:"الشبكات",title:"واجهات الشبكة",subtitle:"ip و ifconfig",intro:"ابدأ بفهم الواجهة والعنوان والمسار قبل أي شيء أعمق في الشبكات.",bullets:["ip a للعناوين","ip route للمسارات","افهم الواجهة","تعلم ip جيدًا"],code:"ip a\nip route\nifconfig"},
+      {cat:"الشبكات",title:"اختبار الاتصال",subtitle:"ping و traceroute و mtr",intro:"هذه الأدوات مهمة لفهم هل الاتصال موجود، وأين يحدث التعطل أو التأخير.",bullets:["ping للوصول","traceroute للمسار","mtr للمراقبة","افهم النتائج"],code:"ping -c 4 8.8.8.8\ntraceroute example.com\nmtr example.com"},
+      {cat:"الشبكات",title:"المنافذ والاتصالات",subtitle:"ss و netstat",intro:"معرفة الخدمات التي تستمع على المنافذ أمر جوهري في الإدارة والتحليل.",bullets:["ss هو الأحدث غالبًا","اعرف المنفذ والخدمة","افهم الاستماع والاتصال","استعمل grep عند الحاجة"],code:"ss -tulnp\nss -an\nnetstat -tulnp"},
+      {cat:"الشبكات",title:"DNS",subtitle:"dig و nslookup",intro:"فهم DNS مهم جدًا في الشبكات والويب والتشخيص.",bullets:["افهم A و MX و TXT","dig مفيد جدًا","راجع النتائج بدقة","DNS أساس للويب"],code:"dig example.com\ndig example.com MX\nnslookup example.com"},
+      {cat:"الشبكات",title:"SSH",subtitle:"اتصال آمن بالأجهزة",intro:"SSH من أهم أدوات الإدارة الشرعية والآمنة بين الأنظمة داخل المختبر أو العمل.",bullets:["افهم المضيف والمستخدم","تعلم المفاتيح لاحقًا","استعمل بورت مخصص عند الحاجة","لا تشارك المفاتيح"],code:"ssh user@192.168.1.10\nssh -p 2222 user@host"},
+      {cat:"الشبكات",title:"نقل الملفات",subtitle:"scp و rsync",intro:"نقل الملفات بين الأجهزة جزء مهم من العمل المنظم في المختبرات والأنظمة.",bullets:["scp للنقل البسيط","rsync للمزامنة","رتب الوجهات","احفظ النسخ"],code:"scp file.txt user@host:/tmp\nrsync -avz folder/ user@host:/backup"},
+      {cat:"الويب",title:"أساسيات HTTP",subtitle:"الطلب والاستجابة",intro:"قبل أدوات الويب، افهم كيف يتحرك الطلب من العميل إلى الخادم ثم تعود الاستجابة.",bullets:["GET و POST","Headers","Status Codes","Body"],code:"# HTTP concepts"},
+      {cat:"الويب",title:"Headers",subtitle:"رؤوس الطلبات والاستجابات",intro:"الـ Headers تحمل معلومات مهمة جدًا لفهم التطبيق وسلوكه والردود التي يعيدها.",bullets:["نوع المحتوى","الكوكيز","سياسات الأمان","معلومات الخادم"],code:"curl -I https://example.com"},
+      {cat:"الويب",title:"Cookies",subtitle:"الجلسات والتتبع",intro:"الكوكيز جزء مهم من فهم الجلسات وسلوك التطبيقات.",bullets:["افهم الجلسة","افهم التخزين","لا تشارك بيانات حساسة","راقب الكوكيز أثناء التعلم"],code:"curl -I https://example.com"},
+      {cat:"الويب",title:"curl",subtitle:"أداة ويب أساسية",intro:"curl مهمة جدًا لفهم الويب وواجهات APIs والترويسات والاستجابات.",bullets:["جلب الترويسات","إرسال طلبات بسيطة","متابعة الاستجابة","تعلمها جيدًا"],code:"curl -I https://example.com\ncurl https://example.com"},
+      {cat:"الويب",title:"wget",subtitle:"تحميل الملفات والصفحات",intro:"wget مفيد في التنزيل والتجارب التعليمية البسيطة وجلب المحتوى.",bullets:["تنزيل الملفات","حفظ المخرجات","استخدمه بوعي","راجع الوجهة"],code:"wget https://example.com/file.zip\nwget -O out.html https://example.com"},
+      {cat:"السكربتات",title:"Bash Basics",subtitle:"أول خطوة في الأتمتة",intro:"Bash جزء أساسي من بيئة لينكس، ويختصر عليك الوقت في المهام المتكررة.",bullets:["ابدأ بسكربت بسيط","تعلم المتغيرات","تعلم الشروط","رتب السكربتات"],code:"#!/bin/bash\necho \"Hello Kali\"\ndate\nwhoami"},
+      {cat:"السكربتات",title:"تشغيل السكربتات",subtitle:"chmod +x",intro:"حتى تشغل السكربت بسهولة، اجعله قابلاً للتنفيذ وافهم موقع تشغيله.",bullets:["shebang في الأعلى","chmod +x","شغل من المسار الصحيح","افهم الأخطاء"],code:"chmod +x script.sh\n./script.sh\nbash script.sh"},
+      {cat:"السكربتات",title:"معالجة النصوص",subtitle:"awk و sed و cut",intro:"هذه الأدوات ترفع مستواك في التعامل مع النصوص والسجلات والنتائج.",bullets:["awk للحقول","sed للاستبدال","cut للتقسيم","ممتازة للملفات النصية"],code:"awk '{print $1}' file.txt\ncut -d: -f1 /etc/passwd\nsed 's/old/new/g' file.txt"},
+      {cat:"البرمجة",title:"Python Basics",subtitle:"لغة مهمة للأتمتة",intro:"Python مفيدة جدًا لتنظيم البيانات، تحليل النتائج، وأتمتة الأعمال داخل المختبر.",bullets:["ابدأ بالأساسيات","تعلم الملفات","تعلم requests لاحقًا","رتب مشاريعك"],code:"python3\npython3 script.py\npython3 -m venv venv"},
+      {cat:"البرمجة",title:"Git",subtitle:"التوثيق والإصدارات",intro:"استخدم Git لملاحظاتك وسكربتاتك ومشاريعك، لأنه جزء من سير العمل الاحترافي.",bullets:["init للبداية","status للمراجعة","add و commit","اكتب رسائل واضحة"],code:"git init\ngit status\ngit add .\ngit commit -m \"initial notes\""},
+      {cat:"الأدوات",title:"Nmap",subtitle:"أداة استطلاع شهيرة",intro:"Nmap من أكثر الأدوات شهرة في التعلم الشبكي والأمني داخل البيئات المصرح بها.",bullets:["تعلم قراءة المخرجات","افهم الخدمات والمنافذ","لا تعتمد على الأداة فقط","اجعل الفهم قبل الاستخدام"],code:"nmap --help"},
+      {cat:"الأدوات",title:"Wireshark",subtitle:"تحليل الحزم بصريًا",intro:"Wireshark ممتاز لفهم DNS وTCP وTLS والتدفق العام للشبكة.",bullets:["افهم الفلاتر","راجع البروتوكولات","تعلم القراءة البصرية","مفيد جدًا للشبكات"],code:"wireshark"},
+      {cat:"الأدوات",title:"Burp Suite",subtitle:"فهم تطبيقات الويب",intro:"Burp Suite أداة قوية لتعلم الطلبات والاستجابات والتفاعل اليدوي مع تطبيقات الويب في المختبرات القانونية.",bullets:["Proxy","Repeater","HTTP basics first","افهم قبل التجربة"],code:"burpsuite"},
+      {cat:"الأدوات",title:"Metasploit",subtitle:"إطار تعليمي معروف",intro:"Metasploit إطار عمل مشهور في السياقات التعليمية والمختبرات المصرح بها، لكن لا تعتمد عليه دون فهم الأساس.",bullets:["إطار وليس سحرًا","افهم السياق أولًا","منهجية أهم من الأداة","تعلم الاستخدام القانوني"],code:"msfconsole"},
+      {cat:"الأدوات",title:"Aircrack-ng",subtitle:"تعلم أمان الشبكات اللاسلكية",intro:"هذه المجموعة مرتبطة بتعلم أمان Wi-Fi ضمن بيئات تدريب مرخصة.",bullets:["افهم Wi-Fi أولًا","افهم البطاقات اللاسلكية","اعمل ضمن مختبر فقط","تعلم النظري قبل العملي"],code:"aircrack-ng --help"},
+      {cat:"الأدوات",title:"Gobuster",subtitle:"فهم بنية الويب",intro:"أداة مرتبطة بفهم المسارات والبنية والاستكشاف ضمن البيئات التعليمية.",bullets:["فكرة enumeration","الويب أولًا","المسارات والبنية","نتائج تحتاج فهم"],code:"gobuster --help"},
+      {cat:"الأدوات",title:"Netcat",subtitle:"سكين الجيش السويسري للشبكات",intro:"أداة مرنة للتجارب التعليمية البسيطة في الشبكات والتواصل النصي.",bullets:["اتصالات بسيطة","تعلم المنافذ","تعلم البروتوكولات","استعملها في المختبر"],code:"nc -h"},
+      {cat:"الأدوات",title:"theHarvester",subtitle:"مقدمة في المعلومات المفتوحة",intro:"تُذكر كثيرًا في سياق OSINT وجمع المعلومات العامة لأغراض تعليمية ومنهجية.",bullets:["OSINT يحتاج تنظيمًا","تحقق من المعلومات","رتب النتائج","وثق المصادر"],code:"theHarvester -h"},
+      {cat:"الأدوات",title:"John the Ripper",subtitle:"فهم كلمات المرور والهاشات",intro:"أداة مرتبطة بتعلم سياسات كلمات المرور والهاشات ضمن بيئات مصرح بها.",bullets:["افهم الهاش أولًا","الفكرة تعليمية","قوة السياسات مهمة","الدفاع جزء من التعلم"],code:"john --help"},
+      {cat:"الأدوات",title:"SecLists",subtitle:"قوائم منظمة للتعلم",intro:"مورد مهم جدًا للقوائم المستخدمة في المختبرات والاختبارات المنظمة.",bullets:["مورد وليس أداة تنفيذ","رتب استخدامه","افهم أين تحتاجه","لا تستخدمه عشوائيًا"],code:"ls /usr/share/seclists"},
+      {cat:"DFIR",title:"Autopsy",subtitle:"تحليل جنائي رقمي",intro:"منصة معروفة في التحليل الجنائي الرقمي للصور والأقراص والملفات ضمن التحقيقات الشرعية.",bullets:["افهم الأدلة","وثق كل خطوة","رتب النتائج","مجال يحتاج صبر"],code:"autopsy"},
+      {cat:"DFIR",title:"Volatility",subtitle:"تحليل الذاكرة",intro:"أداة مهمة في مجال تحليل الذاكرة وفهم سلوك النظام والعمليات في لحظة معينة.",bullets:["مجال متقدم","افهم الذاكرة","وثق الملاحظات","قوته كبيرة في DFIR"],code:"volatility --help"},
+      {cat:"OSINT",title:"مفهوم OSINT",subtitle:"المعلومات مفتوحة المصدر",intro:"OSINT يعني جمع وتحليل المعلومات العامة المتاحة بشكل قانوني ومنهجي.",bullets:["افهم المنهجية","تحقق من المصادر","لا تجمع بلا تنظيم","التوثيق مهم"],code:"# OSINT methodology"},
+      {cat:"الإدارة",title:"هيكل مشروعك",subtitle:"نظّم مختبرك وملفاتك",intro:"المحترف ينظم مختبره إلى notes و reports و tools و scripts و backups، وهذا يظهر مستواه فعلًا.",bullets:["رتب المجلدات","افصل الملاحظات عن الأدوات","اكتب تقارير","راجع دورياً"],code:"mkdir -p ~/labs ~/notes ~/tools ~/scripts ~/reports ~/backups"},
+      {cat:"الإدارة",title:"خطة 30 يوم",subtitle:"منهجية تعلم متدرجة",intro:"قسّم تعلمك إلى مراحل: لينكس، نظام، شبكة، ويب، سكربتات، أدوات، ثم تخصص.",bullets:["الأسبوع الأول: لينكس","الثاني: النظام والشبكات","الثالث: الويب","الرابع: الأدوات والتوثيق"],code:"# 30 day plan"},
+      {cat:"العقلية",title:"كيف تصبح خبيرًا؟",subtitle:"منهج وليس لقب",intro:"تصبح خبيرًا عندما تكون منظمًا، تفهم أكثر مما تستعرض، وتوثق عملك وتتعلم باستمرار.",bullets:["افهم ولا تستعرض","رتب بيئتك","وثق كل شيء","اختر مسارًا وتتعمق"],code:"git status\npwd\nwhoami"},
+      {cat:"الخاتمة",title:"الخطوة التالية",subtitle:"طوّر الموقع والمختبر",intro:"بعد هذا الأساس، طوّر موقعك بإضافة أمثلة، مختبرات آمنة، صفحات منفصلة، ودروس منظمة حسب المسارات.",bullets:["وسّع الأقسام","أضف صفحات لاحقًا","اربط القناة بالمحتوى","حدّث الدليل باستمرار"],code:"echo \"Build. Learn. Organize.\""}
+    ];
+
+    const navList = document.getElementById('navList');
+    const sectionsContainer = document.getElementById('sectionsContainer');
+    const topQuick = document.getElementById('topQuick');
+    const secCount = document.getElementById('secCount');
+    secCount.textContent = sectionData.length;
+
+    const quickTitles = ["ما هو Kali Linux؟","التثبيت داخل VirtualBox","بنية ملفات لينكس","الصلاحيات","واجهات الشبكة","أساسيات HTTP","Bash Basics","Nmap","خطة 30 يوم","كيف تصبح خبيرًا؟"];
+
+    function termTemplate(code){
+      return `
+        <div class="terminal">
+          <div class="term-top">
+            <span>copy terminal</span>
+            <div class="term-dots">
+              <span class="dot green"></span>
+              <span class="dot yellow"></span>
+              <span class="dot red"></span>
+            </div>
+          </div>
+          <div class="term-code-wrap">
+            <pre class="term-code">${escapeHtml(code)}</pre>
+            <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str){
+      return str
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;');
+    }
+
+    function render(){
+      sectionData.forEach((s, i) => {
+        const id = `sec-${i+1}`;
+        const nav = document.createElement('button');
+        nav.className = 'nav-btn';
+        nav.dataset.target = id;
+        nav.innerHTML = `<span>${s.title}</span><span>${String(i+1).padStart(2,'0')}</span>`;
+        nav.onclick = () => openSection(id, nav);
+        navList.appendChild(nav);
+
+        if (quickTitles.includes(s.title)) {
+          const q = document.createElement('button');
+          q.className = 'toolbtn';
+          q.textContent = s.title;
+          q.onclick = () => openSection(id, nav);
+          topQuick.appendChild(q);
+        }
+
+        const card = document.createElement('article');
+        card.className = 'section-card';
+        card.id = id;
+        card.dataset.search = `${s.title} ${s.subtitle} ${s.intro} ${s.bullets.join(' ')} ${s.cat}`.toLowerCase();
+        card.innerHTML = `
+          <div class="section-top">
+            <div class="section-top-left">
+              <div class="index-badge">${String(i+1).padStart(2,'0')}</div>
+              <div class="title-group">
+                <h3>${s.title}</h3>
+                <p>${s.subtitle}</p>
+              </div>
+              <span class="cat-badge">${s.cat}</span>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">OPEN</button>
+          </div>
+          <div class="section-body">
+            <p class="section-intro">${s.intro}</p>
+            <div class="grid">
+              <div class="box">
+                <h4>Key Points</h4>
+                <ul>${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+              </div>
+              <div class="box">
+                <h4>Example / Reference</h4>
+                ${termTemplate(s.code)}
+              </div>
+            </div>
+          </div>
+        `;
+        sectionsContainer.appendChild(card);
+      });
+    }
+
+    function openSection(id, navButton){
+      const card = document.getElementById(id);
+      if(!card) return;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if(navButton) navButton.classList.add('active');
+      document.querySelectorAll('.section-card').forEach(c => {
+        if(c !== card) c.classList.remove('open');
+      });
+      card.classList.add('open');
+      card.scrollIntoView({behavior:'smooth', block:'start'});
+      const btn = card.querySelector('.expand-btn');
+      if(btn) btn.textContent = 'OPENED';
+      setTimeout(() => { if(btn && card.classList.contains('open')) btn.textContent = 'CLOSE'; }, 400);
+    }
+
+    function toggleCard(button){
+      const card = button.closest('.section-card');
+      if(!card) return;
+      const isOpen = card.classList.contains('open');
+      if(isOpen){
+        card.classList.remove('open');
+        button.textContent = 'OPEN';
+      } else {
+        card.classList.add('open');
+        button.textContent = 'CLOSE';
+      }
+    }
+
+    function copyCode(button){
+      const code = button.parentElement.querySelector('.term-code');
+      if(!code) return;
+      navigator.clipboard.writeText(code.innerText).then(() => {
+        const old = button.textContent;
+        button.textContent = 'COPIED';
+        setTimeout(() => button.textContent = old, 1200);
+      }).catch(() => {
+        alert('تعذر النسخ');
+      });
+    }
+
+    render();
+
+    const sidebarSearch = document.getElementById('sidebarSearch');
+    sidebarSearch.addEventListener('input', () => {
+      const term = sidebarSearch.value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.section-card');
+      const navs = document.querySelectorAll('.nav-btn');
+      cards.forEach((card, i) => {
+        const show = term === '' || card.dataset.search.includes(term);
+        card.classList.toggle('hidden', !show);
+        navs[i].style.display = show ? '' : 'none';
+      });
+    });
+
+    const statusTexts = [
+      "root@kali:~# knowledge system online",
+      "root@kali:~# 55 sections loaded",
+      "root@kali:~# linux • network • web • tools",
+      "root@kali:~# safe lab mode active",
+      "root@kali:~# arabic master guide ready"
+    ];
+    let statusIndex = 0;
+    setInterval(() => {
+      statusIndex = (statusIndex + 1) % statusTexts.length;
+      document.getElementById('typingStatus').textContent = statusTexts[statusIndex];
+    }, 2600);
+
+    const mobileToggle = document.getElementById('mobileToggle');
+    const sidebar = document.getElementById('sidebar');
+    mobileToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('show');
+    });
+
     // Matrix
     const canvas = document.getElementById('matrix');
     const ctx = canvas.getContext('2d');
-
     function resizeCanvas(){
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
     resizeCanvas();
-
     const chars = "01アイウエオカキクケコサシスセソABCDEFGHIJKLMNOPQRSTUVWXYZ$#@%&*";
     const fontSize = 14;
     let columns = Math.floor(window.innerWidth / fontSize);
@@ -1022,11 +1095,9 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#00ff84";
       ctx.font = fontSize + "px Share Tech Mono";
-
       for(let i = 0; i < drops.length; i++){
         const text = chars[Math.floor(Math.random() * chars.length)];
         ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
         if(drops[i] * fontSize > canvas.height && Math.random() > 0.975){
           drops[i] = 0;
         }
@@ -1039,68 +1110,16 @@
       resizeCanvas();
       columns = Math.floor(window.innerWidth / fontSize);
       drops = Array(columns).fill(1);
+      if(window.innerWidth > 1100){
+        sidebar.classList.remove('show');
+      }
     });
 
-    // Status text
-    const statusTexts = [
-      "root@kali:~# system knowledge online",
-      "root@kali:~# fixed navigation active",
-      "root@kali:~# safe lab mode active",
-      "root@kali:~# tools • roadmap • glossary • faq",
-      "root@kali:~# telegram link ready"
-    ];
-    let statusIndex = 0;
-    setInterval(() => {
-      statusIndex = (statusIndex + 1) % statusTexts.length;
-      document.getElementById('typingStatus').textContent = statusTexts[statusIndex];
-    }, 2600);
-
-    // Open sections
-    function openSection(sectionId) {
-      const sections = document.querySelectorAll('.section');
-      const tabs = document.querySelectorAll('.tab-btn, .nav-link-btn');
-
-      sections.forEach(section => {
-        section.classList.remove('active');
-      });
-
-      tabs.forEach(tab => {
-        tab.classList.remove('active');
-      });
-
-      const targetSection = document.getElementById(sectionId);
-      if (targetSection) {
-        targetSection.classList.add('active');
-        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      const activeButtons = document.querySelectorAll('[data-section="' + sectionId + '"]');
-      activeButtons.forEach(btn => btn.classList.add('active'));
-    }
-
-    // Toggle details
-    function toggleExtra(button){
-      const extra = button.nextElementSibling;
-      if (!extra) return;
-      extra.classList.toggle('show');
-      button.textContent = extra.classList.contains('show') ? 'إخفاء التفاصيل' : 'إظهار التفاصيل';
-    }
-
-    // Copy code
-    function copyCode(button){
-      const code = button.parentElement.querySelector('.term-code');
-      if (!code) return;
-
-      navigator.clipboard.writeText(code.innerText).then(() => {
-        const old = button.textContent;
-        button.textContent = 'COPIED';
-        setTimeout(() => {
-          button.textContent = old;
-        }, 1200);
-      }).catch(() => {
-        alert('تعذر النسخ');
-      });
-    }
+    // open first section by default
+    setTimeout(() => {
+      const firstNav = document.querySelector('.nav-btn');
+      if(firstNav) firstNav.click();
+    }, 200);
   </script>
 </body>
-        </html>
+</html>
