@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Kali V10 Interactive</title>
+<title>Ultimate Kali Linux Academy</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -13,218 +13,198 @@
 --panel-bg:#0d1117;
 --success-green:#00ff66;
 --warn-orange:#ff9100;
---terminal-black:#020202;
 --text-white:#e6edf3;
+--card-bg:#161b22;
+--card-border:#30363d;
 }
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Cairo',sans-serif;background:var(--dark-bg);color:var(--text-white);overflow-x:hidden;}
-#matrix{position:fixed;inset:0;z-index:-1;opacity:0.08;pointer-events:none;}
+body{font-family:'Cairo',sans-serif;background:var(--dark-bg);color:var(--text-white);margin:0;padding:0;overflow-x:hidden;}
+*{box-sizing:border-box;}
 .app-wrapper{display:flex;min-height:100vh;}
-.side-nav{width:320px;background:var(--panel-bg);border-left:1px solid rgba(255,255,255,0.1);position:sticky;top:0;height:100vh;padding:20px;overflow-y:auto;}
+.side-nav{width:300px;background:var(--panel-bg);border-left:1px solid rgba(255,255,255,0.1);position:sticky;top:0;height:100vh;padding:20px;overflow-y:auto;}
 .nav-header{text-align:center;margin-bottom:30px;border-bottom:1px solid var(--kali-blue);padding-bottom:15px;}
-.nav-header h2{font-family:'Share Tech Mono';color:var(--kali-blue);letter-spacing:3px;}
+.nav-header h2{font-family:'Share Tech Mono';color:var(--kali-blue);letter-spacing:2px;}
 .nav-btn{width:100%;padding:12px;margin-bottom:6px;background:transparent;border:1px solid transparent;color:#8b949e;text-align:right;cursor:pointer;border-radius:6px;display:flex;align-items:center;gap:10px;transition:0.3s;font-size:14px;}
 .nav-btn:hover,.nav-btn.active{background:rgba(44,137,255,0.1);border-color:var(--kali-blue);color:var(--accent-cyan);}
 .main-stage{flex:1;padding:25px;overflow-y:auto;}
-.section{display:none;animation:slideIn 0.4s ease forwards;}
+.section{display:none;animation:fadeIn 0.4s ease forwards;}
 .section.active{display:block;}
-@keyframes slideIn{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
-.cyber-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:25px;margin-bottom:25px;box-shadow:0 10px 30px rgba(0,0,0,0.5);}
-.card-header{display:flex;justify-content:space-between;border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:15px;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.cyber-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:25px;margin-bottom:25px;box-shadow:0 10px 25px rgba(0,0,0,0.5);}
+.card-header{display:flex;justify-content:space-between;border-bottom:1px solid var(--card-border);padding-bottom:10px;margin-bottom:15px;}
 .card-header h3{color:var(--kali-blue);}
-.lab-box{background:var(--terminal-black);border-radius:8px;border:2px solid #333;padding:20px;font-family:'Share Tech Mono',monospace;min-height:300px;position:relative;}
-.lab-output{height:200px;overflow-y:auto;color:var(--success-green);font-size:14px;margin-bottom:15px;}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:15px;}
+.tool-item{background:#21262d;padding:15px;border-radius:8px;text-align:center;border:1px solid transparent;transition:0.3s;cursor:pointer;}
+.tool-item:hover{border-color:var(--accent-cyan);transform:scale(1.05);}
+.lab-box{background:#020202;border-radius:8px;border:2px solid #333;padding:20px;font-family:'Share Tech Mono',monospace;min-height:250px;position:relative;}
+.lab-output{height:180px;overflow-y:auto;color:var(--success-green);font-size:14px;margin-bottom:15px;}
 .lab-input-line{display:flex;gap:10px;align-items:center;}
 .lab-input-line input{background:transparent;border:none;outline:none;color:white;width:100%;font-family:inherit;}
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px;}
-.tool-item{background:#21262d;padding:15px;border-radius:8px;text-align:center;border:1px solid transparent;transition:0.3s;cursor:pointer;}
-.tool-item:hover{border-color:var(--accent-cyan);transform:scale(1.05);background:#30363d;}
 </style>
 </head>
 <body>
-<canvas id="matrix"></canvas>
+
 <div class="app-wrapper">
+
 <aside class="side-nav">
   <div class="nav-header">
-    <h2>ULTIMATE KALI V10</h2>
-    <p style="font-size:11px;color:var(--accent-cyan);">Interactive Cybersecurity Hub</p>
+    <h2>KALI ACADEMY</h2>
+    <p style="font-size:11px;color:var(--accent-cyan);">من المبتدئ إلى المحترف</p>
   </div>
   <div id="navigation">
     <button class="nav-btn active" onclick="nav('welcome')">🏠 الرئيسية</button>
-    <button class="nav-btn" onclick="nav('basics')">📚 أساسيات Linux</button>
-    <button class="nav-btn" onclick="nav('networking')">🌐 الشبكات</button>
-    <button class="nav-btn" onclick="nav('tools-explorer')">🛠️ الأدوات</button>
-    <button class="nav-btn" onclick="nav('labs')">⚡ المختبر العملي</button>
+    <button class="nav-btn" onclick="nav('intro')">📖 مقدمة عن Kali</button>
+    <button class="nav-btn" onclick="nav('linux-basics')">🐧 أساسيات Linux</button>
+    <button class="nav-btn" onclick="nav('networking')">🌐 أساسيات الشبكات</button>
+    <button class="nav-btn" onclick="nav('tools')">🛠️ أدوات Kali</button>
+    <button class="nav-btn" onclick="nav('pentesting')">⚡ مراحل الاختراق</button>
+    <button class="nav-btn" onclick="nav('labs')">💻 مختبرات</button>
     <button class="nav-btn" onclick="nav('roadmap')">🗺️ خارطة الطريق</button>
   </div>
 </aside>
 
 <main class="main-stage">
 
-<!-- Welcome Section -->
+<!-- Welcome -->
 <div id="welcome" class="section active">
-<div class="cyber-card">
-<h1>مرحباً بك في Ultimate Kali V10</h1>
-<p>كل قسم تفاعلي، كل أداة قابلة للتجربة، Terminal محاكي للأوامر.</p>
-<div class="tools-grid">
-<div class="tool-item"><h4>50+ قسم</h4><p>شرح مكثف</p></div>
-<div class="tool-item"><h4>مختبر حي</h4><p>محاكاة حقيقية</p></div>
-<div class="tool-item"><h4>أدوات ذكية</h4><p>تعمل برمجياً</p></div>
-</div>
-</div>
+  <div class="cyber-card">
+    <h1>مرحباً بك في Kali Academy</h1>
+    <p>هذا الموقع يشرح كل ما يحتاجه المبتدئ لفهم نظام Kali Linux، الشبكات، الأدوات، ومراحل الاختراق بشكل دقيق.</p>
+  </div>
 </div>
 
-<!-- Basics Section -->
-<div id="basics" class="section">
-<div class="cyber-card">
-<div class="card-header"><h3>أساسيات Linux</h3></div>
-<div class="lab-box">
-<div class="lab-output" id="basicsOutput"><div>Terminal Initialized...</div></div>
-<div class="lab-input-line">
-<span style="color:var(--kali-blue)">root@kali:~$</span>
-<input id="basicsInput" autofocus placeholder="اكتب أمرًا ثم Enter">
-</div>
-</div>
-</div>
+<!-- Intro -->
+<div id="intro" class="section">
+  <div class="cyber-card">
+    <div class="card-header"><h3>مقدمة عن Kali Linux</h3></div>
+    <p>Kali Linux هو نظام تشغيل مبني على Debian مخصص للأمن السيبراني واختبار الاختراق. يحتوي على مئات الأدوات الجاهزة.</p>
+    <ul>
+      <li>يستخدمه خبراء الأمن السيبراني</li>
+      <li>يمكن تشغيله كـ VM أو على الجهاز مباشرة</li>
+      <li>موسوعة شاملة لأدوات الشبكات والويب والوايرلس والاختراق</li>
+    </ul>
+  </div>
 </div>
 
-<!-- Networking Section -->
+<!-- Linux Basics -->
+<div id="linux-basics" class="section">
+  <div class="cyber-card">
+    <div class="card-header"><h3>أساسيات Linux</h3></div>
+    <p>تعلم الأوامر الأساسية وإدارة الملفات.</p>
+    <ul>
+      <li>ls - عرض الملفات</li>
+      <li>cd - تغيير المجلد</li>
+      <li>pwd - معرفة المسار الحالي</li>
+      <li>mkdir - إنشاء مجلد</li>
+      <li>rm - حذف ملفات</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Networking -->
 <div id="networking" class="section">
-<div class="cyber-card">
-<div class="card-header"><h3>الشبكات</h3></div>
-<p>IP, TCP/UDP, Subnetting, ARP, DNS, Network Tools</p>
-<div class="lab-box">
-<div class="lab-output" id="networkOutput">Network Lab Ready...</div>
-<div class="lab-input-line">
-<span style="color:var(--kali-blue)">root@network-lab:~$</span>
-<input id="networkInput" placeholder="أدخل أمر الشبكة">
-</div>
-</div>
-</div>
+  <div class="cyber-card">
+    <div class="card-header"><h3>أساسيات الشبكات</h3></div>
+    <p>تعلم IP, MAC, DNS, TCP/UDP, OSI Model</p>
+  </div>
 </div>
 
-<!-- Tools Explorer -->
-<div id="tools-explorer" class="section">
-<div class="cyber-card">
-<div class="card-header"><h3>الأدوات</h3></div>
-<div class="tools-grid" id="toolsList"></div>
-</div>
+<!-- Tools -->
+<div id="tools" class="section">
+  <div class="cyber-card">
+    <div class="card-header"><h3>أدوات Kali</h3></div>
+    <div class="tools-grid" id="toolsList"></div>
+  </div>
 </div>
 
-<!-- Labs Section -->
+<!-- Pentesting -->
+<div id="pentesting" class="section">
+  <div class="cyber-card">
+    <div class="card-header"><h3>مراحل اختبار الاختراق</h3></div>
+    <ol>
+      <li>Reconnaissance - جمع المعلومات</li>
+      <li>Scanning - فحص الشبكة</li>
+      <li>Exploitation - استغلال الثغرات</li>
+      <li>Post Exploitation - السيطرة على النظام</li>
+      <li>Reporting - كتابة التقرير</li>
+    </ol>
+  </div>
+</div>
+
+<!-- Labs -->
 <div id="labs" class="section">
-<div class="cyber-card">
-<div class="card-header"><h3>مختبرات متقدمة</h3></div>
+  <div class="cyber-card">
+    <div class="card-header"><h3>مختبرات تفاعلية</h3></div>
+    <div class="lab-box">
+      <div class="lab-output" id="labOutput">اكتب أمرًا للحصول على المخرجات التوضيحية.</div>
+      <div class="lab-input-line">
+        <span style="color:var(--kali-blue)">root@lab:~$</span>
+        <input id="labInput" placeholder="أدخل الأمر ثم Enter">
+      </div>
+    </div>
+  </div>
+</div>
 
-<div class="lab-box">
-<div class="lab-output" id="labOutput">Lab Ready...</div>
-<div class="lab-input-line">
-<span style="color:var(--kali-blue)">root@lab:~$</span>
-<input id="labInput" placeholder="اكتب أمرًا ثم Enter">
-</div>
-</div>
-</div>
-</div>
-
-<!-- Roadmap Section -->
+<!-- Roadmap -->
 <div id="roadmap" class="section">
-<div class="cyber-card">
-<h2>خارطة الطريق إلى الاحتراف</h2>
-<div style="margin-top:20px;border-right:2px solid var(--kali-blue);padding-right:20px;">
-<div style="margin-bottom:20px;">
-<h4 style="color:var(--accent-cyan);">المرحلة 1: Linux Mastery</h4>
-<p>تعلم الأوامر الأساسية، Bash Scripting، إدارة الصلاحيات، نظام الملفات.</p>
-</div>
-<div style="margin-bottom:20px;">
-<h4 style="color:var(--accent-cyan);">المرحلة 2: Networking Expert</h4>
-<p>IP, TCP/UDP, Subnetting, Wireshark, Nmap, تحليل الترافيك.</p>
-</div>
-<div style="margin-bottom:20px;">
-<h4 style="color:var(--accent-cyan);">المرحلة 3: Exploitation Pro</h4>
-<p>Metasploit, Reverse Engineering, Bypassing AV.</p>
-</div>
-<div style="margin-bottom:20px;">
-<h4 style="color:var(--accent-cyan);">المرحلة 4: Web & Wireless</h4>
-<p>SQL Injection, XSS, Wi-Fi hacking, Aircrack-ng.</p>
-</div>
-<div style="margin-bottom:20px;">
-<h4 style="color:var(--accent-cyan);">المرحلة 5: OSINT & Advanced</h4>
-<p>Recon, Social Engineering, Information Gathering, Pentesting Workflow.</p>
-</div>
-</div>
-</div>
+  <div class="cyber-card">
+    <div class="card-header"><h3>خارطة الطريق لتصبح محترف</h3></div>
+    <ol>
+      <li>المرحلة 1: Linux Basics</li>
+      <li>المرحلة 2: Networking</li>
+      <li>المرحلة 3: Cybersecurity Basics</li>
+      <li>المرحلة 4: أدوات Kali</li>
+      <li>المرحلة 5: Pentesting Advanced</li>
+    </ol>
+  </div>
 </div>
 
 </main>
 </div>
 
 <script>
-// Matrix
-const canvas=document.getElementById('matrix');
-const ctx=canvas.getContext('2d');
-canvas.width=window.innerWidth;canvas.height=window.innerHeight;
-const chars="KALI-LINUX-SEC-V10";
-const fontSize=14;
-const columns=canvas.width/fontSize;
-const drops=Array(Math.floor(columns)).fill(1);
-function draw(){ctx.fillStyle="rgba(5,7,10,0.05)";ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.fillStyle="#00f2ff";ctx.font=fontSize+"px monospace";
-for(let i=0;i<drops.length;i++){const text=chars.charAt(Math.floor(Math.random()*chars.length));
-ctx.fillText(text,i*fontSize,drops[i]*fontSize);if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)drops[i]=0;drops[i]++;}}setInterval(draw,50);
-
 // Navigation
-function nav(sectionId){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-document.getElementById(sectionId).classList.add('active');event.currentTarget.classList.add('active');}
+function nav(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
 
-// Tools Explorer
-const toolsList=document.getElementById('toolsList');
-const advancedTools=[
-{name:"Nmap",cat:"Recon",desc:"فحص الشبكات والمنافذ بعمق",example:"nmap -sV 192.168.1.1"},
-{name:"Metasploit",cat:"Exploitation",desc:"استغلال الثغرات",example:"msfconsole -> use exploit/windows/smb/ms17_010"},
-{name:"Burp Suite",cat:"Web",desc:"تحليل تطبيقات الويب",example:"Proxy -> Intercept -> Repeater"},
-{name:"Wireshark",cat:"Network",desc:"تحليل الترافيك والحزم",example:"Capture packets on eth0"},
-{name:"John The Ripper",cat:"Cracking",desc:"كسر كلمات المرور",example:"john --wordlist=rockyou.txt hash.txt"},
-{name:"Hydra",cat:"Brute Force",desc:"تخمين كلمات المرور للخدمات",example:"hydra -l admin -P passwords.txt ssh://192.168.1.10"},
-{name:"SQLmap",cat:"Web",desc:"استغلال ثغرات SQL",example:"sqlmap -u 'http://target.com?id=1' --dbs"},
-{name:"Aircrack-ng",cat:"Wireless",desc:"اختراق شبكات Wi-Fi",example:"airmon-ng start wlan0"}
+// Tools
+const tools=[
+{name:"Nmap",cat:"Recon",desc:"فحص الشبكات والمنافذ",example:"nmap 192.168.1.1"},
+{name:"Wireshark",cat:"Network",desc:"تحليل الترافيك",example:"Capture eth0"},
+{name:"Metasploit",cat:"Exploitation",desc:"استغلال الثغرات",example:"msfconsole"},
+{name:"Burp Suite",cat:"Web",desc:"تحليل تطبيقات الويب",example:"Proxy -> Repeater"},
+{name:"Aircrack-ng",cat:"Wireless",desc:"اختراق الواي فاي",example:"airmon-ng start wlan0"}
 ];
-advancedTools.forEach(t=>{
-const toolDiv=document.createElement('div');toolDiv.className="tool-item";
-toolDiv.innerHTML=`<h4 style="color:var(--accent-cyan)">${t.name}</h4>
+
+const toolsList=document.getElementById('toolsList');
+tools.forEach(t=>{
+const div=document.createElement('div');div.className="tool-item";
+div.innerHTML=`<h4 style="color:var(--accent-cyan)">${t.name}</h4>
 <span style="font-size:10px;color:var(--kali-blue)">${t.cat}</span>
 <p style="font-size:12px;color:#8b949e;margin-top:5px;">${t.desc}</p>`;
-toolDiv.addEventListener('click',()=>{alert(`Tool: ${t.name}\nCategory: ${t.cat}\nDescription: ${t.desc}\nExample: ${t.example}`);});
-toolsList.appendChild(toolDiv);
+div.addEventListener('click',()=>{alert(`Tool: ${t.name}\nCategory: ${t.cat}\nDescription: ${t.desc}\nExample: ${t.example}`)});
+toolsList.appendChild(div);
 });
 
-// Terminal Basics
-const basicsInput=document.getElementById('basicsInput');const basicsOutput=document.getElementById('basicsOutput');
-basicsInput.addEventListener('keydown',e=>{if(e.key==='Enter'){const cmd=basicsInput.value.toLowerCase().trim();
-const line=document.createElement('div');line.innerHTML=`<span style="color:var(--kali-blue)">$</span> ${cmd}`;basicsOutput.appendChild(line);
-const response=document.createElement('div');response.style.color='var(--accent-cyan)';
-if(cmd==='help'){response.innerText='Available: ls, cat, whoami, pwd, clear';}
-else if(cmd==='ls'){response.innerText='Desktop Documents Downloads passwords.txt';}
-else if(cmd==='cat passwords.txt'){response.innerHTML="<span style='color:var(--warn-orange)'>admin:p@ssw0rd123</span>";}
-else if(cmd==='whoami'){response.innerText='root';}
-else if(cmd==='pwd'){response.innerText='/root';}
-else if(cmd==='clear'){basicsOutput.innerHTML='';response.innerText='Console cleared';}
-else{response.style.color='var(--warn-orange)';response.innerText='Unknown command';}
-basicsOutput.appendChild(response);basicsInput.value='';basicsOutput.scrollTop=basicsOutput.scrollHeight;}});
-
-// Network Lab
-const networkInput=document.getElementById('networkInput');const networkOutput=document.getElementById('networkOutput');
-networkInput.addEventListener('keydown',e=>{if(e.key==='Enter'){const cmd=networkInput.value.toLowerCase().trim();
-const line=document.createElement('div');line.innerHTML=`<span style="color:var(--kali-blue)">$</span> ${cmd}`;networkOutput.appendChild(line);
+// Lab Simulator
+const labInput=document.getElementById('labInput');const labOutput=document.getElementById('labOutput');
+labInput.addEventListener('keydown',e=>{
+if(e.key==='Enter'){
+const cmd=labInput.value.toLowerCase().trim();
+const line=document.createElement('div');line.innerHTML=`<span style="color:var(--kali-blue)">$</span> ${cmd}`;labOutput.appendChild(line);
 const response=document.createElement('div');response.style.color='var(--success-green)';
-if(cmd==='help'){response.innerText='Commands: ping, traceroute, nmap, ifconfig, arp';}
-else if(cmd==='ping'){response.innerText='Pinging 192.168.1.1...\nReply from 192.168.1.1: bytes=32 time=1ms TTL=64';}
-else if(cmd==='traceroute'){response.innerText='Tracing route to 192.168.1.1...\n1 192.168.1.1 1ms';}
-else if(cmd==='nmap'){response.innerText='Scanning 192.168.1.50...\nPorts: 22 SSH, 80 HTTP open';}
-else if(cmd==='ifconfig'){response.innerText='eth0: 192.168.1.10\nwlan0: 192.168.1.11';}
-else if(cmd==='arp'){response.innerText='192.168.1.1 - aa:bb:cc:dd:ee:ff';}
+if(cmd==='help'){response.innerText='Available: ls, pwd, whoami, clear';}
+else if(cmd==='ls'){response.innerText='Desktop Documents Downloads';}
+else if(cmd==='pwd'){response.innerText='/root';}
+else if(cmd==='whoami'){response.innerText='root';}
+else if(cmd==='clear'){labOutput.innerHTML='';response.innerText='Console cleared';}
 else{response.style.color='var(--warn-orange)';response.innerText='Unknown command';}
-networkOutput.appendChild(response); networkInput.value=''; networkOutput.scrollTop=networkOutput.scrollHeight;}});
+labOutput.appendChild(response);labInput.value='';labOutput.scrollTop=labOutput.scrollHeight;}
+});
 </script>
+
 </body>
 </html>
