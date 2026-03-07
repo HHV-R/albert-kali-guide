@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Albert Gonzalez — Kali Linux File Management</title>
+  <title>Albert Gonzalez — الدليل العربي الشامل لكالي لينكس</title>
+  <meta name="description" content="أقوى دليل عربي لكالي لينكس: الملفات، الأوامر، الصلاحيات، الشبكات، الأدوات، الأمن السيبراني، Bash، السجلات، الأقراص، وأكثر." />
 
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root{
@@ -13,18 +14,23 @@
       --surface:#081012;
       --surface-2:#0b1518;
       --card:#081113;
+      --card-2:#091417;
       --border:#143035;
+      --border-soft:rgba(20,48,53,.65);
       --green:#00ff66;
       --green-soft:#00d95a;
       --cyan:#00d9ff;
+      --blue:#57b8ff;
       --yellow:#ffd54f;
       --orange:#ff9f1a;
       --red:#ff5f56;
+      --purple:#cf7dff;
       --text:#d6fff1;
       --muted:#8bb7aa;
       --dim:#6c8e84;
       --shadow:0 0 20px rgba(0,255,102,.10);
-      --shadow-strong:0 0 24px rgba(0,255,102,.22);
+      --shadow-strong:0 0 26px rgba(0,255,102,.22);
+      --radius:10px;
     }
 
     *{
@@ -50,7 +56,7 @@
       position:fixed;
       inset:0;
       z-index:0;
-      opacity:.07;
+      opacity:.08;
       pointer-events:none;
     }
 
@@ -59,8 +65,8 @@
       position:fixed;
       inset:0;
       background:
-        linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.010) 1px, transparent 1px);
       background-size:42px 42px;
       pointer-events:none;
       z-index:0;
@@ -84,14 +90,14 @@
     .wrap{
       position:relative;
       z-index:2;
-      width:min(1180px,94%);
+      width:min(1220px,94%);
       margin:auto;
       padding:22px 0 80px;
     }
 
     .hero{
       text-align:center;
-      padding:46px 18px 34px;
+      padding:48px 18px 34px;
       border-bottom:1px solid rgba(0,255,102,.10);
       margin-bottom:22px;
       position:relative;
@@ -103,7 +109,7 @@
       bottom:-1px;
       left:50%;
       transform:translateX(-50%);
-      width:min(440px,80%);
+      width:min(480px,82%);
       height:1px;
       background:linear-gradient(90deg,transparent,var(--green),transparent);
       box-shadow:0 0 12px rgba(0,255,102,.30);
@@ -112,9 +118,9 @@
     .ascii{
       font-family:'Share Tech Mono',monospace;
       color:var(--green);
-      text-shadow:0 0 12px rgba(0,255,102,.65);
-      font-size:clamp(26px,6vw,70px);
-      letter-spacing:4px;
+      text-shadow:0 0 14px rgba(0,255,102,.65);
+      font-size:clamp(28px,7vw,76px);
+      letter-spacing:5px;
       line-height:1;
       margin-bottom:14px;
       font-weight:700;
@@ -127,7 +133,7 @@
       border:1px solid rgba(0,255,102,.25);
       background:linear-gradient(180deg, rgba(0,255,102,.08), rgba(0,255,102,.03));
       padding:12px 30px;
-      border-radius:6px;
+      border-radius:7px;
       letter-spacing:2px;
       font-size:clamp(18px,2.5vw,30px);
       box-shadow:inset 0 0 20px rgba(0,255,102,.05), 0 0 12px rgba(0,255,102,.08);
@@ -149,7 +155,7 @@
     }
 
     .hero-tag{
-      color:rgba(0,217,255,.75);
+      color:rgba(0,217,255,.78);
       font-family:'Share Tech Mono',monospace;
       font-size:12px;
       letter-spacing:2px;
@@ -163,7 +169,7 @@
       flex-wrap:wrap;
       background:rgba(8,16,18,.92);
       border:1px solid rgba(20,48,53,.85);
-      border-radius:7px;
+      border-radius:8px;
       padding:10px 14px;
       margin-bottom:18px;
       box-shadow:var(--shadow);
@@ -201,6 +207,31 @@
       50%{transform:scale(.8);opacity:.7;}
     }
 
+    .quick-nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-bottom:16px;
+    }
+
+    .quick-nav a{
+      text-decoration:none;
+      color:var(--cyan);
+      border:1px solid rgba(0,217,255,.18);
+      background:rgba(0,217,255,.04);
+      padding:8px 12px;
+      border-radius:6px;
+      font-size:13px;
+      transition:.2s ease;
+    }
+
+    .quick-nav a:hover{
+      color:#021013;
+      background:var(--cyan);
+      box-shadow:0 0 16px rgba(0,217,255,.25);
+    }
+
     .tabs{
       display:flex;
       flex-wrap:wrap;
@@ -214,7 +245,7 @@
       border:1px solid rgba(20,48,53,.95);
       color:#caffea;
       padding:10px 14px;
-      border-radius:6px;
+      border-radius:7px;
       cursor:pointer;
       transition:.25s ease;
       font-size:14px;
@@ -266,19 +297,23 @@
     }
 
     .tip-box,
-    .warn-box{
+    .warn-box,
+    .info-box{
       border:1px solid rgba(20,48,53,.95);
-      border-radius:8px;
+      border-radius:10px;
       background:linear-gradient(180deg, rgba(7,16,18,.96), rgba(6,12,14,.96));
       padding:14px 16px;
       margin-bottom:18px;
       box-shadow:var(--shadow);
+      line-height:1.9;
     }
 
-    .tip-box{
-      color:#d6fff1;
+    .tip-box{ color:#d6fff1; }
+    .info-box{
+      border-color:rgba(87,184,255,.18);
+      background:linear-gradient(180deg, rgba(6,13,18,.95), rgba(5,10,14,.98));
+      color:#d7f4ff;
     }
-
     .warn-box{
       border-color:rgba(255,93,86,.25);
       background:linear-gradient(180deg, rgba(30,8,8,.50), rgba(16,6,6,.65));
@@ -295,7 +330,7 @@
     .card{
       background:linear-gradient(180deg, rgba(8,17,19,.98), rgba(6,12,14,.98));
       border:1px solid rgba(20,48,53,.95);
-      border-radius:8px;
+      border-radius:10px;
       overflow:hidden;
       box-shadow:var(--shadow);
       transition:.25s ease;
@@ -328,7 +363,7 @@
     .cmd-title{
       font-family:'Share Tech Mono',monospace;
       color:var(--green);
-      font-size:18px;
+      font-size:17px;
       font-weight:700;
     }
 
@@ -344,7 +379,7 @@
 
     .terminal{
       border:1px solid rgba(20,48,53,.95);
-      border-radius:7px;
+      border-radius:8px;
       overflow:hidden;
       background:#04090a;
       box-shadow:inset 0 0 24px rgba(0,0,0,.45);
@@ -388,26 +423,37 @@
       white-space:pre-wrap;
     }
 
-    .details{
-      margin-top:12px;
-      border-top:1px dashed rgba(0,255,102,.08);
-      padding-top:12px;
-    }
-
-    .toggle-btn{
+    .toggle-btn,
+    .copy-btn,
+    .small-btn{
       margin-top:12px;
       width:100%;
       border:none;
       background:linear-gradient(180deg, rgba(0,255,102,.12), rgba(0,255,102,.05));
       color:var(--green);
       padding:10px 12px;
-      border-radius:6px;
+      border-radius:7px;
       cursor:pointer;
       font-family:'Share Tech Mono',monospace;
       transition:.2s ease;
     }
 
-    .toggle-btn:hover{
+    .copy-btn{
+      margin-top:8px;
+      color:var(--cyan);
+      background:linear-gradient(180deg, rgba(0,217,255,.10), rgba(0,217,255,.04));
+    }
+
+    .small-btn{
+      width:auto;
+      display:inline-block;
+      padding:8px 12px;
+      margin:6px 6px 0 0;
+    }
+
+    .toggle-btn:hover,
+    .copy-btn:hover,
+    .small-btn:hover{
       box-shadow:0 0 14px rgba(0,255,102,.18);
     }
 
@@ -416,7 +462,7 @@
       margin-top:12px;
       padding:12px;
       border:1px solid rgba(0,255,102,.09);
-      border-radius:6px;
+      border-radius:7px;
       background:rgba(0,255,102,.03);
       color:#d8fff1;
       line-height:1.9;
@@ -427,18 +473,51 @@
       display:block;
     }
 
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .summary-card{
+      border:1px solid var(--border-soft);
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(8,16,18,.96), rgba(5,11,13,.96));
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+
+    .summary-card h3{
+      color:var(--green);
+      font-family:'Share Tech Mono',monospace;
+      font-size:18px;
+      margin-bottom:10px;
+    }
+
+    .summary-card p,
+    .summary-card li{
+      color:#d7fff1;
+      line-height:1.9;
+      font-size:14px;
+    }
+
+    .summary-card ul{
+      padding-right:18px;
+    }
+
     .table-wrap{
       overflow:auto;
       margin-bottom:18px;
       border:1px solid rgba(20,48,53,.95);
-      border-radius:8px;
+      border-radius:10px;
       box-shadow:var(--shadow);
     }
 
     table{
       width:100%;
       border-collapse:collapse;
-      min-width:620px;
+      min-width:640px;
       background:linear-gradient(180deg, rgba(7,15,17,.98), rgba(6,11,13,.98));
     }
 
@@ -458,10 +537,27 @@
       color:#d8fff1;
     }
 
+    .hero-tools{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:10px;
+      margin:0 0 18px;
+    }
+
+    .tool-chip{
+      border:1px solid rgba(0,255,102,.12);
+      border-radius:8px;
+      background:rgba(0,255,102,.03);
+      padding:10px 12px;
+      color:#d8fff1;
+      font-size:13px;
+      text-align:center;
+    }
+
     .channel-box{
       margin-top:24px;
       border:1px solid rgba(0,255,102,.18);
-      border-radius:8px;
+      border-radius:10px;
       padding:24px 16px;
       text-align:center;
       background:linear-gradient(180deg, rgba(8,18,18,.95), rgba(5,11,12,.95));
@@ -487,7 +583,7 @@
       color:#021108;
       background:linear-gradient(90deg, var(--green), #70ffb0);
       padding:12px 24px;
-      border-radius:6px;
+      border-radius:7px;
       font-weight:700;
       margin-bottom:10px;
       box-shadow:0 0 18px rgba(0,255,102,.25);
@@ -508,6 +604,30 @@
       line-height:1.9;
     }
 
+    .floating-top{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      z-index:20;
+      border:none;
+      border-radius:999px;
+      width:48px;
+      height:48px;
+      background:linear-gradient(180deg, rgba(0,255,102,.16), rgba(0,255,102,.06));
+      color:var(--green);
+      font-size:20px;
+      cursor:pointer;
+      box-shadow:0 0 16px rgba(0,255,102,.22);
+    }
+
+    .hidden{
+      display:none !important;
+    }
+
+    @media (max-width:900px){
+      .grid-2{grid-template-columns:1fr;}
+    }
+
     @media (max-width:700px){
       .wrap{width:min(95%,95%);}
       .cards{grid-template-columns:1fr;}
@@ -520,12 +640,12 @@
 <body>
   <canvas id="matrix"></canvas>
 
-  <div class="wrap">
+  <div class="wrap" id="top">
     <header class="hero">
       <div class="ascii">KALI LINUX</div>
       <div class="name-badge">Albert Gonzalez</div>
-      <div class="subtitle-ar">أساسيات التحكم في الملفات ونظام كالي لينكس بالكامل</div>
-      <div class="subtitle-en">Kali Linux File Management Basics</div>
+      <div class="subtitle-ar">الدليل العربي الشامل لكالي لينكس — بأسلوب خبير أمن سيبراني</div>
+      <div class="subtitle-en">Ultimate Arabic Kali Linux Guide — Cybersecurity Expert Style</div>
       <div class="hero-tag">HHV_R@</div>
     </header>
 
@@ -533,6 +653,7 @@
       <div class="status-left">
         <span class="status-chip">HHV_R@</span>
         <span class="status-chip">Kali GNU/Linux Rolling</span>
+        <span class="status-chip">Arabic Cybersecurity Guide</span>
       </div>
       <div class="status-right">
         <span class="status-chip" id="typingStatus">root@kali:~# system online</span>
@@ -540,21 +661,89 @@
       </div>
     </div>
 
+    <div class="quick-nav">
+      <a href="#section-overview">نظرة عامة</a>
+      <a href="#section-tools">أدوات كالي</a>
+      <a href="#section-roadmap">خارطة التعلم</a>
+      <a href="#section-channel">القناة</a>
+    </div>
+
     <div class="tabs">
-      <button class="tab active" onclick="showSection('nav', this)">التنقل 📁</button>
+      <button class="tab active" onclick="showSection('overview', this)">البداية 🚀</button>
+      <button class="tab" onclick="showSection('nav', this)">التنقل 📁</button>
       <button class="tab" onclick="showSection('files', this)">الملفات 📄</button>
       <button class="tab" onclick="showSection('view', this)">العرض 👁️</button>
       <button class="tab" onclick="showSection('perm', this)">الصلاحيات 🔐</button>
+      <button class="tab" onclick="showSection('users', this)">المستخدمون 👤</button>
       <button class="tab" onclick="showSection('search', this)">البحث 🔎</button>
       <button class="tab" onclick="showSection('system', this)">النظام ⚙️</button>
+      <button class="tab" onclick="showSection('disk', this)">الأقراص 💽</button>
       <button class="tab" onclick="showSection('network', this)">الشبكة 🌐</button>
       <button class="tab" onclick="showSection('compress', this)">الضغط 📦</button>
       <button class="tab" onclick="showSection('pipes', this)">Pipes 🔀</button>
+      <button class="tab" onclick="showSection('bash', this)">Bash 💻</button>
+      <button class="tab" onclick="showSection('logs', this)">السجلات 🧾</button>
+      <button class="tab" onclick="showSection('tools', this)">أدوات كالي 🛠️</button>
       <button class="tab" onclick="showSection('cheatsheet', this)">Cheatsheet ⚡</button>
     </div>
 
-    <!-- NAVIGATION -->
-    <section id="nav" class="section active">
+    <section id="overview" class="section active">
+      <div class="section-title" id="section-overview">
+        <h2>Overview — البداية الاحترافية</h2>
+        <span>ابدأ صح قبل ما تتعمق في كالي لينكس</span>
+      </div>
+
+      <div class="info-box">
+        هذا الموقع يركز على <strong>أساسيات لينكس وكالي لينكس</strong> بشكل مرتب وعملي.  
+        كالي لينكس هو توزيعة مبنية للأمن السيبراني والاختبار الأمني، لكن قوتك الحقيقية تبدأ من إتقان:
+        الملفات، التنقل، الصلاحيات، الشبكات، الخدمات، Bash، وفهم طريقة عمل النظام.
+      </div>
+
+      <div class="grid-2">
+        <div class="summary-card">
+          <h3>ماذا ستتعلم هنا؟</h3>
+          <ul>
+            <li>التحكم الكامل بالملفات والمجلدات</li>
+            <li>التنقل داخل هيكلية النظام</li>
+            <li>فهم صلاحيات لينكس والملكية</li>
+            <li>إدارة العمليات والخدمات</li>
+            <li>الشبكات والاتصالات الأساسية</li>
+            <li>الضغط، الأرشفة، والـ pipes</li>
+            <li>أساسيات Bash scripting</li>
+            <li>السجلات وطرق تحليلها</li>
+            <li>أهم أدوات كالي لينكس المشهورة</li>
+          </ul>
+        </div>
+
+        <div class="summary-card" id="section-roadmap">
+          <h3>خارطة التعلم الصحيحة</h3>
+          <ul>
+            <li>1) تعلم لينكس الأساسي أولاً</li>
+            <li>2) افهم الملفات والصلاحيات والشبكة</li>
+            <li>3) ابدأ بـ Bash وقراءة السجلات</li>
+            <li>4) بعدها انتقل لأدوات كالي</li>
+            <li>5) ركّز على الاستخدام الأخلاقي والقانوني فقط</li>
+            <li>6) تعلّم على بيئة تجريبية أو لاب خاص بك</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero-tools">
+        <div class="tool-chip">Terminal Mastery</div>
+        <div class="tool-chip">Linux Fundamentals</div>
+        <div class="tool-chip">Cybersecurity Workflow</div>
+        <div class="tool-chip">Kali Linux Essentials</div>
+        <div class="tool-chip">Practical Commands</div>
+        <div class="tool-chip">Arabic Learning Hub</div>
+      </div>
+
+      <div class="tip-box">
+        أهم نصيحة: لا تبدأ بالأدوات الثقيلة قبل أن تتقن النظام نفسه.  
+        خبير الأمن السيبراني الحقيقي لا يعتمد على الأداة فقط، بل يفهم <strong>النظام، الشبكة، الصلاحيات، والآثار</strong>.
+      </div>
+    </section>
+
+    <section id="nav" class="section">
       <div class="section-title">
         <h2>Navigation — التنقل بين المجلدات</h2>
         <span>ابدأ من معرفة مكانك الحالي داخل النظام</span>
@@ -566,78 +755,67 @@
 
       <div class="cards">
         <div class="card">
-          <div class="card-head">
-            <span class="badge">أساسي</span>
-            <span class="cmd-title">pwd</span>
-          </div>
+          <div class="card-head"><span class="badge">أساسي</span><span class="cmd-title">pwd</span></div>
           <div class="card-body">
             <div class="card-desc">اعرض مسار المجلد الحالي بشكل كامل</div>
             <div class="terminal">
-              <div class="term-top">
-                <span>copy terminal</span>
-                <div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div>
-              </div>
-              <div class="term-code">root@kali:~# pwd
+              <div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="pwd">root@kali:~# pwd
 /root</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">يفيدك عندما تضيع داخل المجلدات وتريد معرفة مكانك الحالي بدقة.</div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head">
-            <span class="badge">أساسي</span>
-            <span class="cmd-title">ls</span>
-          </div>
+          <div class="card-head"><span class="badge">أساسي</span><span class="cmd-title">ls</span></div>
           <div class="card-body">
             <div class="card-desc">عرض محتوى المجلد مع خيارات متعددة</div>
             <div class="terminal">
-              <div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# ls
+              <div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="ls -la">root@kali:~# ls
 root@kali:~# ls -l
 root@kali:~# ls -la
 root@kali:~# ls -lh
 root@kali:~# ls -lt</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">الأمر <strong>ls -la</strong> يعرض كل الملفات بما فيها المخفية التي تبدأ بنقطة.</div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head">
-            <span class="badge">أساسي</span>
-            <span class="cmd-title">cd</span>
-          </div>
+          <div class="card-head"><span class="badge">أساسي</span><span class="cmd-title">cd</span></div>
           <div class="card-body">
             <div class="card-desc">التنقل بين المجلدات</div>
             <div class="terminal">
-              <div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# cd /etc
+              <div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="cd /etc">root@kali:~# cd /etc
 root@kali:~# cd ..
 root@kali:~# cd ~
 root@kali:~# cd -
 root@kali:~# cd /folder</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>cd ..</strong> يرجعك مجلد واحد للخلف، و <strong>cd ~</strong> يرجعك لمجلد المنزل.</div>
+            <div class="extra"><strong>cd ..</strong> يرجعك مجلد واحد للخلف، و<strong>cd ~</strong> يرجعك لمجلد المنزل.</div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head">
-            <span class="badge">إضافي</span>
-            <span class="cmd-title">tree</span>
-          </div>
+          <div class="card-head"><span class="badge">إضافي</span><span class="cmd-title">tree</span></div>
           <div class="card-body">
             <div class="card-desc">عرض هيكل المجلدات كشجرة</div>
             <div class="terminal">
-              <div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# tree
+              <div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="tree -L 2">root@kali:~# tree
 root@kali:~# tree -L 2
 root@kali:~# tree -d</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">مفيد جداً لفهم البنية العامة للمجلدات داخل المشاريع الكبيرة.</div>
           </div>
@@ -649,7 +827,6 @@ root@kali:~# tree -d</div>
       </div>
     </section>
 
-    <!-- FILES -->
     <section id="files" class="section">
       <div class="section-title">
         <h2>File Management — إدارة الملفات والمجلدات</h2>
@@ -661,12 +838,12 @@ root@kali:~# tree -d</div>
           <div class="card-head"><span class="badge">إنشاء</span><span class="cmd-title">mkdir</span></div>
           <div class="card-body">
             <div class="card-desc">إنشاء مجلدات جديدة</div>
-            <div class="terminal">
-              <div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# mkdir myfolder
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="mkdir -p a/b/c">root@kali:~# mkdir myfolder
 root@kali:~# mkdir -p a/b/c
 root@kali:~# mkdir {f1,f2,f3}</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra"><strong>-p</strong> ينشئ المجلدات المتداخلة دفعة واحدة.</div>
           </div>
@@ -676,11 +853,11 @@ root@kali:~# mkdir {f1,f2,f3}</div>
           <div class="card-head"><span class="badge">إنشاء</span><span class="cmd-title">touch</span></div>
           <div class="card-body">
             <div class="card-desc">إنشاء ملف فارغ أو تحديث timestamp</div>
-            <div class="terminal">
-              <div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# touch notes.txt
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="touch notes.txt">root@kali:~# touch notes.txt
 root@kali:~# touch f{1..5}.txt</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">إذا كان الملف موجوداً فلن يُحذف، بل يتم فقط تحديث وقت آخر تعديل.</div>
           </div>
@@ -690,14 +867,14 @@ root@kali:~# touch f{1..5}.txt</div>
           <div class="card-head"><span class="badge">نسخ</span><span class="cmd-title">cp</span></div>
           <div class="card-body">
             <div class="card-desc">نسخ الملفات والمجلدات</div>
-            <div class="terminal">
-              <div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# cp file.txt copy.txt
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="cp -r folder /tmp">root@kali:~# cp file.txt copy.txt
 root@kali:~# cp -r folder/ /tmp
 root@kali:~# cp -p file.txt /bak</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>-r</strong> لنسخ المجلدات، و <strong>-p</strong> للحفاظ على الصلاحيات والتواريخ.</div>
+            <div class="extra"><strong>-r</strong> لنسخ المجلدات، و<strong>-p</strong> للحفاظ على الصلاحيات والتواريخ.</div>
           </div>
         </div>
 
@@ -705,12 +882,12 @@ root@kali:~# cp -p file.txt /bak</div>
           <div class="card-head"><span class="badge">إعادة تسمية</span><span class="cmd-title">mv</span></div>
           <div class="card-body">
             <div class="card-desc">نقل أو إعادة تسمية ملف أو مجلد</div>
-            <div class="terminal">
-              <div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# mv file.txt /home
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="mv old.txt new.txt">root@kali:~# mv file.txt /home
 root@kali:~# mv old.txt new.txt
 root@kali:~# mv *.log /var/logs</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">إذا كان الهدف مجلداً سيتم نقل الملف إليه، وإذا كان اسماً جديداً فسيتم تغيير الاسم.</div>
           </div>
@@ -720,11 +897,11 @@ root@kali:~# mv *.log /var/logs</div>
           <div class="card-head"><span class="badge">روابط</span><span class="cmd-title">ln</span></div>
           <div class="card-body">
             <div class="card-desc">إنشاء روابط صلبة وناعمة</div>
-            <div class="terminal">
-              <div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# ln file.txt hardlink
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="ln -s file.txt softlink">root@kali:~# ln file.txt hardlink
 root@kali:~# ln -s file.txt softlink</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">الـ <strong>soft link</strong> يشبه الاختصار، أما الـ <strong>hard link</strong> فيشير مباشرة إلى نفس البيانات.</div>
           </div>
@@ -734,13 +911,13 @@ root@kali:~# ln -s file.txt softlink</div>
           <div class="card-head"><span class="badge">حذف</span><span class="cmd-title">rm</span></div>
           <div class="card-body">
             <div class="card-desc">حذف الملفات والمجلدات</div>
-            <div class="terminal">
-              <div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# rm file.txt
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="rm -rf folder">root@kali:~# rm file.txt
 root@kali:~# rm -i file.txt
 root@kali:~# rm -r folder
 root@kali:~# rm -rf folder</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">الأمر <strong>rm -rf</strong> خطير جداً لأنه يحذف بدون تأكيد. استعمله بحذر شديد.</div>
           </div>
@@ -752,7 +929,6 @@ root@kali:~# rm -rf folder</div>
       </div>
     </section>
 
-    <!-- VIEW -->
     <section id="view" class="section">
       <div class="section-title">
         <h2>Viewing & Editing — عرض وتحرير الملفات</h2>
@@ -764,11 +940,12 @@ root@kali:~# rm -rf folder</div>
           <div class="card-head"><span class="badge">عرض</span><span class="cmd-title">cat</span></div>
           <div class="card-body">
             <div class="card-desc">عرض محتوى الملف كاملاً</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# cat file.txt
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="cat file.txt">root@kali:~# cat file.txt
 root@kali:~# cat -n file.txt
 root@kali:~# cat /etc/passwd</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra"><strong>-n</strong> يضيف أرقام الأسطر، مفيد أثناء القراءة والتحليل.</div>
           </div>
@@ -778,10 +955,11 @@ root@kali:~# cat /etc/passwd</div>
           <div class="card-head"><span class="badge">تصفح</span><span class="cmd-title">less / more</span></div>
           <div class="card-body">
             <div class="card-desc">تصفح الملفات الكبيرة</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# less /var/log/syslog
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="less /var/log/syslog">root@kali:~# less /var/log/syslog
 root@kali:~# more file.txt</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">داخل less تقدر تستخدم الأسهم والبحث بـ / ثم q للخروج.</div>
           </div>
@@ -791,12 +969,13 @@ root@kali:~# more file.txt</div>
           <div class="card-head"><span class="badge">تحرير</span><span class="cmd-title">nano</span></div>
           <div class="card-body">
             <div class="card-desc">محرر نصوص سهل للمبتدئين</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# nano file.txt
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="nano file.txt">root@kali:~# nano file.txt
 ^O حفظ
 ^X خروج
 ^W بحث</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">سهل جداً لتحرير سريع، خاصة للمبتدئين داخل لينكس.</div>
           </div>
@@ -806,14 +985,15 @@ root@kali:~# more file.txt</div>
           <div class="card-head"><span class="badge">تحرير متقدم</span><span class="cmd-title">vim</span></div>
           <div class="card-body">
             <div class="card-desc">محرر قوي وسريع</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# vim file.txt
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="vim file.txt">root@kali:~# vim file.txt
 i   إدخال
 Esc خروج من الكتابة
 :w  حفظ
 :q  خروج
 :wq حفظ وخروج</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">vim مفضل عند كثير من المحترفين بسبب سرعته وقدرته العالية.</div>
           </div>
@@ -823,11 +1003,12 @@ Esc خروج من الكتابة
           <div class="card-head"><span class="badge">أول/آخر</span><span class="cmd-title">head / tail</span></div>
           <div class="card-body">
             <div class="card-desc">أول أو آخر سطور الملف</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# head -20 file.txt
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="tail -f log.txt">root@kali:~# head -20 file.txt
 root@kali:~# tail -10 file.txt
 root@kali:~# tail -f log.txt</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">الأمر <strong>tail -f</strong> ممتاز لمراقبة السجلات لحظة بلحظة.</div>
           </div>
@@ -837,12 +1018,13 @@ root@kali:~# tail -f log.txt</div>
           <div class="card-head"><span class="badge">بحث نصي</span><span class="cmd-title">grep</span></div>
           <div class="card-body">
             <div class="card-desc">البحث عن نص داخل الملفات</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# grep "root" /etc/passwd
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="grep -r pass /etc">root@kali:~# grep "root" /etc/passwd
 root@kali:~# grep -i "error" log.txt
 root@kali:~# grep -r "pass" /etc
 root@kali:~# grep -n "txt" file</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra"><strong>-i</strong> يتجاهل حالة الأحرف، و<strong>-r</strong> بحث داخل المجلدات، و<strong>-n</strong> يظهر رقم السطر.</div>
           </div>
@@ -850,7 +1032,6 @@ root@kali:~# grep -n "txt" file</div>
       </div>
     </section>
 
-    <!-- PERMISSIONS -->
     <section id="perm" class="section">
       <div class="section-title">
         <h2>Permissions & Ownership — الصلاحيات والملكية</h2>
@@ -889,12 +1070,13 @@ root@kali:~# grep -n "txt" file</div>
           <div class="card-head"><span class="badge">صلاحيات</span><span class="cmd-title">chmod</span></div>
           <div class="card-body">
             <div class="card-desc">تغيير صلاحيات الملف</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# chmod 755 script.sh
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="chmod 755 script.sh">root@kali:~# chmod 755 script.sh
 root@kali:~# chmod +x script.sh
 root@kali:~# chmod 644 file.txt
 root@kali:~# chmod -R 755 folder</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">755 تعني: المالك كل شيء، المجموعة والآخرون قراءة + تنفيذ.</div>
           </div>
@@ -904,12 +1086,13 @@ root@kali:~# chmod -R 755 folder</div>
           <div class="card-head"><span class="badge">ملكية</span><span class="cmd-title">chown / chgrp</span></div>
           <div class="card-body">
             <div class="card-desc">تغيير مالك ومجموعة الملف</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# chown albert file.txt
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="chown albert:users file.txt">root@kali:~# chown albert file.txt
 root@kali:~# chown albert:users file.txt
 root@kali:~# chown -R root /opt
 root@kali:~# chgrp hackers file.txt</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">يستخدم غالباً عند إدارة ملفات المستخدمين والخدمات.</div>
           </div>
@@ -919,11 +1102,12 @@ root@kali:~# chgrp hackers file.txt</div>
           <div class="card-head"><span class="badge">افتراضي</span><span class="cmd-title">umask</span></div>
           <div class="card-body">
             <div class="card-desc">الصلاحيات الافتراضية للملفات الجديدة</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# umask
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="umask 027">root@kali:~# umask
 0022
 root@kali:~# umask 027</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">umask يقلل من الصلاحيات الافتراضية عند إنشاء الملفات.</div>
           </div>
@@ -933,12 +1117,13 @@ root@kali:~# umask 027</div>
           <div class="card-head"><span class="badge">امتياز</span><span class="cmd-title">sudo / su</span></div>
           <div class="card-body">
             <div class="card-desc">رفع الصلاحيات أو التحول إلى root</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">user@kali:~$ sudo apt update
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="sudo -l">user@kali:~$ sudo apt update
 user@kali:~$ sudo su
 user@kali:~$ su albert
 user@kali:~$ sudo -l</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">استعمل sudo فقط عند الحاجة، ولا تعمل كـ root طول الوقت.</div>
           </div>
@@ -946,7 +1131,80 @@ user@kali:~$ sudo -l</div>
       </div>
     </section>
 
-    <!-- SEARCH -->
+    <section id="users" class="section">
+      <div class="section-title">
+        <h2>Users & Groups — المستخدمون والمجموعات</h2>
+        <span>إضافة مستخدم، مجموعات، كلمات مرور، معلومات الهوية</span>
+      </div>
+
+      <div class="tip-box">
+        إدارة المستخدمين مهمة جداً في لينكس لأن الصلاحيات والأمان يعتمدون على من يملك الملف ومن يستطيع الوصول إليه.
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-head"><span class="badge">مستخدم</span><span class="cmd-title">useradd / adduser</span></div>
+          <div class="card-body">
+            <div class="card-desc">إنشاء مستخدم جديد</div>
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="adduser ali">root@kali:~# adduser ali
+root@kali:~# useradd -m ali
+root@kali:~# passwd ali</div>
+            </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
+            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
+            <div class="extra">يفضل غالباً استخدام <strong>adduser</strong> لأنه أسهل ويجهز مجلد المنزل بشكل مباشر.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="badge">حذف</span><span class="cmd-title">userdel</span></div>
+          <div class="card-body">
+            <div class="card-desc">حذف مستخدم من النظام</div>
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="userdel -r ali">root@kali:~# userdel ali
+root@kali:~# userdel -r ali</div>
+            </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
+            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
+            <div class="extra"><strong>-r</strong> يحذف المستخدم مع مجلد المنزل الخاص به.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="badge">مجموعات</span><span class="cmd-title">groupadd / usermod</span></div>
+          <div class="card-body">
+            <div class="card-desc">إدارة المجموعات وإضافة مستخدم لها</div>
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="usermod -aG pentest ali">root@kali:~# groupadd pentest
+root@kali:~# usermod -aG pentest ali
+root@kali:~# groups ali
+root@kali:~# id ali</div>
+            </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
+            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
+            <div class="extra"><strong>-aG</strong> تضيف المستخدم إلى المجموعة بدون حذف المجموعات القديمة.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="badge">معلومات</span><span class="cmd-title">whoami / id / who / w</span></div>
+          <div class="card-body">
+            <div class="card-desc">معرفة من أنت ومن الموجود على النظام</div>
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="whoami">root@kali:~# whoami
+root@kali:~# id
+root@kali:~# who
+root@kali:~# w</div>
+            </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
+            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
+            <div class="extra"><strong>w</strong> يعطيك معلومات أكثر عن المستخدمين الحاليين والنشاط على النظام.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="search" class="section">
       <div class="section-title">
         <h2>Search — البحث</h2>
@@ -958,14 +1216,15 @@ user@kali:~$ sudo -l</div>
           <div class="card-head"><span class="badge">قوي</span><span class="cmd-title">find</span></div>
           <div class="card-body">
             <div class="card-desc">بحث متقدم عن الملفات بشروط متعددة</div>
-            <div class="terminal"><div class="term-top"><span>/dev/null | *grep*</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# find / -name "*.txt"
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="find / -name *.txt">root@kali:~# find / -name "*.txt"
 root@kali:~# find /home -user albert
 root@kali:~# find / -perm 777
 root@kali:~# find / -size +100M
 root@kali:~# find / -mtime -7
 root@kali:~# find / -type f -empty</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">من أقوى أوامر لينكس، وتقدر تركب عليه أوامر أخرى مع <strong>-exec</strong>.</div>
           </div>
@@ -975,25 +1234,27 @@ root@kali:~# find / -type f -empty</div>
           <div class="card-head"><span class="badge">سريع</span><span class="cmd-title">locate</span></div>
           <div class="card-body">
             <div class="card-desc">بحث سريع باستخدام قاعدة بيانات</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# updatedb
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="locate passwd">root@kali:~# updatedb
 root@kali:~# locate passwd
 root@kali:~# locate -i "file"</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">أسرع من find غالباً، لكنه يعتمد على قاعدة بيانات قد تحتاج تحديث.</div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head"><span class="badge">تحليل نصوص</span><span class="cmd-title">awk / sed</span></div>
+          <div class="card-head"><span class="badge">تحليل نصوص</span><span class="cmd-title">awk / sed / cut</span></div>
           <div class="card-body">
             <div class="card-desc">معالجة النصوص وتعديلها</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# awk '{print $1}' file.txt
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="awk '{print $1}' file.txt">root@kali:~# awk '{print $1}' file.txt
 root@kali:~# sed 's/old/new/g' file.txt
 root@kali:~# cut -d: -f1 /etc/passwd</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">هذه أوامر قوية جداً عند تحليل السجلات والملفات النصية.</div>
           </div>
@@ -1003,12 +1264,13 @@ root@kali:~# cut -d: -f1 /etc/passwd</div>
           <div class="card-head"><span class="badge">مسار</span><span class="cmd-title">which / whereis</span></div>
           <div class="card-body">
             <div class="card-desc">المسار والأوامر المرتبطة بالبرامج</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# which nmap
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="which nmap">root@kali:~# which nmap
 usr/bin/nmap
 
 root@kali:~# whereis python3</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">يفيد لمعرفة مكان تنفيذ البرنامج أو أين توجد ملفاته.</div>
           </div>
@@ -1016,7 +1278,6 @@ root@kali:~# whereis python3</div>
       </div>
     </section>
 
-    <!-- SYSTEM -->
     <section id="system" class="section">
       <div class="section-title">
         <h2>Processes & System — العمليات وإدارة النظام</h2>
@@ -1028,420 +1289,17 @@ root@kali:~# whereis python3</div>
           <div class="card-head"><span class="badge">مراقبة</span><span class="cmd-title">ps / top / htop</span></div>
           <div class="card-body">
             <div class="card-desc">مراقبة العمليات الجارية</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# ps aux
+            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+              <div class="term-code" data-copy="ps aux">root@kali:~# ps aux
 root@kali:~# ps aux | grep ssh
 root@kali:~# top
 root@kali:~# htop</div>
             </div>
+            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
             <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
             <div class="extra">top و htop يظهران استهلاك المعالج والذاكرة لحظة بلحظة.</div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head"><span class="badge">إيقاف</span><span class="cmd-title">kill / killall</span></div>
-          <div class="card-body">
-            <div class="card-desc">إيقاف العمليات بالـ PID أو الاسم</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# kill 1234
-root@kali:~# kill -9 1234
-root@kali:~# killall firefox
-root@kali:~# pkill -f python</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">إشارة 9 تقتل العملية بقوة، فاستعملها فقط عند الضرورة.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">حزم</span><span class="cmd-title">apt</span></div>
-          <div class="card-body">
-            <div class="card-desc">إدارة البرامج والحزم</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# apt update
-root@kali:~# apt upgrade -y
-root@kali:~# apt install nmap
-root@kali:~# apt remove nmap
-root@kali:~# apt search wordlist</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">استعمل apt update قبل التثبيت للتأكد من تحديث الفهارس.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">مساحة</span><span class="cmd-title">df / du / free</span></div>
-          <div class="card-body">
-            <div class="card-desc">معلومات القرص والذاكرة</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# df -h
-root@kali:~# du -sh /home
-root@kali:~# du -sh * | sort -h
-root@kali:~# free -h</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">df يعرض مساحة الأقراص، وdu يعرض حجم الملفات والمجلدات.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">خدمات</span><span class="cmd-title">systemctl</span></div>
-          <div class="card-body">
-            <div class="card-desc">إدارة خدمات النظام</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# systemctl start ssh
-root@kali:~# systemctl stop ssh
-root@kali:~# systemctl status ssh
-root@kali:~# systemctl enable ssh</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">مفيد جداً لإدارة خدمات مثل SSH و Apache وغيرها.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">متغيرات</span><span class="cmd-title">env / export</span></div>
-          <div class="card-body">
-            <div class="card-desc">متغيرات البيئة</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# env
-root@kali:~# echo $PATH
-root@kali:~# export VAR=value
-root@kali:~# unset VAR</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">تستخدم كثيراً في السكربتات وإعداد مسارات الأدوات.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- NETWORK -->
-    <section id="network" class="section">
-      <div class="section-title">
-        <h2>Networking — الشبكة</h2>
-        <span>عرض الواجهات، اختبار الاتصال، النقل، الاتصالات</span>
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">واجهات</span><span class="cmd-title">ip / ifconfig</span></div>
-          <div class="card-body">
-            <div class="card-desc">عرض وإدارة واجهات الشبكة</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# ip a
-root@kali:~# ip route
-root@kali:~# ifconfig eth0
-root@kali:~# ip link set eth0 up</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">يفضل استخدام ip في الأنظمة الحديثة بدل ifconfig عند الإمكان.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">اختبار</span><span class="cmd-title">ping / traceroute</span></div>
-          <div class="card-body">
-            <div class="card-desc">اختبار الاتصال بالشبكة</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# ping -c 4 8.8.8.8
-root@kali:~# traceroute google.com
-root@kali:~# mtr google.com</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">ping يختبر الوصول، traceroute يوضح المسار، وmtr يجمع بين الاثنين تقريباً.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">منافذ</span><span class="cmd-title">ss / netstat</span></div>
-          <div class="card-body">
-            <div class="card-desc">عرض الاتصالات والمنافذ المفتوحة</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# ss -tulnp
-root@kali:~# ss -an | grep :80
-root@kali:~# netstat -tulnp</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">مفيد لمعرفة أي خدمة تستمع على أي منفذ.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">نقل</span><span class="cmd-title">scp / rsync</span></div>
-          <div class="card-body">
-            <div class="card-desc">نقل الملفات بين الأجهزة</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# scp file.txt user@host:/tmp
-root@kali:~# rsync -avz folder/ user@host:/bak</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">rsync ممتاز للنسخ الاحتياطي والمزامنة بسبب كفاءته العالية.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">تحميل</span><span class="cmd-title">wget / curl</span></div>
-          <div class="card-body">
-            <div class="card-desc">تحميل الملفات والتفاعل مع الروابط و APIs</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# wget https://url/file
-root@kali:~# wget -r https://site.com
-root@kali:~# curl -I https://url
-root@kali:~# curl -O https://url/file</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">curl مهم جداً في الأمن السيبراني عند اختبار واجهات وبرمجيات الويب.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">اتصال آمن</span><span class="cmd-title">ssh</span></div>
-          <div class="card-body">
-            <div class="card-desc">الاتصال بالأجهزة البعيدة</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# ssh user@192.168.1.1
-root@kali:~# ssh -p 2222 user@host
-root@kali:~# ssh -i key.pem user@host</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">يمكنك تحديد البورت أو مفتاح خاص للاتصال الآمن.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPRESS -->
-    <section id="compress" class="section">
-      <div class="section-title">
-        <h2>Compression — الضغط وفك الضغط</h2>
-        <span>zip, tar, gzip والمزيد</span>
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">أرشفة</span><span class="cmd-title">tar</span></div>
-          <div class="card-body">
-            <div class="card-desc">ضغط وفك ضغط الملفات والمجلدات</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# tar -czf arch.tar.gz folder
-root@kali:~# tar -xzf arch.tar.gz
-root@kali:~# tar -tvf arch.tar.gz
-root@kali:~# tar -cjf arch.tar.bz2 folder</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">c للإنشاء، x للفك، z لـ gzip، j لـ bzip2، v للعرض، f لتحديد الملف.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">أكثر استخداماً</span><span class="cmd-title">zip / unzip</span></div>
-          <div class="card-body">
-            <div class="card-desc">ملفات ZIP للتوافق مع ويندوز</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# zip archive.zip file1 file2
-root@kali:~# zip -r archive.zip folder
-root@kali:~# unzip archive.zip
-root@kali:~# unzip -l archive.zip</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">الـ zip ممتاز عند مشاركة ملفات مع مستخدمي ويندوز.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">ضغط</span><span class="cmd-title">gzip / gunzip</span></div>
-          <div class="card-body">
-            <div class="card-desc">ضغط الملفات الفردية</div>
-            <div class="terminal"><div class="term-top"><span>copy terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# gzip file.txt
-root@kali:~# gunzip file.txt.gz
-root@kali:~# gzip -9 file.txt</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">القيمة 9 تعني أعلى مستوى ضغط تقريباً.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PIPES -->
-    <section id="pipes" class="section">
-      <div class="section-title">
-        <h2>Pipes & Redirection — الأنابيب والتحويل</h2>
-        <span>ربط الأوامر ببعضها وإرسال الناتج لملفات</span>
-      </div>
-
-      <div class="tip-box">
-        من أسرار قوة لينكس أنك تربط أوامر صغيرة مع بعضها باستخدام <strong>|</strong> وتحوّل الإخراج باستخدام <strong>&gt;</strong> و <strong>&gt;&gt;</strong>.
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">Pipe</span><span class="cmd-title">|</span></div>
-          <div class="card-body">
-            <div class="card-desc">تمرير ناتج أمر إلى أمر آخر</div>
-            <div class="terminal"><div class="term-top"><span>pipes / connection</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# ls -la | grep ".txt"
-root@kali:~# cat /etc/passwd | grep root | awk -F: '{print $1,$6}'
-root@kali:~# ps aux | sort -k3 -n | head -10</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">الـ pipe يمرر stdout من أمر إلى stdin للأمر الذي يليه.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">Redirect</span><span class="cmd-title">&gt; / &gt;&gt;</span></div>
-          <div class="card-body">
-            <div class="card-desc">إرسال الناتج إلى ملف</div>
-            <div class="terminal"><div class="term-top"><span>redirect / file</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code">root@kali:~# ls -la > out.txt
-root@kali:~# echo "log" >> log.txt
-root@kali:~# cmd 2>/dev/null
-root@kali:~# cmd > out.txt 2>&1</div>
-            </div>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">&gt; يستبدل الملف، أما &gt;&gt; فيضيف على الملف، و 2&gt; خاص بالأخطاء.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHEATSHEET -->
-    <section id="cheatsheet" class="section">
-      <div class="section-title">
-        <h2>Quick Reference — مرجع سريع شامل</h2>
-        <span>أهم الأوامر الأساسية في صفحة واحدة</span>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>الأمر</th>
-              <th>الوظيفة</th>
-              <th>مثال</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>pwd</td><td>المجلد الحالي</td><td>pwd</td></tr>
-            <tr><td>ls -la</td><td>عرض الملفات مع المخفية</td><td>ls -la</td></tr>
-            <tr><td>cd</td><td>التنقل</td><td>cd /etc</td></tr>
-            <tr><td>mkdir</td><td>إنشاء مجلد</td><td>mkdir test</td></tr>
-            <tr><td>touch</td><td>إنشاء ملف</td><td>touch a.txt</td></tr>
-            <tr><td>cp -r</td><td>نسخ مجلد</td><td>cp -r src dst</td></tr>
-            <tr><td>mv</td><td>نقل / إعادة تسمية</td><td>mv old new</td></tr>
-            <tr><td>rm -r</td><td>حذف مجلد</td><td>rm -r folder</td></tr>
-            <tr><td>cat</td><td>عرض ملف</td><td>cat file.txt</td></tr>
-            <tr><td>nano</td><td>تحرير سهل</td><td>nano file.txt</td></tr>
-            <tr><td>chmod 755</td><td>تغيير صلاحيات</td><td>chmod 755 app.sh</td></tr>
-            <tr><td>chown</td><td>تغيير المالك</td><td>chown user:file</td></tr>
-            <tr><td>find</td><td>بحث</td><td>find / -name "*.log"</td></tr>
-            <tr><td>grep</td><td>بحث نصي</td><td>grep root /etc/passwd</td></tr>
-            <tr><td>ps aux</td><td>العمليات</td><td>ps aux</td></tr>
-            <tr><td>top</td><td>مراقبة النظام</td><td>top</td></tr>
-            <tr><td>ip a</td><td>واجهات الشبكة</td><td>ip a</td></tr>
-            <tr><td>ping</td><td>اختبار اتصال</td><td>ping 8.8.8.8</td></tr>
-            <tr><td>tar -czf</td><td>ضغط</td><td>tar -czf a.tar.gz dir</td></tr>
-            <tr><td>zip / unzip</td><td>أرشفة ZIP</td><td>zip -r a.zip dir</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="tip-box">
-        أفضل طريقة لتعلم لينكس فعلاً هي: اقرأ الأمر، طبّقه، ثم غيّر الخيارات وجرب بنفسك.
-      </div>
-    </section>
-
-    <section class="channel-box">
-      <h3>قناة كالي لينكس العربية</h3>
-      <p>
-        تابع الشروحات والمحتوى العربي المرتب عن كالي لينكس، لينكس، الأمن السيبراني، والأوامر الأساسية والمتقدمة.
-      </p>
-      <a class="channel-btn" href="https://t.me/KaliLinux_Arabic" target="_blank">الدخول إلى القناة</a>
-      <div class="channel-link">https://t.me/KaliLinux_Arabic</div>
-    </section>
-
-    <footer>
-      root@kali:~# Albert Gonzalez<br>
-      Kali Linux File Management Basics — For Educational Purposes Only
-    </footer>
-  </div>
-
-  <script>
-    function showSection(id, btn){
-      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleExtra(button){
-      const extra = button.nextElementSibling;
-      extra.classList.toggle('show');
-      button.textContent = extra.classList.contains('show') ? 'إخفاء التفاصيل' : 'إظهار التفاصيل';
-    }
-
-    const statusLines = [
-      'root@kali:~# system online',
-      'root@kali:~# loading modules',
-      'root@kali:~# checking permissions',
-      'root@kali:~# parsing file structure',
-      'root@kali:~# network utilities ready',
-      'root@kali:~# terminal environment active'
-    ];
-
-    let statusIndex = 0;
-    const statusEl = document.getElementById('typingStatus');
-    setInterval(() => {
-      statusIndex = (statusIndex + 1) % statusLines.length;
-      statusEl.textContent = statusLines[statusIndex];
-    }, 2200);
-
-    const canvas = document.getElementById('matrix');
-    const ctx = canvas.getContext('2d');
-
-    function resizeCanvas(){
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    const chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*+-<>/[]{}';
-    const fontSize = 14;
-    let columns = Math.floor(window.innerWidth / fontSize);
-    let drops = Array(columns).fill(1);
-
-    function drawMatrix(){
-      ctx.fillStyle = 'rgba(3, 6, 7, 0.08)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = '#00ff66';
-      ctx.font = fontSize + 'px monospace';
-
-      for(let i = 0; i < drops.length; i++){
-        const text = chars.charAt(Math.floor(Math.random() * chars.length));
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-        if(drops[i] * fontSize > canvas.height && Math.random() > 0.975){
-          drops[i] = 0;
-        }
-        drops[i]++;
-      }
-    }
-
-    setInterval(() => {
-      const newColumns = Math.floor(window.innerWidth / fontSize);
-      if(newColumns !== columns){
-        columns = newColumns;
-        drops = Array(columns).fill(1);
-      }
-      drawMatrix();
-    }, 40);
-  </script>
-</body>
-                  </html>
+          <div class="card-head"><span class="badge
