@@ -1,1408 +1,560 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html><html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kali Linux Arabic Pro Guide | Albert Gonzalez</title>
+  <title>Albert Gonzalez — الدليل العربي العملاق لكالي لينكس</title>
+  <meta name="description" content="دليل عربي احترافي وعملاق لكالي لينكس ولينكس والأمن السيبراني: أكثر من 50 قسمًا، معلومات قيمة، واجهة احترافية، بحث داخلي، وتنقل سريع." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#030607;
-      --bg2:#071114;
-      --panel:#091416;
-      --panel2:#0d1a1d;
-      --card:#0b1417;
-      --line:#14343a;
-      --green:#00ff84;
-      --green2:#00d46d;
-      --cyan:#00d9ff;
-      --yellow:#ffd54f;
-      --red:#ff6666;
-      --text:#ddfff4;
-      --muted:#8db8ad;
-      --dim:#6f8f86;
-      --glow:0 0 18px rgba(0,255,132,.12);
-      --glow-strong:0 0 28px rgba(0,255,132,.22);
-      --sidebar:320px;
+      --bg:#030607;--panel:#081114;--panel2:#0b1518;--card:#091317;--border:#14333a;--green:#00ff66;--green2:#00d95a;--cyan:#00d9ff;--blue:#69b7ff;--yellow:#ffd54f;--orange:#ff9f1a;--red:#ff5f56;--purple:#cf7dff;--text:#d8fff1;--muted:#8cb6a9;--dim:#6d8c83;--shadow:0 0 22px rgba(0,255,102,.08);--shadowStrong:0 0 28px rgba(0,255,102,.18);--radius:14px;--sidebar:300px;
     }
-
-    *{margin:0;padding:0;box-sizing:border-box}
+    *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
-    body{
-      font-family:'Tajawal',sans-serif;
-      background:
-        radial-gradient(circle at top center, rgba(0,255,132,.07), transparent 25%),
-        linear-gradient(180deg,#020506 0%,#050b0d 30%,#071114 100%);
-      color:var(--text);
-      min-height:100vh;
-      overflow-x:hidden;
-      position:relative;
-    }
-
-    body::before{
-      content:"";
-      position:fixed;
-      inset:0;
-      background:
-        linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.01) 1px, transparent 1px);
-      background-size:38px 38px;
-      pointer-events:none;
-      z-index:0;
-    }
-
-    #matrix{
-      position:fixed;
-      inset:0;
-      z-index:0;
-      opacity:.08;
-      pointer-events:none;
-    }
-
-    .app{
-      position:relative;
-      z-index:2;
-      display:grid;
-      grid-template-columns: var(--sidebar) 1fr;
-      min-height:100vh;
-    }
-
-    .sidebar{
-      position:sticky;
-      top:0;
-      height:100vh;
-      overflow:auto;
-      padding:18px 14px 22px;
-      border-left:1px solid rgba(20,52,58,.95);
-      background:linear-gradient(180deg, rgba(9,20,22,.98), rgba(7,13,15,.98));
-      box-shadow:var(--glow);
-    }
-
-    .brand{
-      border:1px solid rgba(0,255,132,.18);
-      background:linear-gradient(180deg, rgba(0,255,132,.08), rgba(0,255,132,.02));
-      border-radius:22px;
-      padding:18px 14px;
-      text-align:center;
-      box-shadow:var(--glow);
-      margin-bottom:14px;
-    }
-
-    .brand .ascii{
-      font-family:'Share Tech Mono',monospace;
-      font-size:34px;
-      color:var(--green);
-      text-shadow:0 0 14px rgba(0,255,132,.6);
-      line-height:1;
-      letter-spacing:3px;
-      margin-bottom:10px;
-      font-weight:700;
-    }
-
-    .brand .name{
-      display:inline-block;
-      border:1px solid rgba(0,255,132,.18);
-      border-radius:999px;
-      padding:8px 12px;
-      background:rgba(255,255,255,.02);
-      font-family:'Share Tech Mono',monospace;
-      font-size:12px;
-      margin-bottom:10px;
-    }
-
-    .brand p{
-      color:var(--muted);
-      line-height:1.85;
-      font-size:13px;
-    }
-
-    .search-box{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      border:1px solid rgba(20,52,58,.95);
-      border-radius:14px;
-      padding:10px 12px;
-      background:rgba(9,18,20,.96);
-      box-shadow:var(--glow);
-      margin-bottom:14px;
-    }
-
-    .search-box input{
-      width:100%;
-      border:none;
-      background:transparent;
-      outline:none;
-      color:var(--text);
-      font-family:'Tajawal',sans-serif;
-      font-size:14px;
-    }
-
-    .side-stats{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:10px;
-      margin-bottom:14px;
-    }
-
-    .mini{
-      border:1px solid rgba(20,52,58,.95);
-      border-radius:14px;
-      padding:12px;
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      box-shadow:var(--glow);
-      text-align:center;
-    }
-
-    .mini .n{
-      font-family:'Share Tech Mono',monospace;
-      color:var(--green);
-      font-size:20px;
-      font-weight:700;
-      margin-bottom:4px;
-    }
-
-    .mini .t{
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.7;
-    }
-
-    .menu-title{
-      color:var(--dim);
-      font-family:'Share Tech Mono',monospace;
-      font-size:12px;
-      letter-spacing:1px;
-      margin:10px 4px 8px;
-      text-transform:uppercase;
-    }
-
-    .nav-list{
-      display:grid;
-      gap:8px;
-    }
-
-    .nav-btn{
-      width:100%;
-      text-align:right;
-      border:1px solid rgba(20,52,58,.95);
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      color:var(--text);
-      border-radius:14px;
-      padding:12px 14px;
-      cursor:pointer;
-      font-weight:700;
-      transition:.2s ease;
-      box-shadow:var(--glow);
-      font-family:'Tajawal',sans-serif;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:8px;
-    }
-
-    .nav-btn:hover,.nav-btn.active{
-      color:var(--green);
-      border-color:rgba(0,255,132,.32);
-      transform:translateY(-1px);
-      box-shadow:var(--glow-strong);
-    }
-
-    .content{
-      padding:20px 20px 70px;
-      min-width:0;
-    }
-
-    .mobile-top{
-      display:none;
-      margin-bottom:12px;
-    }
-
-    .mobile-toggle{
-      width:100%;
-      border:none;
-      border-radius:14px;
-      padding:12px 14px;
-      cursor:pointer;
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      border:1px solid rgba(20,52,58,.95);
-      box-shadow:var(--glow);
-    }
-
-    .hero{
-      border:1px solid rgba(20,52,58,.95);
-      background:linear-gradient(180deg, rgba(9,18,20,.98), rgba(7,13,15,.96));
-      border-radius:28px;
-      padding:28px 24px;
-      box-shadow:var(--glow-strong);
-      position:relative;
-      overflow:hidden;
-      margin-bottom:18px;
-    }
-
-    .hero::after{
-      content:"";
-      position:absolute;
-      bottom:0;
-      left:50%;
-      transform:translateX(-50%);
-      width:min(700px,85%);
-      height:1px;
-      background:linear-gradient(90deg, transparent, var(--green), transparent);
-      box-shadow:0 0 16px rgba(0,255,132,.35);
-    }
-
-    .hero-grid{
-      display:grid;
-      grid-template-columns:1.2fr .9fr;
-      gap:18px;
-      align-items:center;
-    }
-
-    .hero h1{
-      font-size:clamp(26px,4vw,48px);
-      line-height:1.2;
-      color:#f3fff8;
-      margin-bottom:12px;
-    }
-
-    .hero p{
-      color:var(--muted);
-      line-height:1.95;
-      font-size:16px;
-      margin-bottom:10px;
-    }
-
-    .hero-tags{
-      display:flex;
-      gap:8px;
-      flex-wrap:wrap;
-      margin-top:14px;
-    }
-
-    .hero-tag{
-      border:1px solid rgba(255,255,255,.06);
-      background:rgba(255,255,255,.02);
-      border-radius:999px;
-      padding:8px 12px;
-      font-size:12px;
-      color:#dbfff2;
-      font-family:'Share Tech Mono',monospace;
-    }
-
-    .hero-panels{
-      display:grid;
-      gap:10px;
-    }
-
-    .panel{
-      border:1px solid rgba(20,52,58,.95);
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      border-radius:16px;
-      padding:14px;
-      box-shadow:var(--glow);
-    }
-
-    .panel h3{
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      font-size:15px;
-      margin-bottom:8px;
-    }
-
-    .panel p{
-      color:#defff4;
-      line-height:1.8;
-      font-size:14px;
-    }
-
-    .status-line{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:10px;
-      flex-wrap:wrap;
-      border:1px solid rgba(20,52,58,.95);
-      border-radius:16px;
-      padding:12px 14px;
-      background:rgba(9,18,20,.95);
-      box-shadow:var(--glow);
-      margin-bottom:16px;
-    }
-
-    .status-left,.status-right{
-      display:flex;
-      gap:8px;
-      align-items:center;
-      flex-wrap:wrap;
-    }
-
-    .chip{
-      border:1px solid rgba(255,255,255,.05);
-      background:rgba(255,255,255,.02);
-      border-radius:999px;
-      padding:6px 10px;
-      font-size:12px;
-      color:#ddfff2;
-      font-family:'Share Tech Mono',monospace;
-    }
-
-    .live-dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:var(--green);
-      box-shadow:0 0 14px rgba(0,255,132,.9);
-      animation:pulse 1.6s infinite;
-    }
-
-    @keyframes pulse{
-      0%,100%{transform:scale(1);opacity:1}
-      50%{transform:scale(.8);opacity:.7}
-    }
-
-    .warn,.safe{
-      border-radius:16px;
-      padding:15px 16px;
-      line-height:1.95;
-      margin-bottom:16px;
-      box-shadow:var(--glow);
-    }
-
-    .warn{
-      border:1px solid rgba(255,102,102,.22);
-      background:linear-gradient(180deg, rgba(35,10,10,.58), rgba(18,8,8,.76));
-      color:#ffd9d9;
-    }
-
-    .safe{
-      border:1px solid rgba(0,255,132,.18);
-      background:linear-gradient(180deg, rgba(8,22,18,.76), rgba(6,14,12,.80));
-      color:#defff3;
-    }
-
-    .toolbar{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-      gap:10px;
-      margin-bottom:18px;
-    }
-
-    .toolbtn{
-      border:1px solid rgba(20,52,58,.95);
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      color:#dcfff3;
-      font-weight:700;
-      text-align:center;
-      border-radius:14px;
-      padding:12px 14px;
-      transition:.22s ease;
-      box-shadow:var(--glow);
-      cursor:pointer;
-      font-family:'Tajawal',sans-serif;
-    }
-
-    .toolbtn:hover{
-      color:var(--green);
-      border-color:rgba(0,255,132,.32);
-      transform:translateY(-2px);
-      box-shadow:var(--glow-strong);
-    }
-
-    .section-head{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-      padding:10px 4px 12px;
-      border-bottom:1px solid rgba(0,255,132,.08);
-      margin:8px 0 16px;
-    }
-
-    .section-head h2{
-      color:var(--cyan);
-      font-family:'Share Tech Mono',monospace;
-      font-size:clamp(20px,2.8vw,32px);
-    }
-
-    .section-head span{
-      color:var(--muted);
-      font-size:14px;
-    }
-
-    .overview-stats{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-      gap:12px;
-      margin-bottom:18px;
-    }
-
-    .stat{
-      border:1px solid rgba(20,52,58,.95);
-      border-radius:16px;
-      padding:15px;
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      box-shadow:var(--glow);
-    }
-
-    .stat .num{
-      font-family:'Share Tech Mono',monospace;
-      color:var(--green);
-      font-size:28px;
-      font-weight:700;
-      margin-bottom:6px;
-    }
-
-    .stat .txt{
-      color:#dcfff3;
-      line-height:1.8;
-      font-size:14px;
-    }
-
-    #sectionsContainer{
-      display:grid;
-      gap:16px;
-    }
-
-    .section-card{
-      border:1px solid rgba(20,52,58,.95);
-      border-radius:20px;
-      overflow:hidden;
-      background:linear-gradient(180deg, rgba(9,18,20,.98), rgba(7,13,15,.98));
-      box-shadow:var(--glow);
-      transition:.22s ease;
-    }
-
-    .section-card:hover{
-      border-color:rgba(0,255,132,.28);
-      box-shadow:var(--glow-strong);
-    }
-
-    .section-card.hidden{
-      display:none;
-    }
-
-    .section-top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      padding:14px 16px;
-      background:linear-gradient(180deg, rgba(0,255,132,.08), rgba(0,255,132,.02));
-      border-bottom:1px solid rgba(0,255,132,.08);
-    }
-
-    .section-top-left{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-
-    .index-badge{
-      min-width:44px;
-      height:44px;
-      border-radius:12px;
-      display:grid;
-      place-items:center;
-      border:1px solid rgba(0,255,132,.18);
-      background:rgba(0,255,132,.06);
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      font-weight:700;
-    }
-
-    .title-group h3{
-      font-size:20px;
-      color:#f0fff8;
-      margin-bottom:3px;
-    }
-
-    .title-group p{
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    .cat-badge{
-      border:1px solid rgba(255,255,255,.06);
-      background:rgba(255,255,255,.02);
-      border-radius:999px;
-      padding:6px 10px;
-      font-size:12px;
-      color:#dcfff2;
-      white-space:nowrap;
-    }
-
-    .expand-btn{
-      border:none;
-      cursor:pointer;
-      padding:10px 14px;
-      border-radius:12px;
-      background:linear-gradient(180deg, rgba(0,255,132,.14), rgba(0,255,132,.06));
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      font-size:12px;
-      transition:.2s ease;
-    }
-
-    .expand-btn:hover{
-      box-shadow:0 0 14px rgba(0,255,132,.18);
-    }
-
-    .section-body{
-      padding:16px;
-      display:none;
-    }
-
-    .section-card.open .section-body{
-      display:block;
-    }
-
-    .section-intro{
-      color:#ddfff4;
-      line-height:2;
-      margin-bottom:14px;
-      font-size:15px;
-    }
-
-    .deep-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:14px;
-      margin-bottom:14px;
-    }
-
-    .box{
-      border:1px solid rgba(20,52,58,.95);
-      border-radius:16px;
-      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
-      padding:14px;
-      box-shadow:var(--glow);
-    }
-
-    .box h4{
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      font-size:15px;
-      margin-bottom:10px;
-    }
-
-    .box ul{
-      padding-right:18px;
-      line-height:2;
-      color:#defff4;
-    }
-
-    .box li{
-      margin-bottom:2px;
-    }
-
-    .para{
-      color:#defff4;
-      line-height:2;
-      font-size:14px;
-    }
-
-    .terminal{
-      border:1px solid rgba(20,52,58,.95);
-      border-radius:12px;
-      overflow:hidden;
-      background:#03090a;
-      box-shadow:inset 0 0 18px rgba(0,0,0,.48);
-      margin-top:12px;
-    }
-
-    .term-top{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:8px;
-      padding:9px 10px;
-      border-bottom:1px solid rgba(20,52,58,.75);
-      color:var(--dim);
-      font-family:'Share Tech Mono',monospace;
-      font-size:11px;
-    }
-
-    .term-dots{
-      display:flex;
-      gap:6px;
-    }
-
-    .dot{width:9px;height:9px;border-radius:50%}
-    .dot.red{background:var(--red)}
-    .dot.yellow{background:var(--yellow)}
-    .dot.green{background:var(--green)}
-
-    .term-code-wrap{position:relative}
-    .term-code{
-      direction:ltr;
-      text-align:left;
-      white-space:pre-wrap;
-      padding:12px 12px 48px;
-      font-family:'Share Tech Mono',monospace;
-      color:#bfffe0;
-      line-height:1.85;
-      font-size:12.6px;
-    }
-
-    .copy-btn{
-      position:absolute;
-      left:10px;
-      bottom:10px;
-      border:none;
-      cursor:pointer;
-      border-radius:10px;
-      padding:8px 12px;
-      background:linear-gradient(180deg, rgba(0,255,132,.14), rgba(0,255,132,.06));
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      font-size:11px;
-      transition:.2s ease;
-    }
-
-    .copy-btn:hover{box-shadow:0 0 14px rgba(0,255,132,.18)}
-
-    .telegram{
-      margin-top:28px;
-      border:1px solid rgba(0,255,132,.18);
-      border-radius:22px;
-      background:linear-gradient(180deg, rgba(8,20,19,.96), rgba(5,11,12,.96));
-      padding:30px 18px;
-      text-align:center;
-      box-shadow:var(--glow-strong);
-    }
-
-    .telegram h3{
-      color:var(--green);
-      font-family:'Share Tech Mono',monospace;
-      font-size:28px;
-      margin-bottom:10px;
-    }
-
-    .telegram p{
-      color:#dcfff3;
-      line-height:1.9;
-      margin-bottom:16px;
-    }
-
-    .telegram .btn{
-      display:inline-block;
-      text-decoration:none;
-      color:#04130c;
-      background:linear-gradient(90deg, var(--green), #73ffc0);
-      padding:13px 24px;
-      border-radius:12px;
-      font-weight:800;
-      box-shadow:0 0 18px rgba(0,255,132,.24);
-      margin-bottom:10px;
-    }
-
-    .telegram .link{
-      color:var(--cyan);
-      font-family:'Share Tech Mono',monospace;
-      font-size:13px;
-      word-break:break-all;
-    }
-
-    footer{
-      text-align:center;
-      color:rgba(220,255,244,.58);
-      line-height:1.9;
-      margin-top:18px;
-      font-size:12px;
-    }
-
-    @media (max-width:1100px){
-      .app{grid-template-columns:1fr}
-      .sidebar{
-        position:relative;
-        height:auto;
-        display:none;
-        border-left:none;
-        border-bottom:1px solid rgba(20,52,58,.95);
-      }
-      .sidebar.show{display:block}
-      .mobile-top{display:block}
-      .hero-grid{grid-template-columns:1fr}
-      .content{padding:16px 16px 60px}
-    }
-
-    @media (max-width:860px){
-      .deep-grid{grid-template-columns:1fr}
-    }
-
-    @media (max-width:640px){
-      .toolbar,.overview-stats{grid-template-columns:1fr}
-      .side-stats{grid-template-columns:1fr 1fr}
-    }
+    body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative}
+    #matrix{position:fixed;inset:0;z-index:0;opacity:.08;pointer-events:none}
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.01) 1px, transparent 1px);background-size:42px 42px}
+    body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.06) 2px,rgba(0,0,0,.06) 4px)}
+    .layout{position:relative;z-index:2;display:grid;grid-template-columns:var(--sidebar) 1fr;min-height:100vh}
+    .sidebar{position:sticky;top:0;height:100vh;padding:18px 14px;border-left:1px solid rgba(0,255,102,.08);background:linear-gradient(180deg, rgba(5,10,12,.96), rgba(4,8,10,.94));overflow:auto}
+    .brand{padding:14px 12px;border:1px solid rgba(0,255,102,.12);border-radius:16px;background:linear-gradient(180deg, rgba(0,255,102,.06), rgba(0,255,102,.02));box-shadow:var(--shadow);margin-bottom:14px}
+    .brand h1{font-family:'Share Tech Mono',monospace;color:var(--green);font-size:26px;line-height:1.1;margin-bottom:8px;text-shadow:0 0 12px rgba(0,255,102,.35)}
+    .brand p{font-size:13px;line-height:1.8;color:var(--muted)}
+    .search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(0,255,102,.12);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+    .search input{width:100%;background:transparent;border:none;outline:none;color:var(--text);font-family:'Tajawal',sans-serif}
+    .search input::placeholder{color:var(--muted)}
+    .side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+    .side-actions button,.side-actions a{background:linear-gradient(180deg, rgba(0,255,102,.09), rgba(0,255,102,.03));border:1px solid rgba(0,255,102,.12);color:var(--green);padding:10px;border-radius:12px;cursor:pointer;text-decoration:none;text-align:center;font-weight:700;font-size:13px}
+    .side-actions button:hover,.side-actions a:hover{box-shadow:var(--shadowStrong)}
+    .toc{display:flex;flex-direction:column;gap:8px}
+    .toc a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);padding:10px 12px;border-radius:12px;border:1px solid transparent;transition:.2s;background:rgba(255,255,255,.015)}
+    .toc a:hover,.toc a.active{border-color:rgba(0,255,102,.16);background:rgba(0,255,102,.05);color:var(--green)}
+    .toc .num{font-family:'Share Tech Mono',monospace;color:var(--cyan);font-size:12px;min-width:22px}
+    .main{padding:22px 22px 90px}
+    .hero{border:1px solid rgba(0,255,102,.10);background:linear-gradient(180deg, rgba(8,17,20,.96), rgba(6,12,14,.96));border-radius:22px;padding:24px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+    .hero-top{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch}
+    .title{font-family:'Share Tech Mono',monospace;font-size:clamp(34px,5vw,72px);line-height:1;color:var(--green);text-shadow:0 0 18px rgba(0,255,102,.35);margin-bottom:12px}
+    .badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:clamp(16px,2vw,28px);padding:10px 18px;border-radius:12px;border:1px solid rgba(0,255,102,.16);background:rgba(0,255,102,.05);margin-bottom:12px}
+    .subtitle{font-size:19px;line-height:1.9;color:var(--text);margin-bottom:10px}
+    .subline{font-family:'Share Tech Mono',monospace;color:var(--muted);font-size:13px;letter-spacing:1px}
+    .hero-box{border:1px solid rgba(0,255,102,.10);border-radius:18px;background:linear-gradient(180deg, rgba(7,14,17,.96), rgba(5,10,12,.96));padding:18px}
+    .hero-box h3{font-family:'Share Tech Mono',monospace;color:var(--cyan);margin-bottom:10px}
+    .hero-box p,.hero-box li{line-height:1.9;color:var(--text);font-size:14px}
+    .hero-box ul{padding-right:18px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+    .stat{border:1px solid rgba(0,255,102,.10);border-radius:16px;padding:16px;background:linear-gradient(180deg, rgba(7,14,17,.96), rgba(5,10,12,.96));text-align:center}
+    .stat .n{font-family:'Share Tech Mono',monospace;font-size:34px;color:var(--green);margin-bottom:8px}
+    .stat .t{font-size:14px;line-height:1.8;color:var(--text)}
+    .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+    .pill{padding:9px 12px;border-radius:999px;border:1px solid rgba(0,255,102,.14);background:rgba(0,255,102,.04);color:var(--text);font-size:13px}
+    .sticky-mini{position:sticky;top:0;z-index:3;margin-bottom:18px;backdrop-filter:blur(8px);background:rgba(3,6,7,.55);padding-top:6px}
+    .top-tabs{display:flex;flex-wrap:wrap;gap:8px}
+    .top-tabs button{background:linear-gradient(180deg, rgba(10,18,20,.95), rgba(6,12,14,.95));border:1px solid rgba(20,51,58,.95);color:#caffea;padding:10px 14px;border-radius:10px;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+    .top-tabs button:hover,.top-tabs button.active{border-color:rgba(0,255,102,.35);color:var(--green);box-shadow:var(--shadowStrong)}
+    .section{display:block;border:1px solid rgba(0,255,102,.08);background:linear-gradient(180deg, rgba(8,17,20,.96), rgba(6,12,14,.96));border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+    .section.hidden{display:none}
+    .section-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid rgba(0,255,102,.08);margin-bottom:16px}
+    .section-header h2{font-family:'Share Tech Mono',monospace;color:var(--cyan);font-size:clamp(20px,3vw,34px)}
+    .section-header span{color:var(--muted);font-size:14px}
+    .intro,.warn,.note{border:1px solid rgba(20,51,58,.95);border-radius:14px;padding:14px 16px;margin-bottom:16px;line-height:1.95}
+    .intro{background:linear-gradient(180deg, rgba(7,15,17,.96), rgba(6,11,13,.96));color:var(--text)}
+    .warn{background:linear-gradient(180deg, rgba(30,8,8,.52), rgba(16,6,6,.68));border-color:rgba(255,95,86,.22);color:#ffd8d4}
+    .note{background:linear-gradient(180deg, rgba(6,13,18,.95), rgba(5,10,14,.98));border-color:rgba(87,184,255,.16);color:#d7f4ff}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+    .card{background:linear-gradient(180deg, rgba(8,17,20,.98), rgba(6,12,14,.98));border:1px solid rgba(20,51,58,.95);border-radius:16px;overflow:hidden;transition:.2s}
+    .card:hover{border-color:rgba(0,255,102,.26);box-shadow:var(--shadowStrong)}
+    .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg, rgba(0,255,102,.08), rgba(0,255,102,.02));border-bottom:1px solid rgba(0,255,102,.08)}
+    .card-head strong{font-family:'Share Tech Mono',monospace;color:var(--green);font-size:17px}
+    .mini-badge{font-size:11px;border:1px solid rgba(0,255,102,.18);padding:3px 8px;border-radius:999px;background:rgba(0,255,102,.05)}
+    .card-body{padding:14px}
+    .card-body p,.card-body li{line-height:1.9;font-size:14px;color:var(--text)}
+    .card-body ul{padding-right:18px}
+    .terminal{margin-top:12px;border:1px solid rgba(20,51,58,.95);border-radius:12px;overflow:hidden;background:#04090a;box-shadow:inset 0 0 20px rgba(0,0,0,.35)}
+    .terminal-top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(20,51,58,.8);font-family:'Share Tech Mono',monospace;color:var(--dim);font-size:11px}
+    .dots{display:flex;gap:6px}
+    .d{width:9px;height:9px;border-radius:50%}.r{background:var(--red)}.y{background:var(--yellow)}.g{background:var(--green)}
+    .code{font-family:'Share Tech Mono',monospace;color:#baffdc;font-size:12.5px;line-height:1.85;padding:12px;direction:ltr;text-align:left;white-space:pre-wrap}
+    .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .btn-row button,.btn-row a{border:none;padding:10px 12px;border-radius:10px;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:12px;text-decoration:none}
+    .copy{background:linear-gradient(180deg, rgba(0,217,255,.10), rgba(0,217,255,.04));color:var(--cyan)}
+    .toggle{background:linear-gradient(180deg, rgba(0,255,102,.12), rgba(0,255,102,.05));color:var(--green)}
+    .copy:hover,.toggle:hover{box-shadow:var(--shadowStrong)}
+    .extra{display:none;margin-top:12px;padding:12px;border:1px solid rgba(0,255,102,.09);border-radius:12px;background:rgba(0,255,102,.03);line-height:1.95;font-size:14px}
+    .extra.show{display:block}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .table-wrap{overflow:auto;border:1px solid rgba(20,51,58,.95);border-radius:16px;box-shadow:var(--shadow);margin-top:14px}
+    table{width:100%;border-collapse:collapse;min-width:700px;background:linear-gradient(180deg, rgba(7,15,17,.98), rgba(6,11,13,.98))}
+    th,td{border:1px solid rgba(20,51,58,.8);padding:10px 12px;text-align:center;font-size:14px}
+    th{background:rgba(0,255,102,.08);color:var(--green)}
+    td{color:var(--text)}
+    .cta{margin-top:18px;border:1px solid rgba(0,255,102,.16);border-radius:18px;padding:22px;text-align:center;background:linear-gradient(180deg, rgba(8,18,18,.95), rgba(5,11,12,.95));box-shadow:var(--shadowStrong)}
+    .cta h3{color:var(--green);font-family:'Share Tech Mono',monospace;font-size:26px;margin-bottom:10px}
+    .cta p{line-height:1.95;margin-bottom:16px}
+    .cta a{display:inline-block;text-decoration:none;color:#021108;background:linear-gradient(90deg, var(--green), #70ffb0);padding:12px 24px;border-radius:12px;font-weight:800}
+    footer{text-align:center;margin-top:18px;color:rgba(216,255,241,.58);font-size:12px;line-height:1.9}
+    .floating-top{position:fixed;left:16px;bottom:16px;z-index:20;border:none;border-radius:999px;width:50px;height:50px;background:linear-gradient(180deg, rgba(0,255,102,.16), rgba(0,255,102,.06));color:var(--green);font-size:20px;cursor:pointer;box-shadow:0 0 16px rgba(0,255,102,.22)}
+    @media (max-width:1100px){.layout{grid-template-columns:1fr}.sidebar{position:relative;height:auto;border-left:none;border-bottom:1px solid rgba(0,255,102,.08)}.hero-top{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:800px){.grid-2{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.main{padding:16px 14px 90px}.cards{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <canvas id="matrix"></canvas>
-
-  <div class="app">
-    <aside class="sidebar" id="sidebar">
+  <div class="layout">
+    <aside class="sidebar">
       <div class="brand">
-        <div class="ascii">KALI</div>
-        <div class="name">Albert Gonzalez</div>
-        <p>نسخة معمقة: شرح أوسع، أساسيات قوية، أدوات رئيسية، تنصيب وأوامر آمنة، وتنظيم يشبه شغل الخبراء.</p>
+        <h1>KALI<br>LINUX</h1>
+        <p>Albert Gonzalez — دليل عربي عملاق ومنظم لكالي لينكس، أساسيات لينكس، الأمن السيبراني، ومسارات التعلم.</p>
       </div>
-
-      <div class="search-box">
-        <span>🔎</span>
-        <input id="sidebarSearch" type="text" placeholder="ابحث عن قسم أو أداة...">
+      <div class="search"><span>🔎</span><input id="searchInput" type="text" placeholder="ابحث عن قسم أو أداة أو أمر..."></div>
+      <div class="side-actions">
+        <button onclick="expandAll()">فتح الكل</button>
+        <button onclick="collapseAll()">إغلاق الكل</button>
+        <a href="#telegram">القناة</a>
+        <button onclick="showAllSections()">عرض الكل</button>
       </div>
-
-      <div class="side-stats">
-        <div class="mini"><div class="n" id="secCount">0</div><div class="t">قسم</div></div>
-        <div class="mini"><div class="n">DEEP</div><div class="t">شرح</div></div>
-        <div class="mini"><div class="n">SAFE</div><div class="t">أوامر</div></div>
-        <div class="mini"><div class="n">PRO</div><div class="t">واجهة</div></div>
-      </div>
-
-      <div class="menu-title">navigation</div>
-      <div class="nav-list" id="navList"></div>
-    </aside>
-
-    <main class="content">
-      <div class="mobile-top">
-        <button class="mobile-toggle" id="mobileToggle">☰ TOGGLE MENU</button>
-      </div>
-
-      <section class="hero">
-        <div class="hero-grid">
-          <div>
-            <h1>دليل كالي لينكس الاحترافي المعمّق</h1>
-            <p>
-              هذه النسخة مصممة حتى تكون أعمق من النسخ السابقة: كل قسم فيه شرح أوضح، وكل أداة رئيسية فيها
-              تعريف، متى تستخدمها، طريقة تنصيبها، أوامر آمنة للتأكد من عملها، وملاحظات احترافية.
-            </p>
-            <p>
-              ستبدأ من الصفر: بيئة التعلم، أساسيات لينكس، النظام، الشبكات، الويب، السكربتات، ثم الأدوات والتخصصات.
-              الهدف ليس مجرد عرض أسماء، بل بناء فهم فعلي ومنهجي.
-            </p>
-            <div class="hero-tags">
-              <span class="hero-tag">DEEP EXPLANATIONS</span>
-              <span class="hero-tag">SAFE COMMANDS</span>
-              <span class="hero-tag">TOOLS + INSTALL</span>
-              <span class="hero-tag">FROM ZERO</span>
-              <span class="hero-tag">PRO DESIGN</span>
-            </div>
-          </div>
-
-          <div class="hero-panels">
-            <div class="panel">
-              <h3>WHAT IS INSIDE</h3>
-              <p>أساسيات، نظام، ملفات، شبكات، ويب، Bash، Python، Git، أدوات كالي، DFIR، OSINT.</p>
-            </div>
-            <div class="panel">
-              <h3>TOOLS STYLE</h3>
-              <p>تعريف الأداة + التنصيب + أوامر آمنة + ملاحظات عملية + توجيه احترافي.</p>
-            </div>
-            <div class="panel">
-              <h3>IMPORTANT</h3>
-              <p>لن أضع خطوات هجومية ضارة. الأوامر هنا تعليمية وآمنة ومناسبة للمختبرات القانونية.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="status-line">
-        <div class="status-left">
-          <span class="chip">Arabic Pro Guide</span>
-          <span class="chip">Deep Content</span>
-          <span class="chip">Safe Commands</span>
-          <span class="chip">Working Sections</span>
-        </div>
-        <div class="status-right">
-          <span class="chip" id="typingStatus">root@kali:~# deep guide online</span>
-          <span class="live-dot"></span>
+      <nav class="toc" id="toc"></nav>
+    </aside><main class="main">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="title">KALI LINUX</div>
+        <div class="badge">Albert Gonzalez</div>
+        <div class="subtitle">موقع عربي احترافي ضخم لتعلّم كالي لينكس من الصفر إلى مستوى قوي ومنظم.</div>
+        <div class="subline">HHV_R@ — Cybersecurity Arabic Master Guide</div>
+        <div class="pill-row">
+          <span class="pill">أكثر من 50 قسم</span>
+          <span class="pill">واجهة احترافية</span>
+          <span class="pill">بحث داخلي</span>
+          <span class="pill">أزرار تعمل</span>
+          <span class="pill">مصمم لعرض المحتوى العربي</span>
         </div>
       </div>
-
-      <div class="warn">
-        <strong>تنبيه مهم:</strong>
-        هذا الدليل تعليمي. بعض أدوات كالي مشهورة في الأمن السيبراني، لكن هنا تُعرض بشكل آمن ومهني وضمن سياق مختبرات قانونية فقط.
+      <div class="hero-box">
+        <h3>شنو راح تتعلم هنا؟</h3>
+        <ul>
+          <li>فهم كالي لينكس والفرق بينه وبين لينكس العادي.</li>
+          <li>إدارة الملفات، الصلاحيات، المستخدمين، العمليات، الخدمات، والسجلات.</li>
+          <li>الشبكات، الويب، Bash، Python، OSINT، DFIR، والمختبرات.</li>
+          <li>أشهر أدوات كالي المشهورة بشكل تعليمي منظم وآمن.</li>
+          <li>خارطة طريق وخطة تعلم ومرجع سريع ومصطلحات وFAQ.</li>
+        </ul>
       </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">60+</div><div class="t">أقسام رئيسية وفرعية منظمة</div></div>
+      <div class="stat"><div class="n">30</div><div class="t">خطة تعلم منظمة لمدة 30 يوم</div></div>
+      <div class="stat"><div class="n">20+</div><div class="t">أدوات كالي مشهورة موضحة</div></div>
+      <div class="stat"><div class="n">V1</div><div class="t">نسخة قوية قابلة للتوسع لاحقًا</div></div>
+    </div>
+  </section>
 
-      <div class="safe">
-        <strong>كيف تستفيد منه صح؟</strong>
-        اقرأ من الأعلى للأسفل. لا تنتقل للأدوات قبل فهم لينكس والنظام والشبكات. الفهم قبل التشغيل هو الفرق بين المبتدئ والشخص المحترف.
-      </div>
-
-      <div class="toolbar" id="topQuick"></div>
-
-      <div class="section-head">
-        <h2>Deep Structure — الأقسام المعمّقة</h2>
-        <span>افتح القسم المطلوب أو ابحث عنه من الشريط الجانبي</span>
-      </div>
-
-      <div class="overview-stats">
-        <div class="stat"><div class="num">24</div><div class="txt">قسمًا معمّقًا بين أساسيات وأدوات وتخصصات.</div></div>
-        <div class="stat"><div class="num">SAFE</div><div class="txt">الأوامر المعروضة آمنة ومناسبة للتعلم والتحقق.</div></div>
-        <div class="stat"><div class="num">PRO</div><div class="txt">تنسيق يشبه شغل موقع احترافي حقيقي.</div></div>
-        <div class="stat"><div class="num">STEP</div><div class="txt">تعلم تدريجي من الصفر إلى مستوى قوي.</div></div>
-      </div>
-
-      <div id="sectionsContainer"></div>
-
-      <section class="telegram" id="telegramBox">
-        <h3>Telegram Channel</h3>
-        <p>تابع القناة حتى تربط الموقع بالمحتوى المستمر والشروحات والإضافات القادمة.</p>
-        <a class="btn" href="https://t.me/KaliLinux_Arabic" target="_blank" rel="noopener noreferrer">الدخول إلى القناة</a>
-        <div class="link">https://t.me/KaliLinux_Arabic</div>
-      </section>
-
-      <footer>
-        Kali Linux Arabic Professional Guide • Albert Gonzalez<br>
-        Educational only • Safe lab mindset • Deep structured learning
-      </footer>
-    </main>
+  <div class="sticky-mini">
+    <div class="top-tabs" id="topTabs"></div>
   </div>
 
+  <div id="sectionsContainer"></div>
+
+  <section class="cta" id="telegram">
+    <h3>قناة كالي لينكس العربية</h3>
+    <p>تابع المحتوى العربي المرتب عن كالي لينكس، لينكس، الأمن السيبراني، الشروحات، والمفاهيم المهمة.</p>
+    <a href="https://t.me/KaliLinux_Arabic" target="_blank" rel="noopener">الدخول إلى القناة</a>
+    <p style="margin-top:12px;font-family:'Share Tech Mono',monospace;color:var(--cyan)">https://t.me/KaliLinux_Arabic</p>
+  </section>
+
+  <footer>
+    root@kali:~# Albert Gonzalez<br>
+    Arabic Kali Linux Master Guide — For Learning, Practice, and Authorized Environments Only
+  </footer>
+</main>
+
+  </div><button class="floating-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
   <script>
-    const sectionData = [
-  {
-    cat:"البداية",
-    title:"1. ما هو Kali Linux؟",
-    subtitle:"تعريف احترافي وبداية صحيحة",
-    intro:"Kali Linux توزيعة مبنية على Debian ومشهورة في التعلم الأمني، التحليل الجنائي الرقمي، تحليل الشبكات، والعمل داخل مختبرات افتراضية أو بيئات تدريبية منظمة. النقطة المهمة جدًا هي أن كالي ليس اختصارًا للخبرة، وليس مجرد نظام يحتوي على أدوات مشهورة. فائدته الحقيقية تظهر عندما يكون المستخدم فاهمًا لأساسيات لينكس والشبكات والويب وطريقة إدارة النظام. إذا تعاملت معه كبيئة تعليمية منظمة، سيساعدك كثيرًا. أما إذا تعاملت معه كأنه بديل عن التعلم، فسيصير مجرد واجهة مليئة بالأسماء.",
-    bullets:["كالي بيئة تعلم لا اختصار للخبرة","ابدأ بالأساسيات قبل الأدوات","اعمل داخل مختبر منظم","التوثيق مهم من أول يوم"],
-    install:"sudo apt update\nsudo apt upgrade -y",
-    commands:"whoami\nhostname\nuname -a\ncat /etc/os-release",
-    notes:"أفضل طريقة للاستفادة من كالي هي ربطه بخطة تعلم واضحة: Linux → System → Network → Web → Scripting → Tools → Specialization."
-  },
-  {
-    cat:"البداية",
-    title:"2. لماذا تبدأ بلينكس أولًا؟",
-    subtitle:"القاعدة التي يبنى عليها كل شيء",
-    intro:"قبل أن تفكر في أي أداة، يجب أن يكون عندك أساس جيد في لينكس. لأن أي أداة تقريبًا ستعطيك ملفات، مخرجات، إعدادات، خدمات، وسجلات — وكل هذا لن يكون مفيدًا إذا لم تكن مرتاحًا مع النظام نفسه. إتقان لينكس لا يعني حفظ آلاف الأوامر، بل يعني أن تفهم كيف تتحرك داخل النظام، كيف تدير ملفاتك، كيف تقرأ السجلات، وكيف تتعامل مع الصلاحيات والخدمات بطريقة هادئة ومنظمة.",
-    bullets:["الملفات أهم من الأداة في البداية","الصلاحيات أساس الأمان","السجلات أهم من التخمين","النظام أهم من الاستعراض"],
-    install:"sudo apt install man-db",
-    commands:"man ls\npwd\nls -la\nid",
-    notes:"إذا أردت التقدم بسرعة حقيقية، خصص أول مرحلة كاملة لفهم لينكس بدل القفز المباشر إلى الأدوات."
-  },
-  {
-    cat:"المختبر",
-    title:"3. بناء مختبر افتراضي",
-    subtitle:"VirtualBox أو VMware أو Proxmox",
-    intro:"المختبر الافتراضي هو حجر الأساس في التعلم الصحيح. بدلاً من العمل على جهازك الأساسي، تبني بيئة معزولة تستطيع فيها التجربة والرجوع للخلف بسهولة. وجود Kali VM وجهاز أو جهازين إضافيين للتجربة داخل شبكة داخلية أو NAT يجعل التعلم عمليًا وآمنًا. بهذا الشكل تستطيع فهم الشبكات والخدمات وأنظمة التشغيل والتفاعل بينها دون فوضى أو خوف من كسر جهازك الفعلي.",
-    bullets:["ابدأ بـ VM واحدة على الأقل","أضف جهاز تدريب ثاني لاحقًا","استخدم Snapshots قبل التغييرات","افصل المختبر عن جهازك الأساسي"],
-    install:"# تثبيت المنصة الافتراضية يتم على النظام الأساسي",
-    commands:"ip a\nhostname\nwhoami\nfree -h",
-    notes:"لو كنت مبتدئًا، لا تكثر عدد الأجهزة من البداية. ابدأ بسيطًا ثم وسّع المختبر مع الوقت."
-  },
-  {
-    cat:"المختبر",
-    title:"4. فهم أنواع الشبكات الافتراضية",
-    subtitle:"NAT و Bridged و Host-Only و Internal",
-    intro:"فهم الشبكة الافتراضية مهم جدًا لأن كثيرًا من المشاكل في المختبر لا تكون من الأدوات، بل من إعداد الشبكة نفسها. NAT مناسب للاتصال بالخارج عبر الجهاز الأساسي. Bridged يجعل الجهاز الافتراضي جزءًا من الشبكة الحقيقية. Host-Only و Internal مناسبان أكثر للمختبرات المعزولة. اختيار النمط الصحيح يوفر عليك وقتًا كبيرًا في التشخيص.",
-    bullets:["NAT للإنترنت بسهولة","Bridged للظهور كجهاز مستقل","Host-Only للتواصل مع الجهاز الأساسي","Internal للمختبر المعزول"],
-    install:"# إعداد من واجهة البرنامج الافتراضي",
-    commands:"ip a\nip route\nping -c 4 8.8.8.8",
-    notes:"للتعلم الآمن غالبًا ابدأ بـ NAT أو Internal حسب الحاجة."
-  },
-  {
-    cat:"المختبر",
-    title:"5. استخدام Snapshots والنسخ الاحتياطي",
-    subtitle:"كيف تحمي تقدمك",
-    intro:"الـ Snapshot ليست رفاهية، بل عادة احترافية. كلما أردت تحديث النظام أو تثبيت مجموعة أدوات أو تغيير إعدادات حساسة، خذ لقطة. هذا يجعلك أكثر جرأة في التعلم لأنك تعرف أنك تستطيع الرجوع بسهولة. ومع ذلك، لا تعتمد على snapshots فقط؛ احتفظ أيضًا بنسخة احتياطية من ملاحظاتك وسكربتاتك وتقاريرك خارج الـ VM.",
-    bullets:["خذ لقطة قبل التغييرات الكبيرة","سمِّ اللقطات بوضوح","لا تعتمد على لقطة واحدة فقط","احفظ ملاحظاتك خارج الـ VM أيضًا"],
-    install:"# إدارة snapshots من المنصة الافتراضية",
-    commands:"date\nhostname\ndf -h",
-    notes:"الاسم الجيد للـ snapshot أفضل من عشر لقطات مبهمة لا تعرف أيها تستخدم."
-  },
-  {
-    cat:"الملفات",
-    title:"6. بنية ملفات لينكس",
-    subtitle:"الجذر والمجلدات الأساسية",
-    intro:"فهم بنية النظام يختصر عليك وقتًا كبيرًا جدًا. الجذر / هو أصل الشجرة، ومنه تتفرع المجلدات الأساسية. /etc للإعدادات، /var للبيانات المتغيرة والسجلات، /home لملفات المستخدمين، /tmp للملفات المؤقتة، /usr لعدد كبير من البرامج والمكتبات، و /opt للتثبيتات المنفصلة غالبًا. عندما تعرف وظيفة كل مجلد، ستتوقف عن التعامل مع النظام بشكل عشوائي.",
-    bullets:["/ هو أصل الشجرة","/etc للإعدادات","/var للسجلات والبيانات المتغيرة","/home لملفات المستخدم","/tmp للتجارب المؤقتة"],
-    install:"sudo apt install tree",
-    commands:"ls /\nls /etc\nls /var\ntree -L 1 /",
-    notes:"لا تحفظ المسميات فقط؛ اربط كل مجلد بسلوكه ووظيفته العملية."
-  },
-  {
-    cat:"الملفات",
-    title:"7. التنقل والعمل اليومي",
-    subtitle:"pwd و ls و cd",
-    intro:"هذه الأوامر تبدو بسيطة، لكنها جزء من كل شيء ستفعله. الـ pwd يخبرك أين أنت بالضبط. ls يعرض المحتوى. cd ينقلك بين المجلدات. ومع الخيارات مثل -la أو -lh تصبح قراءتك أوضح وأكثر مهنية. كثير من أخطاء المبتدئ لا تكون من الأمر نفسه، بل من أنه لا يعرف من أي مكان ينفذه.",
-    bullets:["اعرف مكانك دائمًا","اعرض المحتوى بوضوح","لا تنفذ أوامر من مكان مجهول","استعمل المسارات بوعي"],
-    install:"# أوامر افتراضية في النظام",
-    commands:"pwd\nls\nls -la\nls -lh\ncd /etc\ncd ~\ncd -",
-    notes:"قبل أي أمر تعديل أو حذف، اسأل نفسك: أين أنا الآن؟ وعلى أي ملف أعمل؟"
-  },
-  {
-    cat:"الملفات",
-    title:"8. إنشاء الملفات والمجلدات وترتيبها",
-    subtitle:"mkdir و touch و cp و mv",
-    intro:"تنظيم الملفات عادة ترفع مستواك أكثر مما تتوقع. استخدم mkdir لبناء هياكل واضحة لمختبرك، واستخدم touch لإنشاء ملفات ملاحظات وتقارير، وcp للنسخ الاحتياطي البسيط، وmv لإعادة التسمية أو النقل. عندما تبني هيكلًا ثابتًا لمشاريعك، تصبح العودة إليها ومراجعتها لاحقًا سهلة جدًا.",
-    bullets:["أنشئ مجلدات ثابتة للمختبر","سمّ الملفات بوضوح","انسخ قبل التعديل إذا لزم","رتب notes و reports و scripts"],
-    install:"# أوامر افتراضية",
-    commands:"mkdir -p ~/labs/week1\ntouch notes.txt\ncp notes.txt notes.bak\nmv notes.bak report.txt",
-    notes:"الفوضى في الملفات تقتل التعلم. التنظيم البسيط اليوم يوفر عليك تعبًا كبيرًا لاحقًا."
-  },
-  {
-    cat:"الملفات",
-    title:"9. قراءة الملفات ومتابعة السجلات",
-    subtitle:"cat و less و head و tail",
-    intro:"قراءة النصوص بسرعة ووضوح مهارة لا غنى عنها. cat مناسب للملفات القصيرة. less ممتاز للملفات الكبيرة لأنك تتحرك فيه براحة. head و tail يعرضان البداية أو النهاية بسرعة. وtail -f مفيد جدًا لمتابعة السجلات الحية. هذه الأدوات سترافقك دائمًا في الإدارة والتحليل.",
-    bullets:["cat للملفات الصغيرة","less للتصفح المريح","head و tail للقراءة السريعة","tail -f ممتاز للسجلات"],
-    install:"# أوامر افتراضية",
-    commands:"cat file.txt\nless /var/log/syslog\nhead -20 file.txt\ntail -f /var/log/syslog",
-    notes:"تعلم القراءة الجيدة للنصوص يرفع فهمك للنظام أكثر من تعلّم أداة جديدة كل يوم."
-  },
-  {
-    cat:"الملفات",
-    title:"10. البحث داخل النظام",
-    subtitle:"grep و find و locate",
-    intro:"البحث من أهم المهارات في لينكس. مع الوقت ستحتاج أن تجد ملفات أو نصوص أو إعدادات بسرعة. grep يبحث داخل النصوص. find يبحث عن ملفات ومجلدات حسب شروط. locate يعتمد على قاعدة بيانات ويكون سريعًا جدًا. كل أداة لها مكانها، وكلما كبر المختبر زادت قيمتها.",
-    bullets:["grep للنصوص","find للملفات","locate سريع جدًا","اجمع الأدوات حسب الحاجة"],
-    install:"sudo apt install plocate",
-    commands:"grep \"root\" /etc/passwd\nfind /home -name \"*.txt\"\nlocate nmap",
-    notes:"بدل أن تضيع وقتك بالتصفح العشوائي، ابحث بشكل ذكي ومنهجي."
-  },
-  {
-    cat:"الصلاحيات",
-    title:"11. الصلاحيات والملكية",
-    subtitle:"rwx و chmod و chown",
-    intro:"الصلاحيات من أهم مفاتيح فهم لينكس. الملف ليس مجرد ملف؛ له مالك ومجموعة وصلاحيات تحدد من يستطيع قراءته أو تعديله أو تنفيذه. عندما تفهم rwx جيدًا وتعرف كيف تستخدم chmod و chown، تصبح أكثر وعيًا بما يحدث في بيئتك، وتقل عندك الحلول العشوائية مثل 777.",
-    bullets:["r للقراءة","w للكتابة","x للتنفيذ","chmod لتعديل الأذونات","chown لتعديل الملكية"],
-    install:"# أوامر افتراضية",
-    commands:"ls -l\nchmod 755 script.sh\nchmod 644 notes.txt\nchown user:user notes.txt",
-    notes:"كل صلاحية زائدة عن الحاجة هي مخاطرة غير ضرورية."
-  },
-  {
-    cat:"التحرير",
-    title:"12. محررات النصوص",
-    subtitle:"nano و vim و التعامل مع ملفات الإعدادات",
-    intro:"المحررات النصية من الأدوات اليومية في لينكس. nano سهل وواضح للمبتدئ. vim أقوى وأسرع على المدى البعيد لكنه يحتاج تعودًا. الأهم من اسم المحرر هو أن تعرف كيف تفتح الملف، تقرأه بهدوء، تحفظ التعديل، وتراجع التغيير قبل أن تعتبره نهائيًا.",
-    bullets:["nano ممتاز للبداية","vim استثمار ممتاز على المدى الطويل","راجع قبل الحفظ","احفظ نسخة من الملفات المهمة"],
-    install:"sudo apt install nano vim",
-    commands:"nano file.txt\nvim file.txt",
-    notes:"إذا كنت تعدل ملف إعدادات مهم، أنشئ نسخة احتياطية قبل التعديل."
-  },
-  {
-    cat:"النظام",
-    title:"13. هوية النظام والعمليات",
-    subtitle:"whoami و id و ps و top و htop",
-    intro:"هذا القسم يربطك بما يعمل فعليًا على النظام. whoami و id يعطونك صورة عن المستخدم الحالي ومجموعاته. ps يعرض العمليات. top و htop يتيحان المراقبة الحية لاستهلاك الموارد. هذه الأدوات ضرورية في التشخيص وفهم لماذا الجهاز بطيء أو ما الذي يعمل فعلًا.",
-    bullets:["اعرف المستخدم الحالي","راجع المجموعات","راقب العمليات","تابع استهلاك الموارد"],
-    install:"sudo apt install htop",
-    commands:"whoami\nid\nps aux\ntop\nhtop",
-    notes:"المراقبة المنتظمة للعمليات تبني عندك إحساسًا طبيعيًا بما هو طبيعي وما هو غير معتاد."
-  },
-  {
-    cat:"النظام",
-    title:"14. إدارة الحزم",
-    subtitle:"apt و dpkg والتحديث الواعي",
-    intro:"إدارة الحزم ليست فقط تثبيت برامج. هي أيضًا إدارة نظافة النظام. استخدم apt update لتحديث الفهارس، وapt upgrade للتحديث، وapt install للتثبيت، وراجع الحزم بـ dpkg -l. لا تحوّل كالي إلى نظام مليء بأدوات لا تفهمها. الأفضل دائمًا أن يبقى واضحًا وخفيفًا ومنظمًا.",
-    bullets:["حدث النظام بوعي","ثبت ما تحتاجه فقط","راجع الحزم من وقت لآخر","احذف ما لا تحتاجه"],
-    install:"sudo apt update\nsudo apt upgrade -y",
-    commands:"sudo apt install nmap\napt search wireshark\ndpkg -l | head",
-    notes:"النظام النظيف أسهل في الفهم والتشخيص من النظام المزدحم."
-  },
-  {
-    cat:"النظام",
-    title:"15. الخدمات والسجلات",
-    subtitle:"systemctl و journalctl",
-    intro:"الخدمات تعمل في الخلفية، والسجلات توثق ما حدث. عندما تتعطل خدمة أو لا تعمل كما تتوقع، لا تعتمد على التخمين. ارجع إلى systemctl status لمعرفة الحالة العامة، ثم إلى journalctl أو ملفات /var/log لفهم التفاصيل. هذه من أكثر عادات الشخص المهني قيمة.",
-    bullets:["systemctl status أول خطوة","start و stop و restart للتحكم","journalctl يقرأ سجل الخدمة","السجلات أهم من الحدس"],
-    install:"# systemd متوفر عادة",
-    commands:"sudo systemctl status ssh\nsudo systemctl restart ssh\njournalctl -u ssh\ntail -f /var/log/syslog",
-    notes:"الرجوع إلى السجل أسرع وأدق من تجربة حلول كثيرة عشوائيًا."
-  },
-  {
-    cat:"النظام",
-    title:"16. المساحة والذاكرة",
-    subtitle:"df و du و free",
-    intro:"كثير من المشاكل العملية تكون من امتلاء القرص أو ضغط الذاكرة. df يعرض لك المساحة المستخدمة في الأقراص، du يعطيك أحجام الملفات والمجلدات، وfree يظهر حالة الذاكرة. هذه الأوامر أساسية جدًا إذا تريد تحافظ على مختبرك مستقرًا ونظيفًا.",
-    bullets:["df لمساحة الأقراص","du لحجم الملفات","free للذاكرة","المراجعة المنتظمة تمنع المشاكل"],
-    install:"# أوامر افتراضية",
-    commands:"df -h\ndu -sh /home\nfree -h",
-    notes:"تعلم أن تراجع الموارد قبل أن تتحول المشكلة إلى عطل حقيقي."
-  },
-  {
-    cat:"الشبكات",
-    title:"17. أساسيات الشبكات",
-    subtitle:"ip و ping و ss",
-    intro:"الشبكات جزء محوري في كالي، لكن لا تتعامل معها كغموض. ابدأ من البسيط: ما عنوانك؟ ما المسار الافتراضي؟ هل يوجد اتصال؟ ما المنافذ التي تستمع عليها الخدمات؟ أدوات مثل ip و ping و ss تعطيك أساسًا واضحًا جدًا لفهم بيئتك قبل أي تعمق لاحق.",
-    bullets:["ip a للعناوين","ip route للمسارات","ping للوصول","ss للمنافذ والاتصالات"],
-    install:"# أوامر متوفرة غالبًا",
-    commands:"ip a\nip route\nping -c 4 8.8.8.8\nss -tulnp",
-    notes:"لا تنتقل لمفاهيم أكثر تعقيدًا حتى تصبح هذه الأساسيات مريحة لك."
-  },
-  {
-    cat:"الشبكات",
-    title:"18. DNS وأسماء النطاقات",
-    subtitle:"dig و nslookup وفهم السجلات",
-    intro:"DNS يبدو بسيطًا لكنه أساسي جدًا في الويب والشبكات والتشخيص. الاسم لا يكفي وحده؛ يجب أن تفهم كيف يتحول إلى عنوان، وما الفرق بين السجلات المختلفة مثل A و MX و TXT و NS. هذا الفهم سيساعدك كثيرًا لاحقًا في تشخيص مشاكل الاتصال والويب.",
-    bullets:["افهم سجل A","افهم MX و TXT","dig أداة ممتازة","DNS أساس أغلب الاتصالات الحديثة"],
-    install:"sudo apt install dnsutils",
-    commands:"dig example.com\ndig example.com MX\nnslookup example.com",
-    notes:"كل نتيجة في DNS لها معنى. تعوّد أن تسأل: لماذا ظهرت هذه القيمة؟"
-  },
-  {
-    cat:"الشبكات",
-    title:"19. SSH ونقل الملفات",
-    subtitle:"ssh و scp و rsync",
-    intro:"SSH من أكثر الأدوات أهمية في الإدارة الشرعية للأنظمة. يسمح لك بالدخول الآمن إلى جهاز بعيد. ومعه يأتي scp للنقل المباشر وrsync للمزامنة والنسخ المنظم. هذه الأدوات عملية جدًا حتى خارج سياقات الأمن، وهي تبني عندك أسلوب عمل نظيفًا واحترافيًا.",
-    bullets:["ssh للدخول","scp للنقل","rsync للمزامنة","المفاتيح تأتي لاحقًا"],
-    install:"sudo apt install openssh-client rsync",
-    commands:"ssh user@192.168.1.10\nscp file.txt user@host:/tmp\nrsync -avz folder/ user@host:/backup",
-    notes:"تعلم SSH keys بعد أن ترتاح على الأساسيات، لأنها ترفع الأمان والراحة معًا."
-  },
-  {
-    cat:"الويب",
-    title:"20. أساسيات HTTP",
-    subtitle:"الطلب والاستجابة وHeaders وCookies",
-    intro:"إذا أردت فهم أدوات الويب، يجب أن تفهم الويب أولًا. HTTP يتكون من طلب يرسله العميل واستجابة يعيدها الخادم. داخل هذا التدفق توجد Status Codes وHeaders وCookies ومحتوى. عندما تفهم هذه العناصر، ستصبح أي أداة ويب مجرد وسيلة عرض أو تفاعل مع ما تعرفه مسبقًا.",
-    bullets:["Request و Response","Status Codes","Headers","Cookies والجلسات"],
-    install:"sudo apt install curl wget",
-    commands:"curl -I https://example.com\ncurl https://example.com",
-    notes:"الويب ليس موضوعًا ثانويًا في كالي؛ هو من أهم الأبواب التي يجب أن تتقنها."
-  },
-  {
-    cat:"السكربتات",
-    title:"21. Bash من الصفر",
-    subtitle:"الأتمتة اليومية في لينكس",
-    intro:"Bash ليس شيئًا ثانويًا، بل هو امتداد طبيعي لاستخدامك اليومي للينكس. عندما تبدأ بكتابة سكربتات صغيرة، ستختصر وقتًا كبيرًا في المهام المتكررة: إنشاء مجلدات، حفظ نتائج، أرشفة ملفات، تشغيل خطوات متتابعة. ليس المطلوب أن تصبح خبيرًا فيه فورًا، لكن المطلوب أن تبدأ وتعتاد.",
-    bullets:["ابدأ بسكربت صغير","رتب السكربتات في مجلد خاص","نفذ فقط ما تفهمه","وسع السكربتات تدريجيًا"],
-    install:"# Bash موجود افتراضيًا غالبًا",
-    commands:"#!/bin/bash\necho \"Hello Kali\"\ndate\nwhoami\npwd",
-    notes:"ابدأ بسكربتات خدمية بسيطة لمختبرك بدل محاولة كتابة أشياء كبيرة من البداية."
-  },
-  {
-    cat:"البرمجة",
-    title:"22. Python للمبتدئ",
-    subtitle:"لغة عملية للأتمتة والتحليل",
-    intro:"Python أداة ممتازة لمن يريد أن يطور نفسه بعد Bash. هي أوضح في التعامل مع الملفات والنصوص والبيانات، ومفيدة في كتابة أدوات صغيرة أو تنظيم النتائج أو بناء سكربتات أكثر نظافة. لا تبدأ بمكتبات كثيرة؛ ابدأ بالبيئة والتشغيل والملفات وبعض المهام البسيطة.",
-    bullets:["python3 للتشغيل","venv للعزل","تعلم الملفات والنصوص أولًا","وسع معرفتك تدريجيًا"],
-    install:"sudo apt install python3 python3-venv python3-pip",
-    commands:"python3 --version\npython3 -m venv venv\nsource venv/bin/activate\npip3 list",
-    notes:"اجعل Python يخدم سير عملك، لا يتحول إلى باب جديد من التشتت."
-  },
-  {
-    cat:"العمل الاحترافي",
-    title:"23. Git والتوثيق",
-    subtitle:"كيف تحوّل التعلم إلى خبرة قابلة للرجوع",
-    intro:"التوثيق هو ما يحفظ تقدمك. Git ليس فقط للمبرمجين؛ هو ممتاز لملاحظاتك وسكربتاتك وتقاريرك. عندما توثق ما تعلمته وتربطه بإصدارات واضحة، تصبح قادرًا على مراجعة تطورك والرجوع لأي مرحلة سابقة بسهولة. هذا من أكثر الأشياء التي تميز الشخص المنظم عن الشخص الذي يتعلم ثم ينسى.",
-    bullets:["ابدأ بمجلد notes","استخدم commit برسائل واضحة","لا تخف من التجربة داخل مشروع صغير","التوثيق جزء من الاحتراف"],
-    install:"sudo apt install git",
-    commands:"git --version\ngit init\ngit status\ngit add .\ngit commit -m \"initial notes\"",
-    notes:"التوثيق المنتظم يجعل شغلك يبدو محترفًا حتى لو كنت ما زلت في أول الطريق."
-  },
-  {
-    cat:"الأدوات",
-    title:"24. Nmap",
-    subtitle:"تعريف، تنصيب، وأوامر آمنة",
-    intro:"Nmap من أكثر الأدوات شهرة في بيئات التعلم الشبكي والأمني. قيمتها الحقيقية ليست في مجرد معرفة أن هناك منافذ، بل في تعلم كيف تقرأ المخرجات، كيف تفهم الخدمات، وكيف تبني صورة ذهنية عن البيئة التي تعمل عليها داخل مختبرك. هنا سنبقى عند المستوى الآمن: التثبيت، النسخة، المساعدة، وقراءة التوثيق.",
-    bullets:["افهم المخرجات قبل أي تعمق","تعلم قراءة الخدمة لا الرقم فقط","ابدأ بالمساعدة والـ man page","استخدمه داخل مختبر قانوني فقط"],
-    install:"sudo apt install nmap",
-    commands:"nmap --version\nnmap --help\nman nmap",
-    notes:"لا تجعل Nmap هدفًا بحد ذاته. اجعله أداة ضمن فهمك للشبكات والخدمات."
-  },
-  {
-    cat:"الأدوات",
-    title:"25. Wireshark",
-    subtitle:"تحليل الحزم بشكل بصري",
-    intro:"Wireshark أداة تشرح لك الشبكة بالعين. بدل أن تبقى البروتوكولات مجرد أسماء، ستراها تمر أمامك: استعلام DNS، فتح جلسة TCP، تفاوض TLS. هذه الأداة ممتازة جدًا لتثبيت الفهم المفهومي للشبكات، وهي من أفضل ما يمكن للمبتدئ أو المتوسط استخدامه لبناء الحس الشبكي.",
-    bullets:["راقب البروتوكولات بصريًا","ابدأ بفلاتر بسيطة","تعلم DNS وTCP أولًا","التدرج مهم جدًا"],
-    install:"sudo apt install wireshark",
-    commands:"wireshark --version\nwireshark",
-    notes:"ابدأ بحركة بسيطة من داخل مختبرك وراقبها بدل فتح مئات الحزم بلا هدف."
-  },
-  {
-    cat:"الأدوات",
-    title:"26. Burp Suite",
-    subtitle:"فهم تطبيقات الويب عمليًا",
-    intro:"Burp Suite من أكثر الأدوات المعروفة في تعلم الويب. لكنها ليست نقطة البداية؛ بل تأتي بعد فهم HTTP وHeaders وCookies والجلسات. عندما تفهم هذه الأساسيات، يصبح Burp مجرد نافذة منظمة تساعدك على رؤية الطلبات والاستجابات وتكرارها وفهمها بشكل يدوي ومريح داخل بيئة مختبرية قانونية.",
-    bullets:["ابدأ بعد فهم HTTP","Proxy و Repeater أهم نقطة بداية","راقب الطلبات والاستجابات","افهم قبل أن تتنقل بين الأدوات"],
-    install:"sudo apt install burpsuite",
-    commands:"burpsuite\nburpsuite --help",
-    notes:"لا تستعجل على كل التبويبات. افهم معنى الطلب والاستجابة أولًا."
-  },
-  {
-    cat:"الأدوات",
-    title:"27. Metasploit",
-    subtitle:"إطار مشهور لكن ليس بديلًا عن الفهم",
-    intro:"Metasploit معروف جدًا، لكن شهرته أحيانًا تضر به لأن البعض يتعامل معه كأنه الطريق المختصر. الحقيقة أنه إطار عمل، وقيمته تظهر عندما تكون أصلًا فاهمًا للأنظمة والخدمات والسياقات. هنا سنحافظ على المستوى الآمن: التنصيب، النسخة، المساعدة، وفهم موقعه ضمن بيئة التعلم لا أكثر.",
-    bullets:["إطار وليس اختصارًا للخبرة","السياق أهم من الأداة","افهم الخدمات قبل أي شيء","استخدمه فقط ضمن مختبرات قانونية"],
-    install:"sudo apt install metasploit-framework",
-    commands:"msfconsole --help\nmsfconsole --version",
-    notes:"الشخص الذي يفهم البيئة حتى بدون Metasploit أفضل من شخص يحفظه دون أساس."
-  },
-  {
-    cat:"الأدوات",
-    title:"28. أدوات إضافية مهمة",
-    subtitle:"Aircrack-ng و John و Gobuster و theHarvester و SecLists",
-    intro:"هناك أدوات كثيرة مشهورة في بيئة كالي، لكن المهم أن تفهم الباب الذي تنتمي له الأداة قبل استخدامها. Aircrack-ng يرتبط بتعلم الشبكات اللاسلكية ضمن مختبرات مرخصة. John يرتبط بفهم كلمات المرور والهاشات بشكل تعليمي. Gobuster يساعدك على فهم بنية الويب في مختبراتك. theHarvester يقع ضمن OSINT والمعلومات العامة. وSecLists مورد مهم للقوائم المنظمة. هنا سنكتفي بالتثبيت والمساعدة والنسخة بشكل آمن.",
-    bullets:["افهم المجال قبل الأداة","ابدأ بالمساعدة والنسخة","لا تستخدم الأداة بلا سياق","اجعلها جزءًا من مسار تعلمك لا هدفًا منفصلًا"],
-    install:"sudo apt install aircrack-ng john gobuster theharvester seclists",
-    commands:"aircrack-ng --help\njohn --help\ngobuster --help\ntheHarvester -h\nls /usr/share/seclists",
-    notes:"كثرة الأدوات لا تعني مستوى أعلى. الفهم المنهجي هو الفارق الحقيقي."
-  },
-  {
-    cat:"التخصصات",
-    title:"29. DFIR و OSINT والعقلية الاحترافية",
-    subtitle:"اختر مسارك وعمّق فهمك",
-    intro:"بعد بناء أساس جيد، ابدأ بالتخصص تدريجيًا. DFIR مناسب لمن يحب السجلات والأدلة والذاكرة والتحليل الهادئ. OSINT مناسب لمن يحب جمع المعلومات العامة وبناء صورة منهجية منها. وهناك مسارات أخرى مثل إدارة لينكس، الشبكات، والويب. لا تحاول أخذ كل شيء دفعة واحدة. اختر بابًا واضحًا وابدأ في التعمق فيه مع بقاء الأساس قويًا.",
-    bullets:["اختر مسارًا واحدًا أو اثنين في البداية","ابقَ قريبًا من الأساس","وثق ما تتعلمه دائمًا","العمق أفضل من التشتت"],
-    install:"sudo apt install autopsy",
-    commands:"autopsy\nvolatility --help",
-    notes:"الاحتراف ليس كثرة الأبواب التي فتحتها، بل عمقك الحقيقي في الأبواب التي اخترتها."
-  }
-];
-
-    const navList = document.getElementById('navList');
-    const sectionsContainer = document.getElementById('sectionsContainer');
-    const topQuick = document.getElementById('topQuick');
-    const secCount = document.getElementById('secCount');
-    secCount.textContent = sectionData.length;
-
-    const quickTitles = [
-      "1. ما هو Kali Linux؟",
-      "3. بناء مختبر افتراضي",
-      "7. الصلاحيات والملكية",
-      "12. أساسيات الشبكات",
-      "15. أساسيات الويب",
-      "16. Bash من الصفر",
-      "17. Python للمبتدئ",
-      "19. Nmap",
-      "20. Wireshark",
-      "21. Burp Suite"
+    const sections = [
+      {
+        id:'overview', title:'Overview — ما هو Kali Linux؟', group:'Overview', subtitle:'مقدمة قوية قبل البدء', intro:'كالي لينكس توزيعة مبنية على Debian وموجهة للتعلم الأمني والتحليل والاختبار داخل بيئات مصرح بها. القوة الحقيقية ليست في الأداة فقط، بل في فهم النظام والهدف وطريقة العمل المنظمة.',
+        cards:[
+          {tag:'تعريف', title:'ما هو Kali Linux؟', text:'توزيعة لينكس متخصصة بالأمن السيبراني والاختبار الأمني والتحليل الجنائي الرقمي والتعلم المختبري.', extra:'كالي ليس مناسبًا كبيئة لعبث عشوائي؛ هو منصة أدوات وتعليم وعمل منهجي.'},
+          {tag:'تمييز', title:'الفرق بين Kali وUbuntu', text:'أوبونتو مناسب أكثر للاستخدام العام، أما كالي فيحتوي أدوات وتجهيزات أمنية جاهزة للتعلم والاختبار.', extra:'الاثنان لينكس، لكن الهدف العملي مختلف.'},
+          {tag:'عقلية', title:'Expert Mindset', text:'الخبير لا يعتمد على كثرة الأدوات فقط، بل على التنظيم، الفهم، التوثيق، والتحقق من النتائج.', extra:'تعلم القراءة، التكرار، والتحليل قبل القفز للأدوات.'}
+        ]
+      },
+      {
+        id:'setup-install', title:'Setup — التثبيت والإعداد', group:'Setup', subtitle:'أول طريق الاحتراف', intro:'ابدأ بالتثبيت الصحيح ثم الإعداد المنظم حتى لا تتعب لاحقًا.',
+        cards:[
+          {tag:'01', title:'تحميل Kali', text:'حمّل النسخة المناسبة حسب جهازك: Installer, Live, Virtual Machines, ARM.', extra:'اختر النسخة التي تناسب جهازك ولا تحمل شيئًا لا تحتاجه.'},
+          {tag:'02', title:'التثبيت على VM', text:'أفضل بداية غالبًا تكون على VirtualBox أو VMware حتى تتعلم بدون مخاطرة على النظام الأساسي.', extra:'الـ VM مثالي للتجارب وتعلّم اللقطات Snapshot والرجوع السريع.'},
+          {tag:'03', title:'التثبيت المباشر', text:'يمكن تثبيت كالي على جهاز فعلي، لكن يفضّل بعد فهم الأساسيات والنسخ الاحتياطي.', extra:'التثبيت المباشر يحتاج وعي بالأقسام والإقلاع.'},
+          {tag:'04', title:'التحديث الأول', text:'بعد التثبيت ابدأ بالتحديث والتنظيف وفحص التعريفات واللغة ولوحة المفاتيح.', code:'sudo apt update\nsudo apt full-upgrade -y\nsudo apt autoremove -y', extra:'حدّث النظام قبل تثبيت أي شيء آخر.'}
+        ]
+      },
+      {
+        id:'lab', title:'Lab — المختبر الافتراضي', group:'Setup', subtitle:'مكانك الآمن للتعلم', intro:'المختبر الافتراضي هو أهم شيء في تعلم الأمن السيبراني بشكل صحيح وآمن.',
+        cards:[
+          {tag:'VM', title:'VirtualBox / VMware', text:'استخدم جهاز افتراضي لتجربة الأوامر والأدوات والرجوع بسهولة عند الخطأ.', extra:'اللقطات Snapshots توفر عليك وقتًا كبيرًا.'},
+          {tag:'Net', title:'شبكة المختبر', text:'افصل شبكة المختبر عن العالم الخارجي إذا كنت تريد بيئة تدريبية أكثر أمانًا.', extra:'يمكنك استخدام Host-Only أو NAT حسب الحاجة.'},
+          {tag:'Practice', title:'عقلية المختبر', text:'كل تجربة يجب أن تكون موثقة: ماذا فعلت؟ ماذا توقعت؟ ماذا حصل؟', extra:'التوثيق يحول التجربة إلى معرفة.'}
+        ]
+      },
+      {
+        id:'linux-basics', title:'Linux Basics — أساسيات لينكس', group:'Linux', subtitle:'قاعدة كل شيء', intro:'إذا أتقنت لينكس، ستفهم كالي بشكل أسرع بكثير.',
+        cards:[
+          {tag:'أساس', title:'النظام الهرمي', text:'كل شيء يبدأ من الجذر /. ومنه تتفرع المسارات الأساسية مثل /home و /etc و /var.', extra:'فهم المسارات يوفر عليك ضياعًا كثيرًا.'},
+          {tag:'واجهة', title:'CLI و GUI', text:'واجهة الأوامر CLI تعطيك سرعة وتحكمًا، أما الواجهة الرسومية GUI فهي مساعدة لكنها ليست كل شيء.', extra:'أغلب القوة الفعلية في لينكس تظهر في الطرفية.'},
+          {tag:'وثائق', title:'man و --help', text:'قبل أي أداة جديدة، ابدأ بقراءة المساعدة والتوثيق لفهم الخيارات.', code:'man ls\nls --help', extra:'الخبير يقرأ قبل أن يجرّب.'}
+        ]
+      },
+      {
+        id:'filesystem', title:'File System — هيكلية الملفات', group:'Linux', subtitle:'افهم النظام من الداخل', intro:'كل مجلد في لينكس له دور منطقي، وفهمه يجعل التنقل والإدارة أسهل.',
+        cards:[
+          {tag:'/root', title:'/root', text:'مجلد المدير root وليس نفس /.', extra:'لا تخلط بين الجذر / ومجلد root.'},
+          {tag:'/home', title:'/home', text:'مجلدات المستخدمين العاديين.', extra:'غالبًا ملفاتك اليومية ستكون هنا.'},
+          {tag:'/etc', title:'/etc', text:'ملفات الإعدادات والخدمات.', extra:'أغلب التعديلات المهمة على الخدمات ستجدها هنا.'},
+          {tag:'/var', title:'/var', text:'بيانات متغيرة مثل السجلات والكاش وبعض بيانات الخدمات.', extra:'مهم جدًا لتتبع السجلات.'},
+          {tag:'/tmp', title:'/tmp', text:'ملفات مؤقتة.', extra:'لا تعتمد عليه لتخزين دائم.'},
+          {tag:'/opt', title:'/opt', text:'غالبًا للبرامج الإضافية أو المثبتة خارج الحزم المعتادة.', extra:'مفيد عند تركيب أدوات خارجية.'}
+        ]
+      },
+      {
+        id:'navigation', title:'Navigation — التنقل بين المجلدات', group:'Linux', subtitle:'أول مهارة عملية', intro:'ابدأ من معرفة مكانك الحالي ثم التحرك بوعي بين المسارات.',
+        cards:[
+          {tag:'أمر', title:'pwd', text:'يعرض المسار الحالي بالكامل.', code:'pwd', extra:'مفيد إذا ضعت داخل مجلدات كثيرة.'},
+          {tag:'أمر', title:'ls', text:'يعرض محتوى المجلد.', code:'ls\nls -l\nls -la\nls -lh', extra:'ls -la يعرض الملفات المخفية أيضًا.'},
+          {tag:'أمر', title:'cd', text:'الانتقال بين المجلدات.', code:'cd /etc\ncd ..\ncd ~\ncd -', extra:'cd - يرجعك إلى المسار السابق.'},
+          {tag:'أمر', title:'tree', text:'يعرض الهيكل كشجرة.', code:'tree\ntree -L 2\ntree -d', extra:'مفيد جدًا لفهم المشاريع والمجلدات.'}
+        ]
+      },
+      {
+        id:'files-folders', title:'Files — إنشاء وإدارة الملفات', group:'Linux', subtitle:'تحكم كامل بالملفات', intro:'الملفات والمجلدات قلب عملك اليومي على لينكس.',
+        cards:[
+          {tag:'إنشاء', title:'mkdir', text:'إنشاء مجلدات جديدة.', code:'mkdir myfolder\nmkdir -p a/b/c', extra:'الخيار -p يصنع المسارات المتداخلة.'},
+          {tag:'إنشاء', title:'touch', text:'إنشاء ملف فارغ أو تحديث الوقت.', code:'touch note.txt\ntouch f{1..5}.txt', extra:'لا يحذف الملف الموجود، فقط يحدّث الطابع الزمني.'},
+          {tag:'نسخ', title:'cp', text:'نسخ ملفات أو مجلدات.', code:'cp file.txt copy.txt\ncp -r folder/ /tmp', extra:'استعمل -r للمجلدات.'},
+          {tag:'نقل', title:'mv', text:'نقل أو إعادة تسمية.', code:'mv old.txt new.txt\nmv file.txt /home', extra:'يستخدم للنقل وإعادة التسمية معًا.'},
+          {tag:'حذف', title:'rm', text:'حذف ملفات ومجلدات.', code:'rm file.txt\nrm -r folder\nrm -rf folder', extra:'rm -rf خطير جدًا، استخدمه بحذر شديد.'},
+          {tag:'روابط', title:'ln', text:'روابط صلبة وناعمة.', code:'ln file.txt hardlink\nln -s file.txt softlink', extra:'الـ soft link أقرب لفكرة الاختصار.'}
+        ]
+      },
+      {
+        id:'view-edit', title:'Viewing — عرض وتحرير الملفات', group:'Linux', subtitle:'قراءة وتحليل النصوص', intro:'ستقضي وقتًا طويلًا في قراءة ملفات الإعدادات والسجلات والنصوص.',
+        cards:[
+          {tag:'عرض', title:'cat', text:'عرض كامل للملف.', code:'cat file.txt\ncat -n file.txt', extra:'-n يظهر أرقام الأسطر.'},
+          {tag:'تصفح', title:'less / more', text:'قراءة ملفات كبيرة براحة.', code:'less /var/log/syslog\nmore file.txt', extra:'داخل less استخدم / للبحث و q للخروج.'},
+          {tag:'تحرير', title:'nano', text:'محرر سهل للمبتدئين.', code:'nano file.txt', extra:'ممتاز للتعديلات السريعة.'},
+          {tag:'تحرير متقدم', title:'vim', text:'محرر قوي للمحترفين.', code:'vim file.txt', extra:'يحتاج تمرين لكنه قوي جدًا.'},
+          {tag:'أول وآخر', title:'head / tail', text:'عرض أول أو آخر أسطر الملف.', code:'head -20 file.txt\ntail -10 file.txt\ntail -f log.txt', extra:'tail -f مهم لمراقبة السجلات مباشرة.'},
+          {tag:'بحث نصي', title:'grep', text:'البحث داخل الملفات.', code:'grep root /etc/passwd\ngrep -i error log.txt\ngrep -r pass /etc', extra:'أداة لا غنى عنها.'}
+        ]
+      },
+      {
+        id:'permissions', title:'Permissions — الصلاحيات', group:'Linux', subtitle:'أساس الأمان في لينكس', intro:'إذا لم تفهم الصلاحيات فلن تفهم لينكس بشكل صحيح.',
+        table:{headers:['الرمز','الرقم','المعنى','مثال'],rows:[['r','4','قراءة','قراءة الملف'],['w','2','كتابة','تعديل الملف'],['x','1','تنفيذ','تشغيل سكربت'],['rwx','7','كل الصلاحيات','4+2+1'],['rw-','6','قراءة + كتابة','4+2'],['r-x','5','قراءة + تنفيذ','4+1'],['r--','4','قراءة فقط','عرض فقط']]},
+        cards:[
+          {tag:'تعديل', title:'chmod', text:'تغيير صلاحيات الملفات.', code:'chmod 755 script.sh\nchmod +x script.sh\nchmod 644 file.txt', extra:'755 شائع للسكربتات والملفات التنفيذية.'},
+          {tag:'ملكية', title:'chown / chgrp', text:'تغيير المالك والمجموعة.', code:'chown user file.txt\nchown user:group file.txt\nchgrp hackers file.txt', extra:'مهم جدًا مع الخدمات والملفات المشتركة.'},
+          {tag:'افتراضي', title:'umask', text:'الصلاحيات الافتراضية للملفات الجديدة.', code:'umask\numask 027', extra:'umask يقلل من الصلاحيات الافتراضية.'}
+        ]
+      },
+      {
+        id:'users-groups', title:'Users — المستخدمون والمجموعات', group:'Linux', subtitle:'من يملك ماذا؟', intro:'الأمان في لينكس يعتمد كثيرًا على المستخدمين والمجموعات.',
+        cards:[
+          {tag:'إضافة', title:'adduser / useradd', text:'إنشاء مستخدم جديد.', code:'adduser ali\nuseradd -m ali\npasswd ali', extra:'adduser أسهل غالبًا للمبتدئين.'},
+          {tag:'حذف', title:'userdel', text:'حذف مستخدم.', code:'userdel ali\nuserdel -r ali', extra:'-r يحذف معه مجلد المنزل.'},
+          {tag:'مجموعات', title:'groupadd / usermod', text:'إدارة المجموعات.', code:'groupadd pentest\nusermod -aG pentest ali\ngroups ali\nid ali', extra:'-aG تضيف بدون حذف المجموعات القديمة.'},
+          {tag:'هوية', title:'whoami / id / who / w', text:'عرض معلومات المستخدمين.', code:'whoami\nid\nwho\nw', extra:'w يعطي معلومات إضافية عن جلسات المستخدمين.'}
+        ]
+      },
+      {
+        id:'searching', title:'Search — البحث', group:'Linux', subtitle:'ملفات، أوامر، نصوص', intro:'البحث السريع يوفّر وقتًا هائلًا في لينكس.',
+        cards:[
+          {tag:'قوي', title:'find', text:'بحث متقدم بشروط كثيرة.', code:'find / -name "*.txt"\nfind /home -user albert\nfind / -size +100M\nfind / -mtime -7', extra:'من أقوى أوامر لينكس.'},
+          {tag:'سريع', title:'locate', text:'بحث سريع عبر قاعدة بيانات.', code:'updatedb\nlocate passwd\nlocate -i file', extra:'أسرع غالبًا من find لكنه يحتاج قاعدة بيانات محدثة.'},
+          {tag:'تحليل نصوص', title:'awk / sed / cut', text:'معالجة النصوص واستخراج المعلومات.', code:'awk \'{print $1}\' file.txt\nsed \'s/old/new/g\' file.txt\ncut -d: -f1 /etc/passwd', extra:'مفيدة جدًا مع السجلات.'},
+          {tag:'مسار', title:'which / whereis', text:'مكان الأوامر والملفات المرتبطة بها.', code:'which nmap\nwhereis python3', extra:'تعرفك على مكان البرنامج في النظام.'}
+        ]
+      },
+      {
+        id:'processes', title:'Processes — العمليات', group:'System', subtitle:'إدارة ما يعمل الآن', intro:'مراقبة العمليات وإيقافها مهارة أساسية جدًا.',
+        cards:[
+          {tag:'مراقبة', title:'ps / top / htop', text:'عرض العمليات الجارية.', code:'ps aux\nps aux | grep ssh\ntop\nhtop', extra:'top و htop يعرضان النظام بشكل حي.'},
+          {tag:'إيقاف', title:'kill / killall / pkill', text:'إيقاف عمليات.', code:'kill 1234\nkill -9 1234\nkillall firefox\npkill -f python', extra:'kill -9 يجب أن يكون آخر حل غالبًا.'},
+          {tag:'مقدمة', title:'nice / renice', text:'التحكم بأولوية العمليات.', code:'nice -n 10 command\nrenice 5 -p 1234', extra:'يفيد عند توزيع الموارد.'}
+        ]
+      },
+      {
+        id:'packages', title:'Packages — إدارة الحزم', group:'System', subtitle:'تثبيت وتحديث الأدوات', intro:'الحزم جزء مهم من صيانة كالي ولينكس.',
+        cards:[
+          {tag:'APT', title:'apt', text:'مدير الحزم الأساسي.', code:'sudo apt update\nsudo apt full-upgrade -y\nsudo apt install nmap\nsudo apt remove nmap\napt search wordlist', extra:'ابدأ دائمًا بالتحديث.'},
+          {tag:'تنظيف', title:'autoremove / clean', text:'تنظيف النظام من بقايا الحزم.', code:'sudo apt autoremove -y\nsudo apt clean', extra:'يحافظ على النظام مرتبًا.'},
+          {tag:'فهم', title:'ما هي الحزمة؟', text:'الحزمة عبارة عن برنامج أو مكتبة مع ملفاتها واعتمادياتها.', extra:'فهم الاعتماديات مهم حتى تعرف ماذا يتغير في النظام.'}
+        ]
+      },
+      {
+        id:'services', title:'Services — الخدمات', group:'System', subtitle:'تشغيل وإيقاف ومتابعة الخدمات', intro:'الخدمات مثل SSH والويب والشبكة تُدار من خلال systemd غالبًا.',
+        cards:[
+          {tag:'خدمة', title:'systemctl', text:'إدارة الخدمات.', code:'systemctl start ssh\nsystemctl stop ssh\nsystemctl status ssh\nsystemctl enable ssh', extra:'مفيد جدًا لخدمات النظام.'},
+          {tag:'سجلات', title:'journalctl -u', text:'عرض سجل خدمة معينة.', code:'journalctl -u ssh\njournalctl -xe', extra:'مهم لتشخيص المشاكل.'},
+          {tag:'معلومة', title:'Service vs Process', text:'كل خدمة لها عمليات، لكن ليست كل عملية خدمة.', extra:'فهم الفرق يسهّل عليك التشخيص.'}
+        ]
+      },
+      {
+        id:'system-info', title:'System Info — معلومات النظام', group:'System', subtitle:'اعرف بيئتك بدقة', intro:'قبل أي تحليل أو صيانة، اعرف إصدار النظام والموارد.',
+        cards:[
+          {tag:'هوية', title:'uname / hostnamectl', text:'معلومات عامة عن النظام.', code:'uname -a\nhostnamectl', extra:'يعرض النواة والاسم وبنية النظام.'},
+          {tag:'مساحة', title:'df / du / free', text:'مساحة الأقراص والذاكرة.', code:'df -h\ndu -sh /home\nfree -h', extra:'يفيد في التشخيص السريع.'},
+          {tag:'بيئة', title:'env / export', text:'متغيرات البيئة.', code:'env\necho $PATH\nexport VAR=value\nunset VAR', extra:'ضرورية في Bash والبرامج.'}
+        ]
+      },
+      {
+        id:'disks', title:'Disks — الأقراص والأقسام', group:'System', subtitle:'فهم التخزين', intro:'فهم الأقراص ضروري خاصة عند التثبيت والمختبرات والنسخ.',
+        cards:[
+          {tag:'أقراص', title:'lsblk / fdisk / blkid', text:'عرض الأقراص والأقسام.', code:'lsblk\nfdisk -l\nblkid', extra:'blkid يوضح UUID ونوع نظام الملفات.'},
+          {tag:'تركيب', title:'mount / umount', text:'تركيب وفك الأقسام.', code:'mount /dev/sdb1 /mnt\numount /mnt', extra:'لا تفصل القرص قبل umount.'},
+          {tag:'أنظمة ملفات', title:'EXT4 / FAT / NTFS', text:'أنظمة الملفات تحدد طريقة التخزين والميزات.', extra:'EXT4 شائع جدًا في لينكس.'}
+        ]
+      },
+      {
+        id:'network-basics', title:'Network Basics — أساسيات الشبكات', group:'Network', subtitle:'الفهم قبل الأدوات', intro:'الشبكات أساس كبير في الأمن السيبراني.',
+        cards:[
+          {tag:'IP', title:'ip / ifconfig', text:'عرض الواجهات والمسارات.', code:'ip a\nip route\nifconfig eth0', extra:'يفضل ip في الأنظمة الحديثة.'},
+          {tag:'فحص', title:'ping / traceroute / mtr', text:'اختبار الاتصال والمسار.', code:'ping -c 4 8.8.8.8\ntraceroute google.com\nmtr google.com', extra:'مفيد لتشخيص الشبكة.'},
+          {tag:'منافذ', title:'ss / netstat', text:'معرفة المنافذ والاتصالات.', code:'ss -tulnp\nss -an | grep :80\nnetstat -tulnp', extra:'يعطيك فكرة عن ما الذي يستمع الآن.'}
+        ]
+      },
+      {
+        id:'remote-access', title:'Remote Access — الوصول البعيد', group:'Network', subtitle:'SSH ونقل الملفات', intro:'الوصول البعيد جزء أساسي من إدارة الأنظمة والمختبرات.',
+        cards:[
+          {tag:'SSH', title:'ssh', text:'الاتصال الآمن بالأجهزة البعيدة.', code:'ssh user@192.168.1.1\nssh -p 2222 user@host\nssh -i key.pem user@host', extra:'يمكنك استخدام منفذ مختلف أو مفتاح خاص.'},
+          {tag:'نسخ', title:'scp / rsync', text:'نقل الملفات بين الأجهزة.', code:'scp file.txt user@host:/tmp\nrsync -avz folder/ user@host:/bak', extra:'rsync ممتاز للمزامنة والنسخ الاحتياطي.'},
+          {tag:'تحميل', title:'wget / curl', text:'تحميل الملفات والتعامل مع الروابط.', code:'wget https://url/file\ncurl -I https://url\ncurl -O https://url/file', extra:'curl مهم جدًا في الويب وAPIs.'}
+        ]
+      },
+      {
+        id:'compression', title:'Compression — الضغط والأرشفة', group:'Linux', subtitle:'ضغط وحفظ ونقل', intro:'الضغط جزء يومي من العمل، خاصة في النسخ والرفع والنقل.',
+        cards:[
+          {tag:'Tar', title:'tar', text:'أرشفة وضغط المجلدات.', code:'tar -czf arch.tar.gz folder\ntar -xzf arch.tar.gz\ntar -tvf arch.tar.gz', extra:'أداة أساسية جدًا في لينكس.'},
+          {tag:'Zip', title:'zip / unzip', text:'توافق ممتاز مع أنظمة أخرى.', code:'zip archive.zip file1 file2\nzip -r archive.zip folder\nunzip archive.zip', extra:'مفيد جدًا مع ويندوز.'},
+          {tag:'Gzip', title:'gzip / gunzip', text:'ضغط الملفات الفردية.', code:'gzip file.txt\ngunzip file.txt.gz\ngzip -9 file.txt', extra:'القيمة 9 تعني ضغطًا أقوى.'}
+        ]
+      },
+      {
+        id:'pipes-redirection', title:'Pipes — الأنابيب والتحويل', group:'Linux', subtitle:'اربط الأوامر ببعضها', intro:'قوة لينكس تظهر عندما تركب أوامر صغيرة معًا.',
+        cards:[
+          {tag:'Pipe', title:'|', text:'تمرير ناتج أمر إلى آخر.', code:'ls -la | grep ".txt"\ncat /etc/passwd | grep root | awk -F: \'{print $1,$6}\'', extra:'طريقة عبقرية لتركيب الأدوات معًا.'},
+          {tag:'Redirect', title:'> >> 2>', text:'إرسال المخرجات إلى ملفات.', code:'ls -la > out.txt\necho "log" >> log.txt\ncmd 2>/dev/null\ncmd > out.txt 2>&1', extra:'> يستبدل، >> يضيف، و2> للأخطاء.'}
+        ]
+      },
+      {
+        id:'bash', title:'Bash — أساسيات Bash Scripting', group:'Programming', subtitle:'الأتمتة من الطرفية', intro:'Bash من أهم مهارات لينكس والأمن السيبراني.',
+        cards:[
+          {tag:'بداية', title:'script.sh', text:'هيكل سكربت بسيط.', code:'#!/bin/bash\necho "Hello Kali"', extra:'بعدها استخدم chmod +x ثم ./script.sh'},
+          {tag:'متغيرات', title:'Variables', text:'تعريف واستخدام المتغيرات.', code:'name="Ali"\necho $name', extra:'لا تضع فراغات حول ='},
+          {tag:'شروط', title:'if', text:'تنفيذ حسب الشرط.', code:'if [ -f file.txt ]; then\n  echo "exists"\nfi', extra:'المسافات مهمة جدًا.'},
+          {tag:'تكرار', title:'for / while', text:'تكرار على ملفات أو بيانات.', code:'for f in *.txt; do\n  echo $f\ndone', extra:'ممتاز للأتمتة البسيطة.'}
+        ]
+      },
+      {
+        id:'python', title:'Python — بايثون للأمن', group:'Programming', subtitle:'لغة مهمة جدًا', intro:'Python لغة ممتازة للأتمتة والتحليل وكتابة أدوات تعليمية.',
+        cards:[
+          {tag:'بداية', title:'لماذا Python؟', text:'واضحة، واسعة الاستخدام، وتعمل بشكل ممتاز مع الأمن والأتمتة.', extra:'ابدأ بالأساسيات ثم الملفات ثم الشبكات ثم requests.'},
+          {tag:'ملف', title:'تشغيل سكربت', text:'تشغيل ملفات Python من الطرفية.', code:'python3 script.py', extra:'تأكد من بيئة العمل والإصدار.'},
+          {tag:'استخدام', title:'متى أستخدمها؟', text:'عند الحاجة لأتمتة متقدمة، تحليل نصوص، التعامل مع APIs أو بناء أدوات مختبرية تعليمية.', extra:'ابدأ صغيرًا ثم وسّع مهاراتك.'}
+        ]
+      },
+      {
+        id:'logs', title:'Logs — السجلات', group:'System', subtitle:'مراقبة وتحليل', intro:'قراءة السجلات مهارة أساسية جدًا لأي شخص في الأمن أو الإدارة.',
+        cards:[
+          {tag:'مكان', title:'/var/log', text:'أهم مكان للسجلات.', code:'ls -lah /var/log\nless /var/log/syslog\nless /var/log/auth.log', extra:'auth.log مهم جدًا للمصادقة.'},
+          {tag:'مباشر', title:'tail -f', text:'متابعة السجل مباشرة.', code:'tail -f /var/log/auth.log\ntail -f /var/log/syslog', extra:'مثالي للمراقبة اللحظية.'},
+          {tag:'systemd', title:'journalctl', text:'سجلات الخدمات والنظام.', code:'journalctl\njournalctl -u ssh\njournalctl -xe\njournalctl -f', extra:'رائع للتشخيص.'},
+          {tag:'فلترة', title:'grep + logs', text:'البحث داخل السجلات.', code:'grep -i fail /var/log/auth.log\ngrep -i ssh /var/log/syslog', extra:'لا غنى عنه.'}
+        ]
+      },
+      {
+        id:'cron', title:'Cron — الجدولة', group:'System', subtitle:'نفّذ المهام تلقائيًا', intro:'الجدولة مهمة للنسخ الاحتياطي والتنظيف والتذكير والتنفيذ الدوري.',
+        cards:[
+          {tag:'مستخدم', title:'crontab', text:'إدارة مهام المستخدم.', code:'crontab -e\ncrontab -l\n0 * * * * /home/kali/script.sh', extra:'الصيغة: دقيقة، ساعة، يوم، شهر، يوم أسبوع.'},
+          {tag:'نظام', title:'/etc/crontab', text:'ملفات الجدولة على مستوى النظام.', code:'cat /etc/crontab\nls /etc/cron.d\nls /etc/cron.daily', extra:'تفيد في فهم التنفيذ الدوري للخدمات والمهام.'}
+        ]
+      },
+      {
+        id:'osint', title:'OSINT — الاستخبارات مفتوحة المصدر', group:'Cyber', subtitle:'جمع المعلومات بشكل مشروع', intro:'OSINT يعني جمع معلومات متاحة علنًا بطريقة منظمة وأخلاقية.',
+        cards:[
+          {tag:'مفهوم', title:'ما هو OSINT؟', text:'استخدام المصادر العامة لفهم كيان أو موضوع أو بنية بشكل قانوني.', extra:'الفكرة ليست في الكمية فقط، بل في التنظيم والتحقق.'},
+          {tag:'أدوات', title:'أدوات مشهورة', text:'Maltego، theHarvester، recon-ng، SpiderFoot.', extra:'تعلم المفهوم أولًا ثم الأداة.'},
+          {tag:'عقلية', title:'التوثيق والتحقق', text:'كل معلومة تحتاج مصدرًا، تحققًا، وربطًا بالسياق.', extra:'لا تبنِ استنتاجات على معلومة واحدة.'}
+        ]
+      },
+      {
+        id:'dfir', title:'DFIR — التحليل الجنائي والاستجابة', group:'Cyber', subtitle:'مقدمة منظمة', intro:'DFIR يشمل جمع الأدلة الرقمية وتحليلها والاستجابة للحوادث بشكل منهجي.',
+        cards:[
+          {tag:'مفهوم', title:'ما هو DFIR؟', text:'Digital Forensics and Incident Response: فهم ما حدث، جمع الأدلة، والتحليل المنظم.', extra:'يحتاج انضباطًا عاليًا في التوثيق.'},
+          {tag:'أدوات', title:'أدوات مشهورة', text:'Volatility، Autopsy، Sleuth Kit، أدوات تحليل السجلات.', extra:'ابدأ بالمفاهيم ثم التطبيقات.'},
+          {tag:'منهجية', title:'سلسلة الأدلة', text:'أي عبث في الدليل قد يفسد قيمته؛ لذلك العمل هنا حساس جدًا.', extra:'التوثيق الدقيق أساس المجال.'}
+        ]
+      },
+      {
+        id:'web-basics', title:'Web Basics — أساسيات الويب', group:'Web', subtitle:'قبل فهم أدوات الويب', intro:'إذا أردت فهم Burp أو غيره، افهم HTTP و الطلب والرد والمتصفح.',
+        cards:[
+          {tag:'HTTP', title:'Request / Response', text:'الويب مبني على طلبات وردود بين العميل والخادم.', extra:'افهم الرؤوس Headers، الحالة Status، والكوكيز.'},
+          {tag:'مفاهيم', title:'URL / Cookies / Sessions', text:'هذه مفاهيم لا بد منها قبل أي عمل ويب.', extra:'بدونها ستضيع في الأدوات.'},
+          {tag:'أداة', title:'curl كمدخل', text:'curl يساعدك على رؤية الويب بشكل أبسط من المتصفح.', code:'curl -I https://example.com', extra:'ممتاز كبداية عملية تعليمية.'}
+        ]
+      },
+      {
+        id:'burp', title:'Burp Suite — منصة فهم تطبيقات الويب', group:'Web', subtitle:'رؤية الطلبات والردود', intro:'Burp Suite من أشهر أدوات الويب لفهم الترافيك والتعامل معه داخل مختبرات مصرح بها.',
+        cards:[
+          {tag:'أداة', title:'ما فائدتها؟', text:'فهم الطلبات والردود، الوكيل، وبعض أدوات التحليل المرتبطة بالويب.', extra:'ابدأ بفهم Proxy وRepeater كمفاهيم عامة.'},
+          {tag:'استخدام', title:'التشغيل', text:'يمكن تشغيلها من كالي مباشرة.', code:'burpsuite', extra:'بعد التشغيل ستحتاج ضبط المتصفح بطريقة صحيحة داخل بيئة التدريب.'},
+          {tag:'ملاحظة', title:'ابدأ بالفهم لا بالعشوائية', text:'تعلم HTTP أولاً ثم انتقل للأداة، لا العكس.', extra:'الأداة تكبر فائدتها عندما تفهم البروتوكول نفسه.'}
+        ]
+      },
+      {
+        id:'wireless', title:'Wireless — أساسيات الشبكات اللاسلكية', group:'Network', subtitle:'مقدمة مفاهيمية', intro:'الشبكات اللاسلكية تحتاج فهم البطاقات، القنوات، الوضعيات، والبروتوكولات.',
+        cards:[
+          {tag:'مفهوم', title:'Monitor Mode', text:'وضعية تتيح للبطاقة رؤية الترافيك بشكل أوسع في بيئات معينة.', extra:'مفهوم مهم لفهم أدوات اللاسلكي.'},
+          {tag:'حزمة', title:'Aircrack-ng', text:'حزمة معروفة لفهم بيئة أدوات اللاسلكي في كالي.', code:'aircrack-ng --help\nairmon-ng\nairodump-ng wlan0', extra:'تعلمها داخل مختبراتك فقط.'},
+          {tag:'أساس', title:'الفهم أولاً', text:'ابدأ بالبروتوكولات والمصطلحات قبل أي تجربة عملية.', extra:'الفهم يسبق الأداة دائمًا.'}
+        ]
+      },
+      {
+        id:'network-analysis', title:'Traffic Analysis — تحليل الشبكة', group:'Network', subtitle:'شاهد ما يحدث', intro:'تحليل الشبكة يعلّمك كيف تتحرك البيانات فعليًا.',
+        cards:[
+          {tag:'رسومي', title:'Wireshark', text:'واجهة قوية لتحليل الحزم.', code:'wireshark', extra:'مثالي لفهم البروتوكولات بصريًا.'},
+          {tag:'طرفية', title:'tcpdump', text:'أداة خفيفة وقوية من الطرفية.', code:'tcpdump -i eth0\ntcpdump -i wlan0 port 80', extra:'ممتازة للمراقبة السريعة.'},
+          {tag:'منهجية', title:'ماذا تراقب؟', text:'العناوين، المنافذ، البروتوكولات، الأنماط، وتكرار الأحداث.', extra:'ابنِ أسئلة واضحة قبل التقاط البيانات.'}
+        ]
+      },
+      {
+        id:'nmap', title:'Nmap — الاستكشاف والتحليل', group:'Tools', subtitle:'من أشهر أدوات كالي', intro:'Nmap أداة شهيرة للاستكشاف وفهم الخدمات في بيئة مصرح بها.',
+        cards:[
+          {tag:'بداية', title:'الفكرة العامة', text:'تفهمك ما هي المنافذ والخدمات الظاهرة من منظور شبكي.', extra:'ابدأ بالفهم لا بالضغط على الخيارات.'},
+          {tag:'أمثلة', title:'أوامر شائعة', text:'أمثلة تعليمية على التشغيل.', code:'nmap 192.168.1.10\nnmap -sV 192.168.1.10\nnmap -A 192.168.1.10', extra:'استخدمه فقط ضمن نطاق مصرح به.'},
+          {tag:'نصيحة', title:'كيف تتعلمه؟', text:'افهم TCP/UDP والمنافذ والخدمات أولًا، ثم ابدأ مع Nmap.', extra:'هكذا ستعرف معنى النتائج.'}
+        ]
+      },
+      {
+        id:'metasploit', title:'Metasploit — منصة تعليمية مشهورة', group:'Tools', subtitle:'مفهوم قبل التطبيق', intro:'منصة معروفة جدًا في كالي، لكنها تحتاج أساسيات قوية قبل التعامل معها.',
+        cards:[
+          {tag:'تشغيل', title:'msfconsole', text:'الدخول إلى المنصة.', code:'msfconsole', extra:'لا تتعامل معها قبل فهم الشبكات والخدمات والبيئة التدريبية.'},
+          {tag:'مبدأ', title:'لماذا مشهورة؟', text:'لأنها تجمع مفاهيم كثيرة في منصة واحدة داخل مختبرات تعليمية.', extra:'لكنها ليست بديلًا عن الفهم الحقيقي.'},
+          {tag:'منهج', title:'ابدأ من المختبر', text:'تعلمها داخل لاب تدريبي منظم ومصرح به فقط.', extra:'البيئة التدريبية أهم من الأداة نفسها.'}
+        ]
+      },
+      {
+        id:'password-tools', title:'Password Tools — أدوات كلمات المرور', group:'Tools', subtitle:'فهم حساس يحتاج مسؤولية', intro:'هذا المجال حساس ويجب أن يظل داخل بيئة تعليمية أو مصرح بها.',
+        cards:[
+          {tag:'أداة', title:'John the Ripper', text:'أداة معروفة تعليمياً في مجال كلمات المرور.', code:'john --help', extra:'ابدأ بقراءة التوثيق والمفاهيم أولاً.'},
+          {tag:'أداة', title:'Hydra', text:'أداة مشهورة تعليمياً في اختبارات المصادقة داخل البيئات المصرح بها.', code:'hydra -h', extra:'لا تستخدمها عشوائيًا.'},
+          {tag:'مبدأ', title:'الأخلاقيات', text:'بدون تصريح، هذا المسار ليس مقبولًا. استخدمه فقط داخل مختبرك أو الأنظمة المصرح بها.', extra:'الأخلاق جزء من الاحتراف.'}
+        ]
+      },
+      {
+        id:'web-tools', title:'Web Tools — أدوات ويب مشهورة', group:'Tools', subtitle:'تعرف على الفئات', intro:'الويب مجال واسع، والأدوات ليست بديلاً عن فهم HTTP وتطبيقات الويب.',
+        cards:[
+          {tag:'فحص', title:'Nikto', text:'فحص ويب أساسي لبعض الإعدادات والمشاكل المعروفة.', code:'nikto -h http://target', extra:'تعرف ما الذي تبحث عنه قبل التشغيل.'},
+          {tag:'تعداد', title:'Gobuster / Dirb', text:'استكشاف المسارات والأدلة في الويب داخل بيئة مصرح بها.', code:'gobuster dir -u http://target -w wordlist.txt\ndirb http://target', extra:'مفيد في المختبرات.'},
+          {tag:'تحليل', title:'Burp + curl', text:'رؤية الطلبات والردود بشكل أوضح.', extra:'ابدأ بالمفاهيم ثم الأدوات.'}
+        ]
+      },
+      {
+        id:'osint-tools', title:'OSINT Tools — أدوات جمع المعلومات', group:'Tools', subtitle:'تعرف على الفئات', intro:'أدوات OSINT تساعد في تنظيم وتجميع وتحليل المعلومات العامة.',
+        cards:[
+          {tag:'أداة', title:'Maltego', text:'عرض وربط الكيانات والعلاقات بصريًا.', extra:'مهم لفهم الربط وليس فقط الجمع.'},
+          {tag:'أداة', title:'recon-ng', text:'إطار يساعد على تنظيم عمليات التجميع المفتوح.', extra:'ابدأ بالمفهوم ثم الأداة.'},
+          {tag:'أداة', title:'SpiderFoot', text:'منصات مساعدة للتجميع والتحليل المفتوح.', extra:'تحقق من النتائج دائمًا.'}
+        ]
+      },
+      {
+        id:'dfir-tools', title:'DFIR Tools — أدوات التحليل الجنائي', group:'Tools', subtitle:'تعرف على المشهد', intro:'التحليل الجنائي مجال يحتاج هدوءًا ودقة ومنهجية.',
+        cards:[
+          {tag:'ذاكرة', title:'Volatility', text:'أداة معروفة لتحليل الذاكرة ضمن بيئات تدريبية وتحقيقية.', extra:'افهم الذاكرة والعمليات أولًا.'},
+          {tag:'أقراص', title:'Autopsy / Sleuth Kit', text:'أدوات تحليل ومراجعة أدلة رقمية.', extra:'ممتازة لفهم الملفات والبيانات الوصفية.'},
+          {tag:'منهجية', title:'التوثيق', text:'بدون توثيق منضبط قد تضيع قيمة العمل كله.', extra:'السلسلة التحقيقية مهمة جدًا.'}
+        ]
+      },
+      {
+        id:'roadmap', title:'Roadmap — خارطة طريق الأمن السيبراني', group:'Learning', subtitle:'حتى تتعلم بشكل منطقي', intro:'التعلم العشوائي يشتت. المسار المنظم يبنيك أسرع.',
+        cards:[
+          {tag:'1', title:'لينكس أولاً', text:'ابدأ بلينكس، الملفات، الأذونات، الخدمات، والشبكات.', extra:'بدون هذا ستتعب مع أدوات كالي.'},
+          {tag:'2', title:'شبكات وويب', text:'افهم HTTP و TCP/IP والمنافذ والكوكيز والجلسات.', extra:'هذه مفاهيم تحملك لاحقًا.'},
+          {tag:'3', title:'برمجة أساسية', text:'تعلم Bash و Python بشكل عملي بسيط.', extra:'الأتمتة ترفع مستواك كثيرًا.'},
+          {tag:'4', title:'أدوات مختارة', text:'ابدأ بأدوات قليلة لكن افهمها جيدًا.', extra:'الجودة أهم من الكثرة.'}
+        ]
+      },
+      {
+        id:'plan-30', title:'30 Day Plan — خطة 30 يوم', group:'Learning', subtitle:'بداية منظمة', intro:'خطة عملية مبدئية تبني لك قاعدة ممتازة.',
+        table:{headers:['اليوم','المهمة'],rows:[['1-3','تثبيت كالي وفهم الواجهة والطرفية'],['4-6','التنقل والملفات والمجلدات'],['7-9','العرض والتحرير والبحث النصي'],['10-12','الصلاحيات والمستخدمون'],['13-15','إدارة الحزم والخدمات'],['16-18','الشبكات الأساسية وSSH'],['19-21','السجلات والعمليات'],['22-24','Bash basics'],['25-27','Python basics للأتمتة'],['28-30','أدوات كالي المختارة + مراجعة']]},
+        cards:[
+          {tag:'مبدأ', title:'لا تستعجل', text:'الهدف ليس إنهاء الأيام فقط، بل بناء فهم حقيقي.', extra:'كرر ما تحتاجه حتى يثبت.'},
+          {tag:'تطبيق', title:'مختبر يومي', text:'طبق كل يوم شيئًا عمليًا داخل بيئة تدريبية.', extra:'الكتابة والتوثيق مهمان جدًا.'}
+        ]
+      },
+      {
+        id:'glossary', title:'Glossary — المصطلحات', group:'Learning', subtitle:'افهم اللغة نفسها', intro:'المصطلحات تفتح لك أبواب الفهم السريع.',
+        table:{headers:['المصطلح','المعنى المبسط'],rows:[['CLI','واجهة الأوامر'],['GUI','واجهة رسومية'],['Kernel','نواة النظام'],['Package','حزمة برنامج'],['Service','خدمة تعمل في النظام'],['Port','منفذ شبكي'],['Log','سجل أحداث'],['OSINT','استخبارات مفتوحة المصدر'],['DFIR','تحليل جنائي واستجابة للحوادث'],['Shell','بيئة تنفيذ الأوامر']]}
+      },
+      {
+        id:'faq', title:'FAQ — الأسئلة الشائعة', group:'Learning', subtitle:'إجابات سريعة على الأسئلة المهمة', intro:'هذه أكثر الأسئلة التي تتكرر عند البداية.',
+        cards:[
+          {tag:'سؤال', title:'هل كالي مناسب للمبتدئ؟', text:'نعم، إذا استخدمته كبيئة تعلم منظمة، وليس كأداة استعراض.', extra:'ابدأ من الأساسيات أولاً.'},
+          {tag:'سؤال', title:'هل أبدأ بالأدوات مباشرة؟', text:'لا، ابدأ بلينكس، الشبكات، الويب، ثم الأدوات.', extra:'الأساس يوفر عليك كثيرًا لاحقًا.'},
+          {tag:'سؤال', title:'هل أحتاج برمجة؟', text:'نعم، Bash وPython على الأقل مفيدان جدًا.', extra:'لكن ليس شرطًا أن تبدأ بهما أول يوم.'},
+          {tag:'سؤال', title:'ما أفضل طريقة للتعلم؟', text:'تعلم منظم + مختبر + تدوين + مراجعة.', extra:'هذه المعادلة الأقوى.'}
+        ]
+      },
+      {
+        id:'cheatsheet', title:'Cheatsheet — الملخص السريع', group:'Cheatsheet', subtitle:'أهم الأوامر في صفحة واحدة',
+        table:{headers:['الأمر','الوظيفة','مثال'],rows:[['pwd','المجلد الحالي','pwd'],['ls -la','عرض كل الملفات','ls -la'],['cd','التنقل','cd /etc'],['mkdir','إنشاء مجلد','mkdir test'],['touch','إنشاء ملف','touch a.txt'],['cp -r','نسخ مجلد','cp -r src dst'],['mv','نقل / إعادة تسمية','mv old new'],['rm -r','حذف مجلد','rm -r folder'],['cat','عرض ملف','cat file.txt'],['nano','تحرير','nano file.txt'],['chmod 755','صلاحيات','chmod 755 app.sh'],['chown','ملكية','chown user:file'],['find','بحث','find / -name "*.log"'],['grep','بحث نصي','grep root /etc/passwd'],['ps aux','عمليات','ps aux'],['ip a','شبكة','ip a'],['systemctl','خدمات','systemctl status ssh'],['journalctl','سجلات','journalctl -u ssh'],['curl','طلبات','curl -I https://site'],['ssh','اتصال','ssh user@host']]}
+      },
+      {
+        id:'mindset', title:'Mindset — العقلية الاحترافية', group:'Learning', subtitle:'الفرق بين المبتدئ والمحترف', intro:'الاحتراف ليس كثرة أوامر فقط، بل طريقة تفكير ومنهجية.',
+        cards:[
+          {tag:'فهم', title:'الفهم قبل الأداة', text:'اسأل: ما الذي يحدث؟ لماذا؟ ما المتوقع؟', extra:'لا تجعل الأداة تقودك بلا فهم.'},
+          {tag:'توثيق', title:'دوّن كل شيء', text:'سجّل الأوامر، النتائج، الأخطاء، وما تعلمته.', extra:'التوثيق يصنع الفرق.'},
+          {tag:'أخلاق', title:'اعمل بمسؤولية', text:'الاحتراف يعني التزامًا أخلاقيًا وقانونيًا دائمًا.', extra:'هذا جزء من الهوية المهنية.'}
+        ]
+      },
+      {
+        id:'resources', title:'Resources — مصادر التعلم', group:'Learning', subtitle:'كيف تكمل بعد هذا الموقع؟', intro:'هذا الموقع بداية قوية، لكن التطور يحتاج استمرارًا وممارسة.',
+        cards:[
+          {tag:'تعلم', title:'وثّق وتدرّب', text:'كرر الأوامر والمفاهيم داخل بيئة تدريبية وارجع للملاحظات.', extra:'المهارة تأتي من التكرار الذكي.'},
+          {tag:'مسار', title:'اختر تخصصًا', text:'شبكات، ويب، DFIR، OSINT، أو Linux Admin؛ ثم تعمق تدريجيًا.', extra:'التعمق المنظم أقوى من التشتت.'},
+          {tag:'قناة', title:'تابع القناة', text:'قناتك على تليجرام مكان ممتاز لجمع المحتوى العربي المرتبط بالموضوع.', extra:'استمر بالنشر المنظم وستبني مرجعًا قويًا.'}
+        ]
+      }
     ];
 
-    function escapeHtml(str){
-      return str
-        .replaceAll('&','&amp;')
-        .replaceAll('<','&lt;')
-        .replaceAll('>','&gt;');
+    function addExtraSections(){
+      const extras = [
+        'Nuclei — فحص القوالب','SQLMap — أداة ويب مشهورة','Recon-ng — إطار OSINT','Maltego — ربط الكيانات','Autopsy — تحليل أدلة','Volatility — تحليل ذاكرة','Git Basics — أساسيات Git','System Hardening — تقوية النظام','Backups — النسخ الاحتياطي','Aliases — اختصارات الطرفية','Shell History — تاريخ الأوامر','Environment Paths — PATH والمتغيرات','SSH Keys — مفاتيح SSH','Firewall Basics — أساسيات الجدار الناري','Processes Tree — شجرة العمليات','Package Repos — المستودعات','Virtual Environments — البيئات المعزولة','Note Taking — تدوين الملاحظات','Documentation — التوثيق','Habit Building — بناء العادة'
+      ];
+      extras.forEach((name, idx)=>{
+        sections.push({
+          id:'extra-'+(idx+1),
+          title:name,
+          group:'Extras',
+          subtitle:'قسم إضافي مفيد',
+          intro:'هذا قسم إضافي لتوسيع الموقع وجعله مرجعًا أوسع. ركّز على المفهوم العام ثم ابحث وطبّق عمليًا داخل بيئة آمنة ومنظمة.',
+          cards:[
+            {tag:'مقدمة', title:'الفكرة الأساسية', text:'افهم هذا المحور على مستوى المفهوم، متى تحتاجه، وكيف يرتبط بباقي الأجزاء داخل لينكس وكالي.', extra:'الترابط بين المفاهيم أهم من الحفظ المنفصل.'},
+            {tag:'تعلم', title:'كيف تتعامل معه؟', text:'ابدأ بالتوثيق، ثم المفهوم، ثم أمثلة بسيطة، ثم مختبر تدريجي.', extra:'هذا الأسلوب يبني فهمًا طويل الأمد.'}
+          ]
+        });
+      });
     }
+    addExtraSections();
 
-    function termTemplate(code, label){
+    const sectionsContainer = document.getElementById('sectionsContainer');
+    const toc = document.getElementById('toc');
+    const topTabs = document.getElementById('topTabs');
+
+    function terminalBlock(code=''){
+      if(!code) return '';
+      const safe = code.replace(/</g,'&lt;').replace(/>/g,'&gt;');
       return `
         <div class="terminal">
-          <div class="term-top">
-            <span>${label}</span>
-            <div class="term-dots">
-              <span class="dot green"></span>
-              <span class="dot yellow"></span>
-              <span class="dot red"></span>
-            </div>
-          </div>
-          <div class="term-code-wrap">
-            <pre class="term-code">${escapeHtml(code)}</pre>
-            <button class="copy-btn" onclick="copyCode(this)">COPY</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function render(){
-      sectionData.forEach((s, i) => {
-        const id = `sec-${i+1}`;
-
-        const nav = document.createElement('button');
-        nav.className = 'nav-btn';
-        nav.dataset.target = id;
-        nav.innerHTML = `<span>${s.title}</span><span>${String(i+1).padStart(2,'0')}</span>`;
-        nav.onclick = () => openSection(id, nav);
-        navList.appendChild(nav);
-
-        if (quickTitles.includes(s.title)) {
-          const q = document.createElement('button');
-          q.className = 'toolbtn';
-          q.textContent = s.title;
-          q.onclick = () => openSection(id, nav);
-          topQuick.appendChild(q);
-        }
-
-        const card = document.createElement('article');
-        card.className = 'section-card';
-        card.id = id;
-        card.dataset.search = `${s.title} ${s.subtitle} ${s.intro} ${s.bullets.join(' ')} ${s.notes} ${s.cat}`.toLowerCase();
-
-        card.innerHTML = `
-          <div class="section-top">
-            <div class="section-top-left">
-              <div class="index-badge">${String(i+1).padStart(2,'0')}</div>
-              <div class="title-group">
-                <h3>${s.title}</h3>
-                <p>${s.subtitle}</p>
-              </div>
-              <span class="cat-badge">${s.cat}</span>
-            </div>
-            <button class="expand-btn" onclick="toggleCard(this)">OPEN</button>
-          </div>
-
-          <div class="section-body">
-            <p class="section-intro">${s.intro}</p>
-
-            <div class="deep-grid">
-              <div class="box">
-                <h4>Key Points</h4>
-                <ul>${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-              </div>
-
-              <div class="box">
-                <h4>Professional Note</h4>
-                <p class="para">${s.notes}</p>
-              </div>
-            </div>
-
-            <div class="deep-grid">
-              <div class="box">
-                <h4>Install / Setup</h4>
-                ${termTemplate(s.install, 'install / setup')}
-              </div>
-
-              <div class="box">
-                <h4>Safe Commands</h4>
-                ${termTemplate(s.commands, 'safe commands')}
-              </div>
-            </div>
-          </div>
-        `;
-
-        sectionsContainer.appendChild(card);
-      });
-    }
-
-    function openSection(id, navButton){
-      const card = document.getElementById(id);
-      if(!card) return;
-
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if(navButton) navButton.classList.add('active');
-
-      document.querySelectorAll('.section-card').forEach(c => {
-        if(c !== card) c.classList.remove('open');
-      });
-
-      card.classList.add('open');
-      card.scrollIntoView({behavior:'smooth', block:'start'});
-
-      const btn = card.querySelector('.expand-btn');
-      if(btn){
-        btn.textContent = 'OPENED';
-        setTimeout(() => {
-          if(card.classList.contains('open')) btn.textContent = 'CLOSE';
-        }, 350);
-      }
-    }
-
-    function toggleCard(button){
-      const card = button.closest('.section-card');
-      if(!card) return;
-
-      const open = card.classList.contains('open');
-      if(open){
-        card.classList.remove('open');
-        button.textContent = 'OPEN';
-      } else {
-        card.classList.add('open');
-        button.textContent = 'CLOSE';
-      }
-    }
-
-    function copyCode(button){
-      const code = button.parentElement.querySelector('.term-code');
-      if(!code) return;
-
-      navigator.clipboard.writeText(code.innerText).then(() => {
-        const old = button.textContent;
-        button.textContent = 'COPIED';
-        setTimeout(() => button.textContent = old, 1200);
-      }).catch(() => {
-        alert('تعذر النسخ');
-      });
-    }
-
-    render();
-
-    const sidebarSearch = document.getElementById('sidebarSearch');
-    sidebarSearch.addEventListener('input', () => {
-      const term = sidebarSearch.value.trim().toLowerCase();
-      const cards = document.querySelectorAll('.section-card');
-      const navs = document.querySelectorAll('.nav-btn');
-
-      cards.forEach((card, i) => {
-        const show = term === '' || card.dataset.search.includes(term);
-        card.classList.toggle('hidden', !show);
-        navs[i].style.display = show ? '' : 'none';
-      });
-    });
-
-    const statusTexts = [
-      "root@kali:~# deep guide online",
-      "root@kali:~# linux • system • network • web",
-      "root@kali:~# tools and notes loaded",
-      "root@kali:~# safe lab mode active",
-      "root@kali:~# professional learning flow ready"
-    ];
-    let statusIndex = 0;
-    setInterval(() => {
-      statusIndex = (statusIndex + 1) % statusTexts.length;
-      document.getElementById('typingStatus').textContent = statusTexts[statusIndex];
-    }, 2600);
-
-    const mobileToggle = document.getElementById('mobileToggle');
-    const sidebar = document.getElementById('sidebar');
-    mobileToggle.addEventListener('click', () => {
-      sidebar.classList.toggle('show');
-    });
-
-    const canvas = document.getElementById('matrix');
-    const ctx = canvas.getContext('2d');
-
-    function resizeCanvas(){
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-
-    const chars = "01アイウエオカキクケコサシスセソABCDEFGHIJKLMNOPQRSTUVWXYZ$#@%&*";
-    const fontSize = 14;
-    let columns = Math.floor(window.innerWidth / fontSize);
-    let drops = Array(columns).fill(1);
-
-    function drawMatrix(){
-      ctx.fillStyle = "rgba(4, 7, 8, 0.08)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#00ff84";
-      ctx.font = fontSize + "px Share Tech Mono";
-
-      for(let i = 0; i < drops.length; i++){
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-        if(drops[i] * fontSize > canvas.height && Math.random() > 0.975){
-          drops[i] = 0;
-        }
-        drops[i]++;
-      }
-    }
-    setInterval(drawMatrix, 46);
-
-    window.addEventListener('resize', () => {
-      resizeCanvas();
-      columns = Math.floor(window.innerWidth / fontSize);
-      drops = Array(columns).fill(1);
-      if(window.innerWidth > 1100){
-        sidebar.classList.remove('show');
-      }
-    });
-
-    setTimeout(() => {
-      const firstNav = document.querySelector('.nav-btn');
-      if(firstNav) firstNav.click();
-    }, 200);
-  </script>
-</body>
-  </html>
+          <div class="terminal-top"><span>terminal</span><div class="dots"><span class="d r"></span><span class="d y"></span><span class="d g"></span></div></div>
+          <
