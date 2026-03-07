@@ -547,14 +547,8 @@
     }
     addExtraSections();
 
-    const sectionsContainer = document.getElementById('sectionsContainer');
-    const toc = document.getElementById('toc');
-    const topTabs = document.getElementById('topTabs');
-
-    function terminalBlock(code=''){
-      if(!code) return '';
-      const safe = code.replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      return `
-        <div class="terminal">
-          <div class="terminal-top"><span>terminal</span><div class="dots"><span class="d r"></span><span class="d y"></span><span class="d g"></span></div></div>
-          <
+    // Advanced V2 sections (deeper cybersecurity topics)
+    function addAdvancedSections(){
+      const advanced = [
+        {id:'web-deep',title:'Deep Web Concepts — مفاهيم الويب المتقدمة',group:'Advanced',subtitle:'فهم عميق للويب',intro:'لفهم أدوات اختبار تطبيقات الويب يجب فهم البنية الداخلية لبروتوكول HTTP وآلية الجلسات والمصادقة ورؤوس الطلبات والاستجابات.',cards:[
+          {tag:'HTTP',title:'HTTP Structure',text:'يتكون الطلب من method و path و headers و body. الاستجابة تحتوي status code و headers و body.',extra:'فهم هذه
