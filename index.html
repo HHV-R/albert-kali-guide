@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kali Linux Arabic Master Guide | Albert Gonzalez</title>
+  <title>Kali Linux Arabic Pro Guide | Albert Gonzalez</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -18,7 +18,6 @@
       --green:#00ff84;
       --green2:#00d46d;
       --cyan:#00d9ff;
-      --blue:#65b9ff;
       --yellow:#ffd54f;
       --red:#ff6666;
       --text:#ddfff4;
@@ -26,8 +25,7 @@
       --dim:#6f8f86;
       --glow:0 0 18px rgba(0,255,132,.12);
       --glow-strong:0 0 28px rgba(0,255,132,.22);
-      --radius:18px;
-      --sidebar:300px;
+      --sidebar:320px;
     }
 
     *{margin:0;padding:0;box-sizing:border-box}
@@ -362,6 +360,11 @@
       animation:pulse 1.6s infinite;
     }
 
+    @keyframes pulse{
+      0%,100%{transform:scale(1);opacity:1}
+      50%{transform:scale(.8);opacity:.7}
+    }
+
     .warn,.safe{
       border-radius:16px;
       padding:15px 16px;
@@ -403,7 +406,7 @@
       font-family:'Tajawal',sans-serif;
     }
 
-    .toolbtn:hover,.toolbtn.active{
+    .toolbtn:hover{
       color:var(--green);
       border-color:rgba(0,255,132,.32);
       transform:translateY(-2px);
@@ -562,15 +565,16 @@
 
     .section-intro{
       color:#ddfff4;
-      line-height:1.95;
+      line-height:2;
       margin-bottom:14px;
       font-size:15px;
     }
 
-    .grid{
+    .deep-grid{
       display:grid;
-      grid-template-columns:1.05fr .95fr;
+      grid-template-columns:1fr 1fr;
       gap:14px;
+      margin-bottom:14px;
     }
 
     .box{
@@ -598,12 +602,19 @@
       margin-bottom:2px;
     }
 
+    .para{
+      color:#defff4;
+      line-height:2;
+      font-size:14px;
+    }
+
     .terminal{
       border:1px solid rgba(20,52,58,.95);
       border-radius:12px;
       overflow:hidden;
       background:#03090a;
       box-shadow:inset 0 0 18px rgba(0,0,0,.48);
+      margin-top:12px;
     }
 
     .term-top{
@@ -723,7 +734,7 @@
     }
 
     @media (max-width:860px){
-      .grid{grid-template-columns:1fr}
+      .deep-grid{grid-template-columns:1fr}
     }
 
     @media (max-width:640px){
@@ -740,22 +751,22 @@
       <div class="brand">
         <div class="ascii">KALI</div>
         <div class="name">Albert Gonzalez</div>
-        <p>موقع عربي احترافي لكالي لينكس من الصفر إلى مستوى قوي، بتصميم خبير وتنقل كامل بين أكثر من 50 قسم.</p>
+        <p>نسخة معمقة: شرح أوسع، أساسيات قوية، أدوات رئيسية، تنصيب وأوامر آمنة، وتنظيم يشبه شغل الخبراء.</p>
       </div>
 
       <div class="search-box">
         <span>🔎</span>
-        <input id="sidebarSearch" type="text" placeholder="ابحث عن قسم...">
+        <input id="sidebarSearch" type="text" placeholder="ابحث عن قسم أو أداة...">
       </div>
 
       <div class="side-stats">
-        <div class="mini"><div class="n" id="secCount">55</div><div class="t">قسم</div></div>
-        <div class="mini"><div class="n">100%</div><div class="t">منظم</div></div>
-        <div class="mini"><div class="n">AR</div><div class="t">عربي</div></div>
+        <div class="mini"><div class="n" id="secCount">0</div><div class="t">قسم</div></div>
+        <div class="mini"><div class="n">DEEP</div><div class="t">شرح</div></div>
+        <div class="mini"><div class="n">SAFE</div><div class="t">أوامر</div></div>
         <div class="mini"><div class="n">PRO</div><div class="t">واجهة</div></div>
       </div>
 
-      <div class="menu-title">sections</div>
+      <div class="menu-title">navigation</div>
       <div class="nav-list" id="navList"></div>
     </aside>
 
@@ -767,37 +778,36 @@
       <section class="hero">
         <div class="hero-grid">
           <div>
-            <h1>موسوعة كالي لينكس العربية الاحترافية</h1>
+            <h1>دليل كالي لينكس الاحترافي المعمّق</h1>
             <p>
-              هذا الموقع يبني لك دليلًا منظمًا يبدأ من الأساسيات إلى المستوى المتقدم في Kali Linux:
-              التنصيب، المختبر الافتراضي، إدارة الملفات، الصلاحيات، النظام، الشبكات، الويب، Bash، Python،
-              الأدوات المشهورة، DFIR، OSINT، السجلات، سير العمل، وخطة تطور واضحة.
+              هذه النسخة مصممة حتى تكون أعمق من النسخ السابقة: كل قسم فيه شرح أوضح، وكل أداة رئيسية فيها
+              تعريف، متى تستخدمها، طريقة تنصيبها، أوامر آمنة للتأكد من عملها، وملاحظات احترافية.
             </p>
             <p>
-              كل الأقسام تعمل، وكل قسم يفتح بتفاصيله، مع تنقل جانبي، بحث، ونسخ للأوامر.
-              الهدف هو بناء **موقع يبدو مصمم على يد خبير** ويعطي المتعلم أساسًا قويًا ومنظمًا.
+              ستبدأ من الصفر: بيئة التعلم، أساسيات لينكس، النظام، الشبكات، الويب، السكربتات، ثم الأدوات والتخصصات.
+              الهدف ليس مجرد عرض أسماء، بل بناء فهم فعلي ومنهجي.
             </p>
             <div class="hero-tags">
-              <span class="hero-tag">KALI LINUX</span>
-              <span class="hero-tag">ARABIC MASTER GUIDE</span>
-              <span class="hero-tag">55 SECTIONS</span>
-              <span class="hero-tag">SAFE LAB</span>
+              <span class="hero-tag">DEEP EXPLANATIONS</span>
+              <span class="hero-tag">SAFE COMMANDS</span>
+              <span class="hero-tag">TOOLS + INSTALL</span>
+              <span class="hero-tag">FROM ZERO</span>
               <span class="hero-tag">PRO DESIGN</span>
             </div>
           </div>
 
           <div class="hero-panels">
             <div class="panel">
-              <h3>WHAT YOU GET</h3>
-              <p>55 قسمًا تعليميًا، تنقل كامل، بحث مباشر، أوامر قابلة للنسخ، تصميم احترافي، وقسم تليجرام.</p>
+              <h3>WHAT IS INSIDE</h3>
+              <p>أساسيات، نظام، ملفات، شبكات، ويب، Bash، Python، Git، أدوات كالي، DFIR، OSINT.</p>
             </div>
             <div class="panel">
-              <h3>LEARNING STYLE</h3>
-              <p>تعلم منظم: افهم لينكس أولاً، ثم الشبكات والويب والنظام، وبعدها الأدوات والتخصصات.</p>
+              <h3>TOOLS STYLE</h3>
+              <p>تعريف الأداة + التنصيب + أوامر آمنة + ملاحظات عملية + توجيه احترافي.</p>
             </div>
             <div class="panel">
               <h3>IMPORTANT</h3>
-              <p>هذا المحتوى تعليمي وآمن. لا توجد تعليمات هجومية ضارة أو استغلالات فعلية داخل الموقع.</p>
+              <p>لن أضع خطوات هجومية ضارة. الأوامر هنا تعليمية وآمنة ومناسبة للمختبرات القانونية.</p>
             </div>
           </div>
         </div>
@@ -805,117 +815,299 @@
 
       <div class="status-line">
         <div class="status-left">
-          <span class="chip">Kali GNU/Linux</span>
-          <span class="chip">Arabic Guide</span>
-          <span class="chip">55 Sections</span>
-          <span class="chip">Single File</span>
+          <span class="chip">Arabic Pro Guide</span>
+          <span class="chip">Deep Content</span>
+          <span class="chip">Safe Commands</span>
+          <span class="chip">Working Sections</span>
         </div>
         <div class="status-right">
-          <span class="chip" id="typingStatus">root@kali:~# knowledge system online</span>
+          <span class="chip" id="typingStatus">root@kali:~# deep guide online</span>
           <span class="live-dot"></span>
         </div>
       </div>
 
       <div class="warn">
         <strong>تنبيه مهم:</strong>
-        هذا الموقع تعليمي فقط. استخدم Kali Linux داخل مختبرك الشخصي أو في بيئات تملك إذنًا قانونيًا واضحًا لاختبارها.
+        هذا الدليل تعليمي. بعض أدوات كالي مشهورة في الأمن السيبراني، لكن هنا تُعرض بشكل آمن ومهني وضمن سياق مختبرات قانونية فقط.
       </div>
 
       <div class="safe">
-        <strong>ماذا يغطي الموقع؟</strong>
-        من الصفر: المفاهيم، التنصيب، اللينكس، الملفات، الصلاحيات، الحزم، الخدمات، السجلات، الشبكات، الويب، Bash، Python،
-        Git، المختبر، الأدوات المشهورة، DFIR، OSINT، وإدارة سير العمل.
+        <strong>كيف تستفيد منه صح؟</strong>
+        اقرأ من الأعلى للأسفل. لا تنتقل للأدوات قبل فهم لينكس والنظام والشبكات. الفهم قبل التشغيل هو الفرق بين المبتدئ والشخص المحترف.
       </div>
 
       <div class="toolbar" id="topQuick"></div>
 
       <div class="section-head">
-        <h2>Overview — الخريطة العامة</h2>
-        <span>تنقل بين الأقسام وافتح التفاصيل</span>
+        <h2>Deep Structure — الأقسام المعمّقة</h2>
+        <span>افتح القسم المطلوب أو ابحث عنه من الشريط الجانبي</span>
       </div>
 
       <div class="overview-stats">
-        <div class="stat"><div class="num">55</div><div class="txt">قسمًا فعّالًا بتفاصيل قابلة للفتح والإغلاق.</div></div>
-        <div class="stat"><div class="num">AR</div><div class="txt">محتوى عربي منظم ومناسب للتعلم خطوة بخطوة.</div></div>
-        <div class="stat"><div class="num">PRO</div><div class="txt">واجهة احترافية بتصميم تقني قوي وواضح.</div></div>
-        <div class="stat"><div class="num">SAFE</div><div class="txt">محتوى تعليمي آمن بدون استغلالات ضارة.</div></div>
+        <div class="stat"><div class="num">24</div><div class="txt">قسمًا معمّقًا بين أساسيات وأدوات وتخصصات.</div></div>
+        <div class="stat"><div class="num">SAFE</div><div class="txt">الأوامر المعروضة آمنة ومناسبة للتعلم والتحقق.</div></div>
+        <div class="stat"><div class="num">PRO</div><div class="txt">تنسيق يشبه شغل موقع احترافي حقيقي.</div></div>
+        <div class="stat"><div class="num">STEP</div><div class="txt">تعلم تدريجي من الصفر إلى مستوى قوي.</div></div>
       </div>
 
       <div id="sectionsContainer"></div>
 
       <section class="telegram" id="telegramBox">
         <h3>Telegram Channel</h3>
-        <p>اربط الموقع بقناتك حتى يصير عندك موقع + قناة = منظومة تعليمية عربية أقوى.</p>
+        <p>تابع القناة حتى تربط الموقع بالمحتوى المستمر والشروحات والإضافات القادمة.</p>
         <a class="btn" href="https://t.me/KaliLinux_Arabic" target="_blank" rel="noopener noreferrer">الدخول إلى القناة</a>
         <div class="link">https://t.me/KaliLinux_Arabic</div>
       </section>
 
       <footer>
-        Kali Linux Arabic Master Guide • Albert Gonzalez<br>
-        Educational only • Safe lab mindset • Structured learning
+        Kali Linux Arabic Professional Guide • Albert Gonzalez<br>
+        Educational only • Safe lab mindset • Deep structured learning
       </footer>
     </main>
   </div>
 
   <script>
     const sectionData = [
-      {cat:"الأساس",title:"ما هو Kali Linux؟",subtitle:"تعريف عام وبداية صحيحة",intro:"Kali Linux توزيعة مبنية على Debian، مشهورة في مجالات التعلم الأمني، التحليل الجنائي الرقمي، تحليل الشبكات، وإدارة الأدوات. ليست مجرد نظام يحتوي أدوات، بل بيئة يحتاج فهمها إلى أساس قوي في لينكس والشبكات.",bullets:["افهم الهدف من كالي قبل الأدوات","ابدأ بالمختبر الافتراضي أولًا","رتب تعلمك على مراحل","اجعل الفهم قبل التشغيل"],code:"whoami\nhostname\nuname -a"},
-      {cat:"الأساس",title:"لماذا تبدأ بلينكس أولًا؟",subtitle:"القاعدة التي يبنى عليها كل شيء",intro:"لا يمكن الوصول لمستوى قوي في Kali Linux دون أساس جيد في Linux. التعامل مع الملفات، الصلاحيات، الخدمات، والسجلات هو العمود الفقري لأي متعلم جاد.",bullets:["تعلم المجلدات الأساسية","افهم الصلاحيات","تعلم الأوامر اليومية","افهم كيف يعمل النظام"],code:"pwd\nls -la\ncd ~\nid"},
-      {cat:"البيئة",title:"التثبيت داخل VirtualBox",subtitle:"أفضل بداية للمبتدئ",intro:"التعلم داخل جهاز افتراضي يمنحك مرونة، Snapshots، واسترجاعًا سهلًا، لذلك هو أفضل خيار كبداية لمعظم المتعلمين.",bullets:["أنشئ VM منفصلة","خصص RAM وStorage مناسبين","استعمل snapshot قبل أي تغيير كبير","لا تعبث بالنظام الأساسي"],code:"VBoxManage --help"},
-      {cat:"البيئة",title:"التثبيت داخل VMware",subtitle:"خيار قوي ومريح",intro:"VMware خيار ممتاز أيضًا، خاصة لمن يفضله في الأداء أو الواجهة. المهم هو بناء بيئة آمنة ومنظمة.",bullets:["اختر شبكة NAT أو Internal حسب الهدف","خذ نسخة احتياطية","رتب أسماء الأجهزة الافتراضية","افصل بيئة التدريب عن العمل"],code:"vmrun -T ws list"},
-      {cat:"البيئة",title:"فهم Snapshots",subtitle:"استرجاع سريع وآمن",intro:"الـ Snapshot نقطة حفظ لحالة الجهاز الافتراضي. استخدمها قبل تثبيت أدوات كثيرة أو تعديل إعدادات حساسة.",bullets:["لقطة قبل التحديثات","لقطة قبل الأدوات الجديدة","لقطة قبل التجارب الكبيرة","استرجاع سريع عند الخطأ"],code:"# Snapshot concept only"},
-      {cat:"الملفات",title:"بنية ملفات لينكس",subtitle:"الجذر والمجلدات الأساسية",intro:"افهم مجلدات / و /home و /etc و /var و /tmp و /usr و /opt. هذا يختصر عليك وقتًا كبيرًا عند قراءة شروحات أو التعامل مع النظام.",bullets:["/ للجذر","/etc للإعدادات","/var للسجلات والبيانات المتغيرة","/home لملفات المستخدم"],code:"ls /\nls /etc\nls /var\nls /home"},
-      {cat:"الملفات",title:"أوامر التنقل الأساسية",subtitle:"pwd و ls و cd",intro:"هذه الأوامر يجب أن تصبح طبيعية بالنسبة لك. ستستخدمها يوميًا في كل شيء تقريبًا.",bullets:["pwd لمكانك الحالي","ls لعرض المحتوى","cd للتنقل","ls -la لعرض الملفات المخفية"],code:"pwd\nls\nls -la\ncd /etc\ncd ..\ncd ~"},
-      {cat:"الملفات",title:"إنشاء الملفات والمجلدات",subtitle:"mkdir و touch",intro:"رتّب ملفاتك ومشاريعك ومختبرك من أول يوم. التنظيم جزء من الاحتراف.",bullets:["استعمل mkdir للمجلدات","استعمل touch للملفات","أنشئ هيكل واضح للمشاريع","رتب notes و scripts و reports"],code:"mkdir -p ~/labs/week1\ntouch notes.txt\nmkdir project"},
-      {cat:"الملفات",title:"نسخ ونقل وحذف",subtitle:"cp و mv و rm",intro:"هذه العمليات مهمة جدًا، لكن يجب استخدامها بحذر خاصة عند الصلاحيات العالية.",bullets:["cp للنسخ","mv للنقل وإعادة التسمية","rm للحذف","تجنب الحذف غير المقصود"],code:"cp file.txt backup.txt\nmv old.txt new.txt\nrm file.txt\nrm -r folder"},
-      {cat:"الملفات",title:"عرض الملفات النصية",subtitle:"cat و less و head و tail",intro:"عرض الملفات جزء أساسي من قراءة الإعدادات والسجلات والنتائج.",bullets:["cat للعرض السريع","less للملفات الكبيرة","head للبداية","tail للنهاية"],code:"cat file.txt\nless /var/log/syslog\nhead -20 file.txt\ntail -f log.txt"},
-      {cat:"الملفات",title:"البحث داخل الملفات",subtitle:"grep و find و locate",intro:"البحث يوفر وقتًا هائلًا. كلما كبر المختبر والمشاريع، زادت أهمية هذه الأدوات.",bullets:["grep للنصوص","find للملفات","locate للبحث السريع","اجمع بينها بذكاء"],code:"grep \"root\" /etc/passwd\nfind /home -name \"*.txt\"\nlocate nmap"},
-      {cat:"التحرير",title:"محرر nano",subtitle:"أسهل محرر للمبتدئ",intro:"nano مناسب جدًا كبداية لتحرير الملفات بسرعة وبدون تعقيد.",bullets:["سهل وسريع","حفظ وخروج واضح","مناسب للتعديل السريع","جيّد للمبتدئ"],code:"nano file.txt"},
-      {cat:"التحرير",title:"محرر vim",subtitle:"أقوى مع التعود",intro:"vim محبوب عند كثير من المحترفين بسبب السرعة والمرونة. يحتاج تعودًا لكنه قوي جدًا.",bullets:["وضع إدخال","وضع أوامر","حفظ وخروج","التعود عليه مفيد"],code:"vim file.txt\n# i\n# Esc\n# :wq"},
-      {cat:"الصلاحيات",title:"فهم rwx",subtitle:"القراءة والكتابة والتنفيذ",intro:"الصلاحيات من أهم ما يميز لينكس. افهم معنى r و w و x للمالك والمجموعة والآخرين.",bullets:["r للقراءة","w للكتابة","x للتنفيذ","افهم الفرق بين الملف والمجلد"],code:"ls -l"},
-      {cat:"الصلاحيات",title:"chmod",subtitle:"تعديل الصلاحيات",intro:"استخدم chmod بحذر ووعي، لأنه يغيّر من يمكنه قراءة الملف أو تنفيذه أو تعديله.",bullets:["755 شائع للسكربتات","644 شائع للملفات النصية","استعمل +x للتنفيذ","افهم قبل التغيير"],code:"chmod 755 script.sh\nchmod +x script.sh\nchmod 644 notes.txt"},
-      {cat:"الصلاحيات",title:"chown و chgrp",subtitle:"الملكية والمجموعة",intro:"تغيير المالك والمجموعة مهم جدًا في الإدارة الصحيحة للملفات والخدمات.",bullets:["افهم المالك","افهم المجموعة","لا تعدّل عشوائيًا","راجع النتائج"],code:"chown user:user file.txt\nchgrp staff file.txt"},
-      {cat:"الصلاحيات",title:"umask",subtitle:"الصلاحيات الافتراضية",intro:"umask يحدد ما يتم حجبه من الصلاحيات عند إنشاء ملفات ومجلدات جديدة.",bullets:["افهم القيمة الحالية","جرّب ضمن المختبر","لا تغيّر بلا فهم","ينفع للإدارة المنظمة"],code:"umask\numask 027"},
-      {cat:"النظام",title:"هوية النظام",subtitle:"whoami و id و uname",intro:"هذه الأوامر مهمة لمعرفة من أنت على النظام وما هي البيئة الحالية.",bullets:["whoami للمستخدم","id للهوية والمجموعات","uname للنواة","hostname لاسم الجهاز"],code:"whoami\nid\nuname -a\nhostname"},
-      {cat:"النظام",title:"العمليات",subtitle:"ps و top و htop",intro:"فهم العمليات واستهلاك الموارد خطوة أساسية لفهم سلوك النظام.",bullets:["ps لعرض العمليات","top للمراقبة","htop لواجهة أوضح","تتبع ما يستهلك الجهاز"],code:"ps aux\ntop\nhtop"},
-      {cat:"النظام",title:"إيقاف العمليات",subtitle:"kill و pkill و killall",intro:"إيقاف العمليات يجب أن يتم بعناية، خصوصًا إذا كانت خدمة أو برنامجًا مهمًا.",bullets:["اعرف الـ PID أولاً","لا تستخدم -9 بلا داع","افهم اسم العملية","راقب النتيجة"],code:"kill 1234\nkillall firefox\npkill -f python"},
-      {cat:"النظام",title:"إدارة الحزم",subtitle:"apt و dpkg",intro:"إدارة البرامج والحزم جزء يومي من استخدام كالي. حافظ على النظام منظمًا وخفيفًا.",bullets:["apt update قبل التثبيت","لا تثبّت كل شيء","افهم remove و purge","راجع الحزم المثبتة"],code:"sudo apt update\nsudo apt upgrade -y\nsudo apt install nmap\ndpkg -l"},
-      {cat:"النظام",title:"الخدمات",subtitle:"systemctl",intro:"الخدمات هي البرامج التي تعمل في الخلفية مثل SSH وغيرها. فهمها مهم جدًا.",bullets:["status لمعرفة الحالة","start للتشغيل","stop للإيقاف","enable مع الإقلاع"],code:"sudo systemctl status ssh\nsudo systemctl start ssh\nsudo systemctl enable ssh"},
-      {cat:"النظام",title:"السجلات",subtitle:"journalctl و /var/log",intro:"السجلات من أهم مصادر الفهم الحقيقي لما يحدث في النظام.",bullets:["journalctl للخدمات","tail -f للمتابعة","راجع syslog","فهم السجلات مهارة أساسية"],code:"journalctl -xe\njournalctl -u ssh\ntail -f /var/log/syslog"},
-      {cat:"النظام",title:"المساحة والذاكرة",subtitle:"df و du و free",intro:"راقب مساحة الأقراص والذاكرة حتى لا يتعطل المختبر أو يمتلئ النظام دون أن تنتبه.",bullets:["df للأقراص","du للمجلدات","free للذاكرة","الفرز يفيد"],code:"df -h\ndu -sh /home\nfree -h"},
-      {cat:"الشبكات",title:"واجهات الشبكة",subtitle:"ip و ifconfig",intro:"ابدأ بفهم الواجهة والعنوان والمسار قبل أي شيء أعمق في الشبكات.",bullets:["ip a للعناوين","ip route للمسارات","افهم الواجهة","تعلم ip جيدًا"],code:"ip a\nip route\nifconfig"},
-      {cat:"الشبكات",title:"اختبار الاتصال",subtitle:"ping و traceroute و mtr",intro:"هذه الأدوات مهمة لفهم هل الاتصال موجود، وأين يحدث التعطل أو التأخير.",bullets:["ping للوصول","traceroute للمسار","mtr للمراقبة","افهم النتائج"],code:"ping -c 4 8.8.8.8\ntraceroute example.com\nmtr example.com"},
-      {cat:"الشبكات",title:"المنافذ والاتصالات",subtitle:"ss و netstat",intro:"معرفة الخدمات التي تستمع على المنافذ أمر جوهري في الإدارة والتحليل.",bullets:["ss هو الأحدث غالبًا","اعرف المنفذ والخدمة","افهم الاستماع والاتصال","استعمل grep عند الحاجة"],code:"ss -tulnp\nss -an\nnetstat -tulnp"},
-      {cat:"الشبكات",title:"DNS",subtitle:"dig و nslookup",intro:"فهم DNS مهم جدًا في الشبكات والويب والتشخيص.",bullets:["افهم A و MX و TXT","dig مفيد جدًا","راجع النتائج بدقة","DNS أساس للويب"],code:"dig example.com\ndig example.com MX\nnslookup example.com"},
-      {cat:"الشبكات",title:"SSH",subtitle:"اتصال آمن بالأجهزة",intro:"SSH من أهم أدوات الإدارة الشرعية والآمنة بين الأنظمة داخل المختبر أو العمل.",bullets:["افهم المضيف والمستخدم","تعلم المفاتيح لاحقًا","استعمل بورت مخصص عند الحاجة","لا تشارك المفاتيح"],code:"ssh user@192.168.1.10\nssh -p 2222 user@host"},
-      {cat:"الشبكات",title:"نقل الملفات",subtitle:"scp و rsync",intro:"نقل الملفات بين الأجهزة جزء مهم من العمل المنظم في المختبرات والأنظمة.",bullets:["scp للنقل البسيط","rsync للمزامنة","رتب الوجهات","احفظ النسخ"],code:"scp file.txt user@host:/tmp\nrsync -avz folder/ user@host:/backup"},
-      {cat:"الويب",title:"أساسيات HTTP",subtitle:"الطلب والاستجابة",intro:"قبل أدوات الويب، افهم كيف يتحرك الطلب من العميل إلى الخادم ثم تعود الاستجابة.",bullets:["GET و POST","Headers","Status Codes","Body"],code:"# HTTP concepts"},
-      {cat:"الويب",title:"Headers",subtitle:"رؤوس الطلبات والاستجابات",intro:"الـ Headers تحمل معلومات مهمة جدًا لفهم التطبيق وسلوكه والردود التي يعيدها.",bullets:["نوع المحتوى","الكوكيز","سياسات الأمان","معلومات الخادم"],code:"curl -I https://example.com"},
-      {cat:"الويب",title:"Cookies",subtitle:"الجلسات والتتبع",intro:"الكوكيز جزء مهم من فهم الجلسات وسلوك التطبيقات.",bullets:["افهم الجلسة","افهم التخزين","لا تشارك بيانات حساسة","راقب الكوكيز أثناء التعلم"],code:"curl -I https://example.com"},
-      {cat:"الويب",title:"curl",subtitle:"أداة ويب أساسية",intro:"curl مهمة جدًا لفهم الويب وواجهات APIs والترويسات والاستجابات.",bullets:["جلب الترويسات","إرسال طلبات بسيطة","متابعة الاستجابة","تعلمها جيدًا"],code:"curl -I https://example.com\ncurl https://example.com"},
-      {cat:"الويب",title:"wget",subtitle:"تحميل الملفات والصفحات",intro:"wget مفيد في التنزيل والتجارب التعليمية البسيطة وجلب المحتوى.",bullets:["تنزيل الملفات","حفظ المخرجات","استخدمه بوعي","راجع الوجهة"],code:"wget https://example.com/file.zip\nwget -O out.html https://example.com"},
-      {cat:"السكربتات",title:"Bash Basics",subtitle:"أول خطوة في الأتمتة",intro:"Bash جزء أساسي من بيئة لينكس، ويختصر عليك الوقت في المهام المتكررة.",bullets:["ابدأ بسكربت بسيط","تعلم المتغيرات","تعلم الشروط","رتب السكربتات"],code:"#!/bin/bash\necho \"Hello Kali\"\ndate\nwhoami"},
-      {cat:"السكربتات",title:"تشغيل السكربتات",subtitle:"chmod +x",intro:"حتى تشغل السكربت بسهولة، اجعله قابلاً للتنفيذ وافهم موقع تشغيله.",bullets:["shebang في الأعلى","chmod +x","شغل من المسار الصحيح","افهم الأخطاء"],code:"chmod +x script.sh\n./script.sh\nbash script.sh"},
-      {cat:"السكربتات",title:"معالجة النصوص",subtitle:"awk و sed و cut",intro:"هذه الأدوات ترفع مستواك في التعامل مع النصوص والسجلات والنتائج.",bullets:["awk للحقول","sed للاستبدال","cut للتقسيم","ممتازة للملفات النصية"],code:"awk '{print $1}' file.txt\ncut -d: -f1 /etc/passwd\nsed 's/old/new/g' file.txt"},
-      {cat:"البرمجة",title:"Python Basics",subtitle:"لغة مهمة للأتمتة",intro:"Python مفيدة جدًا لتنظيم البيانات، تحليل النتائج، وأتمتة الأعمال داخل المختبر.",bullets:["ابدأ بالأساسيات","تعلم الملفات","تعلم requests لاحقًا","رتب مشاريعك"],code:"python3\npython3 script.py\npython3 -m venv venv"},
-      {cat:"البرمجة",title:"Git",subtitle:"التوثيق والإصدارات",intro:"استخدم Git لملاحظاتك وسكربتاتك ومشاريعك، لأنه جزء من سير العمل الاحترافي.",bullets:["init للبداية","status للمراجعة","add و commit","اكتب رسائل واضحة"],code:"git init\ngit status\ngit add .\ngit commit -m \"initial notes\""},
-      {cat:"الأدوات",title:"Nmap",subtitle:"أداة استطلاع شهيرة",intro:"Nmap من أكثر الأدوات شهرة في التعلم الشبكي والأمني داخل البيئات المصرح بها.",bullets:["تعلم قراءة المخرجات","افهم الخدمات والمنافذ","لا تعتمد على الأداة فقط","اجعل الفهم قبل الاستخدام"],code:"nmap --help"},
-      {cat:"الأدوات",title:"Wireshark",subtitle:"تحليل الحزم بصريًا",intro:"Wireshark ممتاز لفهم DNS وTCP وTLS والتدفق العام للشبكة.",bullets:["افهم الفلاتر","راجع البروتوكولات","تعلم القراءة البصرية","مفيد جدًا للشبكات"],code:"wireshark"},
-      {cat:"الأدوات",title:"Burp Suite",subtitle:"فهم تطبيقات الويب",intro:"Burp Suite أداة قوية لتعلم الطلبات والاستجابات والتفاعل اليدوي مع تطبيقات الويب في المختبرات القانونية.",bullets:["Proxy","Repeater","HTTP basics first","افهم قبل التجربة"],code:"burpsuite"},
-      {cat:"الأدوات",title:"Metasploit",subtitle:"إطار تعليمي معروف",intro:"Metasploit إطار عمل مشهور في السياقات التعليمية والمختبرات المصرح بها، لكن لا تعتمد عليه دون فهم الأساس.",bullets:["إطار وليس سحرًا","افهم السياق أولًا","منهجية أهم من الأداة","تعلم الاستخدام القانوني"],code:"msfconsole"},
-      {cat:"الأدوات",title:"Aircrack-ng",subtitle:"تعلم أمان الشبكات اللاسلكية",intro:"هذه المجموعة مرتبطة بتعلم أمان Wi-Fi ضمن بيئات تدريب مرخصة.",bullets:["افهم Wi-Fi أولًا","افهم البطاقات اللاسلكية","اعمل ضمن مختبر فقط","تعلم النظري قبل العملي"],code:"aircrack-ng --help"},
-      {cat:"الأدوات",title:"Gobuster",subtitle:"فهم بنية الويب",intro:"أداة مرتبطة بفهم المسارات والبنية والاستكشاف ضمن البيئات التعليمية.",bullets:["فكرة enumeration","الويب أولًا","المسارات والبنية","نتائج تحتاج فهم"],code:"gobuster --help"},
-      {cat:"الأدوات",title:"Netcat",subtitle:"سكين الجيش السويسري للشبكات",intro:"أداة مرنة للتجارب التعليمية البسيطة في الشبكات والتواصل النصي.",bullets:["اتصالات بسيطة","تعلم المنافذ","تعلم البروتوكولات","استعملها في المختبر"],code:"nc -h"},
-      {cat:"الأدوات",title:"theHarvester",subtitle:"مقدمة في المعلومات المفتوحة",intro:"تُذكر كثيرًا في سياق OSINT وجمع المعلومات العامة لأغراض تعليمية ومنهجية.",bullets:["OSINT يحتاج تنظيمًا","تحقق من المعلومات","رتب النتائج","وثق المصادر"],code:"theHarvester -h"},
-      {cat:"الأدوات",title:"John the Ripper",subtitle:"فهم كلمات المرور والهاشات",intro:"أداة مرتبطة بتعلم سياسات كلمات المرور والهاشات ضمن بيئات مصرح بها.",bullets:["افهم الهاش أولًا","الفكرة تعليمية","قوة السياسات مهمة","الدفاع جزء من التعلم"],code:"john --help"},
-      {cat:"الأدوات",title:"SecLists",subtitle:"قوائم منظمة للتعلم",intro:"مورد مهم جدًا للقوائم المستخدمة في المختبرات والاختبارات المنظمة.",bullets:["مورد وليس أداة تنفيذ","رتب استخدامه","افهم أين تحتاجه","لا تستخدمه عشوائيًا"],code:"ls /usr/share/seclists"},
-      {cat:"DFIR",title:"Autopsy",subtitle:"تحليل جنائي رقمي",intro:"منصة معروفة في التحليل الجنائي الرقمي للصور والأقراص والملفات ضمن التحقيقات الشرعية.",bullets:["افهم الأدلة","وثق كل خطوة","رتب النتائج","مجال يحتاج صبر"],code:"autopsy"},
-      {cat:"DFIR",title:"Volatility",subtitle:"تحليل الذاكرة",intro:"أداة مهمة في مجال تحليل الذاكرة وفهم سلوك النظام والعمليات في لحظة معينة.",bullets:["مجال متقدم","افهم الذاكرة","وثق الملاحظات","قوته كبيرة في DFIR"],code:"volatility --help"},
-      {cat:"OSINT",title:"مفهوم OSINT",subtitle:"المعلومات مفتوحة المصدر",intro:"OSINT يعني جمع وتحليل المعلومات العامة المتاحة بشكل قانوني ومنهجي.",bullets:["افهم المنهجية","تحقق من المصادر","لا تجمع بلا تنظيم","التوثيق مهم"],code:"# OSINT methodology"},
-      {cat:"الإدارة",title:"هيكل مشروعك",subtitle:"نظّم مختبرك وملفاتك",intro:"المحترف ينظم مختبره إلى notes و reports و tools و scripts و backups، وهذا يظهر مستواه فعلًا.",bullets:["رتب المجلدات","افصل الملاحظات عن الأدوات","اكتب تقارير","راجع دورياً"],code:"mkdir -p ~/labs ~/notes ~/tools ~/scripts ~/reports ~/backups"},
-      {cat:"الإدارة",title:"خطة 30 يوم",subtitle:"منهجية تعلم متدرجة",intro:"قسّم تعلمك إلى مراحل: لينكس، نظام، شبكة، ويب، سكربتات، أدوات، ثم تخصص.",bullets:["الأسبوع الأول: لينكس","الثاني: النظام والشبكات","الثالث: الويب","الرابع: الأدوات والتوثيق"],code:"# 30 day plan"},
-      {cat:"العقلية",title:"كيف تصبح خبيرًا؟",subtitle:"منهج وليس لقب",intro:"تصبح خبيرًا عندما تكون منظمًا، تفهم أكثر مما تستعرض، وتوثق عملك وتتعلم باستمرار.",bullets:["افهم ولا تستعرض","رتب بيئتك","وثق كل شيء","اختر مسارًا وتتعمق"],code:"git status\npwd\nwhoami"},
-      {cat:"الخاتمة",title:"الخطوة التالية",subtitle:"طوّر الموقع والمختبر",intro:"بعد هذا الأساس، طوّر موقعك بإضافة أمثلة، مختبرات آمنة، صفحات منفصلة، ودروس منظمة حسب المسارات.",bullets:["وسّع الأقسام","أضف صفحات لاحقًا","اربط القناة بالمحتوى","حدّث الدليل باستمرار"],code:"echo \"Build. Learn. Organize.\""}
+      {
+        cat:"البداية",
+        title:"1. ما هو Kali Linux؟",
+        subtitle:"تعريف احترافي وبداية صحيحة",
+        intro:"Kali Linux توزيعة مبنية على Debian ومشهورة في سياقات التعلم الأمني، التحليل الجنائي الرقمي، تحليل الشبكات، والعمل داخل المختبرات الافتراضية. أهم خطأ يقع فيه كثير من الناس هو أنهم يتعاملون مع كالي كأنه مجرد صندوق أدوات، بينما الواقع أن الاستفادة الحقيقية منه تحتاج فهمًا واضحًا للينكس والشبكات والويب والنظام. كالي ليس بديلًا عن الفهم، بل بيئة تساعدك على التعلم إذا كان عندك منهج صحيح.",
+        bullets:["ابدأ بالفهم قبل الأدوات","ابنِ مختبرًا آمنًا قبل أي تجربة","اعتبر كالي بيئة تعلم لا استعراض","نظّم ملاحظاتك من اليوم الأول"],
+        install:"sudo apt update\nsudo apt upgrade -y",
+        commands:"whoami\nhostname\nuname -a",
+        notes:"إذا كنت جديدًا جدًا، اجعل هذا القسم مجرد انطلاقة. لا تنشغل باسم التوزيعة أكثر من انشغالك ببناء أساس لينكس والشبكات."
+      },
+      {
+        cat:"البداية",
+        title:"2. لماذا تبدأ بلينكس أولًا؟",
+        subtitle:"الأساس قبل أي تخصص",
+        intro:"كل شيء تقريبًا في كالي يعتمد على فهمك للينكس: الملفات، المجلدات، الصلاحيات، الخدمات، الحزم، السجلات، وبيئة الطرفية. إذا كنت تحفظ أسماء أدوات بدون أن تفهم بنية النظام، ستتعب بسرعة. أما إذا بنيت أساسًا جيدًا، فحتى الأدوات الجديدة التي لم ترها من قبل ستستطيع فهمها أسرع.",
+        bullets:["تعلم الأوامر اليومية","افهم المجلدات الأساسية","افهم الصلاحيات والملكية","افهم الحزم والخدمات"],
+        install:"sudo apt install man-db",
+        commands:"pwd\nls -la\nman ls\nid",
+        notes:"الانتقال المنظم: Linux → System → Network → Web → Scripting → Tools. هذا أفضل تسلسل عملي للمبتدئ."
+      },
+      {
+        cat:"المختبر",
+        title:"3. بناء مختبر افتراضي",
+        subtitle:"VirtualBox أو VMware",
+        intro:"المختبر الافتراضي هو المكان الذي تتعلم فيه بأمان. بدلًا من العبث على جهازك الأساسي، شغّل كالي داخل VM، وخذ Snapshots قبل أي تغيير مهم. ويمكنك إضافة جهاز تدريبي آخر داخل نفس الشبكة المعزولة حتى تفهم الشبكات والخدمات والتفاعل بين الأنظمة بدون تعريض جهازك الفعلي للفوضى.",
+        bullets:["استعمل VM كبداية","خذ snapshot قبل التغييرات","اجعل المختبر معزولًا","رتّب أسماء الأجهزة"], 
+        install:"# يتم تثبيت VirtualBox أو VMware خارج كالي",
+        commands:"ip a\nhostname\nwhoami",
+        notes:"الـ VM أفضل للمبتدئ لأنه أسهل في الاسترجاع والتنظيم وأكثر أمانًا من التثبيت المباشر."
+      },
+      {
+        cat:"الملفات",
+        title:"4. بنية ملفات لينكس",
+        subtitle:"افهم الشجرة الأساسية",
+        intro:"فهم المجلدات الأساسية مثل / و /home و /etc و /var و /tmp و /usr و /opt يختصر عليك وقتًا كبيرًا جدًا عند قراءة أي شرح أو التعامل مع النظام. عندما تعرف أين تبحث عن الإعدادات وأين تجد السجلات وأين تحفظ مشاريعك، تصبح حركتك داخل النظام أكثر احترافية وثباتًا.",
+        bullets:["/ هو الجذر","/etc للإعدادات","/var للبيانات المتغيرة والسجلات","/home لملفات المستخدم","/tmp للتجارب المؤقتة"],
+        install:"sudo apt install tree",
+        commands:"ls /\nls /etc\nls /var\ntree -L 1 /",
+        notes:"لا تحفظ الأسماء فقط. اربط كل مجلد بوظيفته الفعلية داخل النظام."
+      },
+      {
+        cat:"الملفات",
+        title:"5. التنقل والعمل اليومي",
+        subtitle:"pwd و ls و cd",
+        intro:"هذه الأوامر البسيطة هي ما ستستخدمه يوميًا أكثر من غيرها. كثير من الناس يستهينون بها، لكن إتقانها يرفع كفاءتك جدًا. عندما تتحرك بسهولة داخل النظام وتقرأ المحتوى بسرعة، يصبح التعامل مع المشاريع والملفات أكثر راحة بكثير.",
+        bullets:["pwd لمكانك الحالي","ls لعرض المحتويات","ls -la للملفات المخفية","cd للتنقل","cd ~ للمنزل"],
+        install:"# أوامر مدمجة في النظام",
+        commands:"pwd\nls\nls -la\ncd /etc\ncd ~\ncd -",
+        notes:"تعود على استخدام المسارات بوضوح، ولا تعمل دائمًا من نفس المكان عشوائيًا."
+      },
+      {
+        cat:"الملفات",
+        title:"6. إنشاء وترتيب الملفات",
+        subtitle:"mkdir و touch و cp و mv",
+        intro:"الاحتراف يبدأ من التنظيم. من أول يوم أنشئ هيكلًا واضحًا لملفاتك: مجلد للمختبرات، مجلد للملاحظات، مجلد للسكربتات، مجلد للتقارير. هذه عادة بسيطة لكنها تمنع الفوضى وتساعدك لاحقًا عندما تكبر المشاريع والنتائج.",
+        bullets:["mkdir للمجلدات","touch للملفات","cp للنسخ","mv للنقل وإعادة التسمية","نظم أسماء المشاريع"],
+        install:"# أوامر افتراضية",
+        commands:"mkdir -p ~/labs/week1\ntouch notes.txt\ncp notes.txt notes.bak\nmv notes.bak report.txt",
+        notes:"لا تجعل سطح المنزل /home يتحول لفوضى. التنظيم من البداية يوفّر عليك كثيرًا."
+      },
+      {
+        cat:"الصلاحيات",
+        title:"7. الصلاحيات والملكية",
+        subtitle:"rwx و chmod و chown",
+        intro:"الصلاحيات في لينكس من أهم الأشياء التي يجب أن تفهمها جيدًا. الملف ليس فقط ملفًا، بل له مالك ومجموعة وصلاحيات تحدد من يقرأ أو يعدل أو ينفذ. إذا فهمت هذا الباب جيدًا، ستكون أقوى بكثير في إدارة النظام وفهم السلوك الطبيعي للملفات والخدمات.",
+        bullets:["r للقراءة","w للكتابة","x للتنفيذ","chmod لتعديل الأذونات","chown لتغيير المالك"],
+        install:"# أوامر افتراضية",
+        commands:"ls -l\nchmod 755 script.sh\nchmod 644 notes.txt\nchown user:user notes.txt",
+        notes:"لا تعطِ صلاحيات أعلى من الحاجة. 777 ليس حلًا احترافيًا."
+      },
+      {
+        cat:"التحرير",
+        title:"8. قراءة وتحرير الملفات",
+        subtitle:"cat و less و nano و vim",
+        intro:"جزء كبير من الشغل داخل كالي يتم من الطرفية: قراءة ملفات الإعدادات، مراجعة نتائج، تعديل نصوص، فحص سجلات. لذلك يجب أن تتقن القراءة والتحرير على الأقل بمستوى جيد. nano ممتاز للمبتدئ، وvim رائع على المدى الطويل.",
+        bullets:["cat للعرض السريع","less للملفات الكبيرة","nano سهل وواضح","vim قوي وسريع مع التعود"],
+        install:"sudo apt install nano vim",
+        commands:"cat file.txt\nless /var/log/syslog\nnano file.txt\nvim file.txt",
+        notes:"لو كنت مبتدئًا جدًا، ابدأ بـ nano. لا تضغط نفسك على vim من أول يوم."
+      },
+      {
+        cat:"النظام",
+        title:"9. هوية النظام والعمليات",
+        subtitle:"whoami و id و ps و top",
+        intro:"معرفة المستخدم الحالي، المجموعات، العمليات التي تعمل الآن، واستهلاك الموارد، كلها أمور أساسية لفهم ما يجري داخل النظام. عندما يبطؤ الجهاز أو تشك أن خدمة ما تعمل أو لا تعمل، هذا الباب هو أول مكان ترجع له.",
+        bullets:["whoami للمستخدم الحالي","id للهوية والمجموعات","ps لعرض العمليات","top/htop للمراقبة الحية"],
+        install:"sudo apt install htop",
+        commands:"whoami\nid\nps aux\ntop\nhtop",
+        notes:"لا تحفظ الأوامر فقط. انظر للنتائج وحاول فهم ما تعنيه."
+      },
+      {
+        cat:"النظام",
+        title:"10. إدارة الحزم",
+        subtitle:"apt و dpkg",
+        intro:"مدير الحزم هو وسيلتك لتنصيب البرامج وتحديثها وإزالتها. من السهل أن تحوّل كالي إلى نظام مزدحم وفوضوي إذا ثبتّ كل شيء بدون حاجة. الأفضل أن تبقيه نظيفًا، تثبّت ما تحتاجه، وتراجع الحزم من وقت لآخر.",
+        bullets:["apt update لتحديث الفهارس","apt upgrade للتحديث","apt install للتثبيت","dpkg -l لمراجعة الحزم"],
+        install:"sudo apt update\nsudo apt upgrade -y",
+        commands:"sudo apt install nmap\napt search wireshark\ndpkg -l | head",
+        notes:"أبقِ النظام خفيفًا وواضحًا. لا تثبّت الأدوات فقط لأن اسمها مشهور."
+      },
+      {
+        cat:"النظام",
+        title:"11. الخدمات والسجلات",
+        subtitle:"systemctl و journalctl",
+        intro:"الخدمات هي ما يعمل في الخلفية مثل SSH وغيرها. أما السجلات فهي المكان الذي يخبرك بما حدث فعلًا. كلما تعمقت في كالي أو لينكس عمومًا، ستصبح قراءة السجلات عادة لا غنى عنها بدل التخمين.",
+        bullets:["systemctl status لمعرفة الحالة","start/stop/restart للتحكم","journalctl لقراءة السجلات","tail -f للمتابعة الحية"],
+        install:"# systemd موجود افتراضيًا في معظم البيئات الحديثة",
+        commands:"sudo systemctl status ssh\nsudo systemctl start ssh\njournalctl -u ssh\ntail -f /var/log/syslog",
+        notes:"الخبير لا يخمّن كثيرًا. يرجع إلى السجل ويفهم ما حدث."
+      },
+      {
+        cat:"الشبكات",
+        title:"12. أساسيات الشبكات",
+        subtitle:"ip و ping و ss",
+        intro:"الشبكات جزء محوري في كالي. ابدأ دائمًا بالفهم البسيط: ما هي واجهتك؟ ما هو عنوانك؟ هل الاتصال موجود؟ ما المنافذ التي تستمع عليها الخدمات؟ هذا المستوى من الفهم يكفي ليفتح لك أبوابًا كثيرة لاحقًا.",
+        bullets:["ip a للعناوين","ip route للمسارات","ping لاختبار الوصول","ss للمنافذ والاتصالات"],
+        install:"# أوامر متوفرة غالبًا",
+        commands:"ip a\nip route\nping -c 4 8.8.8.8\nss -tulnp",
+        notes:"إذا لم تفهم الشبكات، فستبقى الأدوات تبدو لك كأنها سحر غير مفهوم."
+      },
+      {
+        cat:"الشبكات",
+        title:"13. DNS وأسماء النطاقات",
+        subtitle:"dig و nslookup",
+        intro:"DNS من أكثر الأشياء التي تربك المبتدئ، لكنه بسيط إذا فهمته: الأسماء تتحول إلى عناوين، وهناك أنواع مختلفة من السجلات مثل A و MX و TXT و NS. فهم DNS سيساعدك في التشخيص والشبكات والويب معًا.",
+        bullets:["افهم A record","افهم MX و TXT","dig أداة ممتازة","DNS أساس الويب الحديث"],
+        install:"sudo apt install dnsutils",
+        commands:"dig example.com\ndig example.com MX\nnslookup example.com",
+        notes:"لا تحفظ النتائج فقط، بل اسأل نفسك: لماذا رجعت هذه القيم؟ وما معنى نوع السجل؟"
+      },
+      {
+        cat:"الشبكات",
+        title:"14. SSH و نقل الملفات",
+        subtitle:"ssh و scp و rsync",
+        intro:"SSH من أهم ما تتعلمه في الإدارة الشرعية للأنظمة. بفضله تستطيع الدخول إلى أجهزة بعيدة بشكل آمن. ومعه تأتي أدوات مثل scp و rsync لنقل الملفات والمزامنة. هذه أشياء احترافية جدًا ومفيدة يوميًا حتى خارج الأمن السيبراني.",
+        bullets:["ssh للدخول البعيد","scp للنقل البسيط","rsync للمزامنة","تعلم المفاتيح لاحقًا"],
+        install:"sudo apt install openssh-client rsync",
+        commands:"ssh user@192.168.1.10\nscp file.txt user@host:/tmp\nrsync -avz folder/ user@host:/backup",
+        notes:"ابدأ بكلمات المرور للتعلم، ثم انتقل إلى SSH keys لاحقًا."
+      },
+      {
+        cat:"الويب",
+        title:"15. أساسيات الويب",
+        subtitle:"HTTP و Headers و Cookies",
+        intro:"قبل أي أداة ويب، لازم تفهم الويب نفسه. الطلب يخرج من العميل إلى الخادم، والخادم يرد باستجابة تحتوي Status Code و Headers ومحتوى. الكوكيز تحفظ الجلسات وبعض السياق. هذا الفهم وحده سيجعل أدوات مثل Burp مفهومة بدل أن تبدو معقدة.",
+        bullets:["Request و Response","Headers مهمة جدًا","Status Codes أساسية","Cookies جزء من الجلسات"],
+        install:"# مفاهيم أساسية + أدوات curl/wget",
+        commands:"curl -I https://example.com\ncurl https://example.com",
+        notes:"تعلم الويب مفهوميًا أولًا. الأدوات ستصبح أوضح بكثير بعد ذلك."
+      },
+      {
+        cat:"السكربتات",
+        title:"16. Bash من الصفر",
+        subtitle:"أتمتة بسيطة لكن قوية",
+        intro:"Bash مهم جدًا في لينكس. ليس مطلوبًا أن تصير خبيرًا فيه من أول يوم، لكن تعلّم سكربتات صغيرة: اطبع المستخدم، اعرض التاريخ، اجمع ملفات، نفذ أوامر متكررة. مع الوقت ستلاحظ كم يختصر عليك من جهد.",
+        bullets:["ابدأ بسكربت صغير","تعلم المتغيرات لاحقًا","رتب السكربتات في مجلد خاص","نفّذ فقط ما تفهمه"],
+        install:"# Bash موجود افتراضيًا غالبًا",
+        commands:"#!/bin/bash\necho \"Hello Kali\"\ndate\nwhoami\npwd",
+        notes:"ابدأ صغيرًا جدًا. لا تقفز إلى سكربتات معقدة من أول يوم."
+      },
+      {
+        cat:"البرمجة",
+        title:"17. Python للمبتدئ",
+        subtitle:"لغة مهمة للأتمتة والتحليل",
+        intro:"Python مفيدة جدًا في تنظيم البيانات، كتابة أدوات صغيرة، تحليل ملفات، أو بناء سكربتات أوضح من Bash في بعض الحالات. لا تحتاج تبدأ بمفاهيم معقدة؛ يكفي أن تتعلم التشغيل، البيئة الافتراضية، التعامل مع الملفات، وبعض المكتبات لاحقًا.",
+        bullets:["python3 للتشغيل","venv للعزل","ابدأ بالملفات والنصوص","اكتب سكربتات صغيرة وواضحة"],
+        install:"sudo apt install python3 python3-venv python3-pip",
+        commands:"python3 --version\npython3 -m venv venv\nsource venv/bin/activate\npip3 list",
+        notes:"لا تجعل Python هدفًا بحد ذاته في البداية. اجعله أداة تخدم المختبر وتنظيمك."
+      },
+      {
+        cat:"العمل الاحترافي",
+        title:"18. Git والتوثيق",
+        subtitle:"كيف ترتب شغلك كمحترف",
+        intro:"كثير من الناس يتعلمون أشياء كثيرة لكن يضيعونها لأنهم لا يوثقون. Git أداة ممتازة لحفظ تطور ملاحظاتك وسكربتاتك وتقاريرك. ومع Markdown يصبح عندك نظام نظيف جدًا للملاحظات والإنجازات والمراجعة.",
+        bullets:["git init للبداية","git status للمراجعة","commit برسائل واضحة","رتب notes و reports"],
+        install:"sudo apt install git",
+        commands:"git --version\ngit init\ngit status\ngit add .\ngit commit -m \"initial notes\"",
+        notes:"التوثيق يفرق بين شخص يتعلم بعشوائية وشخص يبني خبرة حقيقية يمكن الرجوع لها."
+      },
+      {
+        cat:"الأدوات",
+        title:"19. Nmap",
+        subtitle:"استطلاع شبكي وفهم الخدمات",
+        intro:"Nmap من أشهر الأدوات في البيئة التعليمية الأمنية. أهميته ليست فقط في عرض المنافذ، بل في بناء طريقة تفكير منظمة حول المضيفات والخدمات وما الذي قد يكون موجودًا في بيئة مختبرية. لا تعتمد على مجرد تشغيله؛ تعلم كيف تقرأ نتائجه بهدوء.",
+        bullets:["تعلم قراءة المخرجات","افهم الخدمات لا الأرقام فقط","استخدمه داخل مختبرات مصرح بها","ابدأ بخيارات المساعدة والفهم أولًا"],
+        install:"sudo apt install nmap",
+        commands:"nmap --version\nnmap --help\nman nmap",
+        notes:"لن أضع أوامر استهداف عملية هنا. استخدمه فقط داخل مختبرك وبشكل تعليمي."
+      },
+      {
+        cat:"الأدوات",
+        title:"20. Wireshark",
+        subtitle:"تحليل الحزم وفهم البروتوكولات",
+        intro:"Wireshark أداة رائعة لفهم الشبكة بصريًا. بدلًا من أن تكون البروتوكولات مجرد أسماء، سترى DNS وTCP وTLS فعليًا وهي تمر أمامك. هذه الأداة ترفع فهمك للشبكات كثيرًا إذا استخدمتها بهدف التعلم وليس مجرد الفتح والإغلاق.",
+        bullets:["راقب بروتوكولات الشبكة","تعلم الفلاتر بالتدريج","افهم التدفق بين العميل والخادم","ممتاز لبناء الفهم البصري"],
+        install:"sudo apt install wireshark",
+        commands:"wireshark --version\nwireshark",
+        notes:"ابدأ بالتقاطات بسيطة داخل مختبرك وشاهد فقط DNS وHTTP/HTTPS مثلًا لتبني الإحساس بالتدفق."
+      },
+      {
+        cat:"الأدوات",
+        title:"21. Burp Suite",
+        subtitle:"فهم تطبيقات الويب بشكل عملي",
+        intro:"Burp Suite منصة قوية لفهم تطبيقات الويب من زاوية الطلبات والاستجابات والتفاعل اليدوي. فائدتها الحقيقية لا تظهر إلا إذا كنت تفهم HTTP وHeaders وCookies مسبقًا. إذا دخلت Burp بدون هذا الفهم، سترى أزرارًا كثيرة بلا معنى. أما إذا فهمت الويب أولًا، فسترى أنه مجرد نافذة منظمة لما يجري بالفعل.",
+        bullets:["افهم الويب أولًا","ابدأ بـ Proxy و Repeater مفهوميًا","راقب الطلبات والاستجابات","استخدمه في مختبرك فقط"],
+        install:"sudo apt install burpsuite",
+        commands:"burpsuite\nburpsuite --help",
+        notes:"لا تستعجل على ميزاته الكثيرة. ابدأ بفهم الواجهة البسيطة وما الذي يحدث أمامك."
+      },
+      {
+        cat:"الأدوات",
+        title:"22. Metasploit",
+        subtitle:"إطار تعليمي مشهور",
+        intro:"Metasploit مشهور جدًا، لكن كثيرين يسيئون فهمه. هو ليس بديلًا عن الفهم، وليس اختصارًا للخبرة. قيمته الحقيقية في المختبرات التعليمية تظهر عندما تكون أصلًا فاهمًا للخدمات والأنظمة والسياق. هنا سنكتفي بالأوامر الآمنة الخاصة بالتثبيت والتشغيل وقراءة المساعدة.",
+        bullets:["إطار وليس سحرًا","لا تعتمد عليه وحده","افهم السياق قبل أي استخدام","التعلم القانوني فقط"],
+        install:"sudo apt install metasploit-framework",
+        commands:"msfconsole --help\nmsfconsole --version",
+        notes:"إذا لم تكن فاهمًا للشبكات والخدمات والأنظمة، فلن يفيدك Metasploit إلا شكليًا."
+      },
+      {
+        cat:"الأدوات",
+        title:"23. أدوات أخرى مهمة",
+        subtitle:"Aircrack-ng و John و Gobuster و theHarvester",
+        intro:"هذه الأدوات مشهورة في البيئة التعليمية، لكن لا يصح التعامل معها كأسماء تحفظ فقط. كل واحدة لها سياقها ومجالها. الأفضل أن تبني الفهم ثم تتعامل معها على مستوى المساعدة، النسخة، وطريقة التنصيب أولًا. بعد ذلك، وفي إطار مختبر قانوني، تبدأ تتعمق حسب المسار الذي اخترته.",
+        bullets:["Aircrack-ng لشبكات Wi-Fi ضمن مختبرات مرخصة","John لفهم كلمات المرور والهاشات بشكل تعليمي","Gobuster لفهم بنية الويب ضمن المختبر","theHarvester ضمن OSINT والمعلومات العامة"],
+        install:"sudo apt install aircrack-ng john gobuster theharvester",
+        commands:"aircrack-ng --help\njohn --help\ngobuster --help\ntheHarvester -h",
+        notes:"التعامل الاحترافي مع الأدوات يعني أن تعرف متى تحتاجها ومتى لا تحتاجها."
+      },
+      {
+        cat:"التخصصات",
+        title:"24. DFIR و OSINT والعقلية الاحترافية",
+        subtitle:"اختر مسارك وتعمق",
+        intro:"بعد أن تبني الأساس، ابدأ باختيار مسار أو مسارين فقط في البداية. DFIR مناسب لمن يحب التحليل العميق للأدلة والسجلات والذاكرة. OSINT مناسب لمن يحب جمع وتحليل المعلومات العامة بطريقة منهجية. وفي كل الحالات، العقلية الاحترافية نفسها ثابتة: تنظيم، توثيق، تعلم تدريجي، واحترام القانون والسياق.",
+        bullets:["DFIR = أدلة، سجلات، ذاكرة، وتحليل","OSINT = معلومات عامة وتحليل منهجي","اختر مسارًا واضحًا بدل التشتت","وثق كل ما تتعلمه وابنِ مشاريع صغيرة"],
+        install:"sudo apt install autopsy",
+        commands:"autopsy\nvolatility --help",
+        notes:"المحترف لا يحاول تعلم كل شيء دفعة واحدة. يبني أساسًا، ثم يتخصص، ثم يوسع معرفته تدريجيًا."
+      }
     ];
 
     const navList = document.getElementById('navList');
@@ -924,13 +1116,31 @@
     const secCount = document.getElementById('secCount');
     secCount.textContent = sectionData.length;
 
-    const quickTitles = ["ما هو Kali Linux؟","التثبيت داخل VirtualBox","بنية ملفات لينكس","الصلاحيات","واجهات الشبكة","أساسيات HTTP","Bash Basics","Nmap","خطة 30 يوم","كيف تصبح خبيرًا؟"];
+    const quickTitles = [
+      "1. ما هو Kali Linux؟",
+      "3. بناء مختبر افتراضي",
+      "7. الصلاحيات والملكية",
+      "12. أساسيات الشبكات",
+      "15. أساسيات الويب",
+      "16. Bash من الصفر",
+      "17. Python للمبتدئ",
+      "19. Nmap",
+      "20. Wireshark",
+      "21. Burp Suite"
+    ];
 
-    function termTemplate(code){
+    function escapeHtml(str){
+      return str
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;');
+    }
+
+    function termTemplate(code, label){
       return `
         <div class="terminal">
           <div class="term-top">
-            <span>copy terminal</span>
+            <span>${label}</span>
             <div class="term-dots">
               <span class="dot green"></span>
               <span class="dot yellow"></span>
@@ -945,16 +1155,10 @@
       `;
     }
 
-    function escapeHtml(str){
-      return str
-        .replaceAll('&','&amp;')
-        .replaceAll('<','&lt;')
-        .replaceAll('>','&gt;');
-    }
-
     function render(){
       sectionData.forEach((s, i) => {
         const id = `sec-${i+1}`;
+
         const nav = document.createElement('button');
         nav.className = 'nav-btn';
         nav.dataset.target = id;
@@ -973,7 +1177,8 @@
         const card = document.createElement('article');
         card.className = 'section-card';
         card.id = id;
-        card.dataset.search = `${s.title} ${s.subtitle} ${s.intro} ${s.bullets.join(' ')} ${s.cat}`.toLowerCase();
+        card.dataset.search = `${s.title} ${s.subtitle} ${s.intro} ${s.bullets.join(' ')} ${s.notes} ${s.cat}`.toLowerCase();
+
         card.innerHTML = `
           <div class="section-top">
             <div class="section-top-left">
@@ -986,20 +1191,36 @@
             </div>
             <button class="expand-btn" onclick="toggleCard(this)">OPEN</button>
           </div>
+
           <div class="section-body">
             <p class="section-intro">${s.intro}</p>
-            <div class="grid">
+
+            <div class="deep-grid">
               <div class="box">
                 <h4>Key Points</h4>
                 <ul>${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
               </div>
+
               <div class="box">
-                <h4>Example / Reference</h4>
-                ${termTemplate(s.code)}
+                <h4>Professional Note</h4>
+                <p class="para">${s.notes}</p>
+              </div>
+            </div>
+
+            <div class="deep-grid">
+              <div class="box">
+                <h4>Install / Setup</h4>
+                ${termTemplate(s.install, 'install / setup')}
+              </div>
+
+              <div class="box">
+                <h4>Safe Commands</h4>
+                ${termTemplate(s.commands, 'safe commands')}
               </div>
             </div>
           </div>
         `;
+
         sectionsContainer.appendChild(card);
       });
     }
@@ -1007,23 +1228,32 @@
     function openSection(id, navButton){
       const card = document.getElementById(id);
       if(!card) return;
+
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       if(navButton) navButton.classList.add('active');
+
       document.querySelectorAll('.section-card').forEach(c => {
         if(c !== card) c.classList.remove('open');
       });
+
       card.classList.add('open');
       card.scrollIntoView({behavior:'smooth', block:'start'});
+
       const btn = card.querySelector('.expand-btn');
-      if(btn) btn.textContent = 'OPENED';
-      setTimeout(() => { if(btn && card.classList.contains('open')) btn.textContent = 'CLOSE'; }, 400);
+      if(btn){
+        btn.textContent = 'OPENED';
+        setTimeout(() => {
+          if(card.classList.contains('open')) btn.textContent = 'CLOSE';
+        }, 350);
+      }
     }
 
     function toggleCard(button){
       const card = button.closest('.section-card');
       if(!card) return;
-      const isOpen = card.classList.contains('open');
-      if(isOpen){
+
+      const open = card.classList.contains('open');
+      if(open){
         card.classList.remove('open');
         button.textContent = 'OPEN';
       } else {
@@ -1035,6 +1265,7 @@
     function copyCode(button){
       const code = button.parentElement.querySelector('.term-code');
       if(!code) return;
+
       navigator.clipboard.writeText(code.innerText).then(() => {
         const old = button.textContent;
         button.textContent = 'COPIED';
@@ -1051,6 +1282,7 @@
       const term = sidebarSearch.value.trim().toLowerCase();
       const cards = document.querySelectorAll('.section-card');
       const navs = document.querySelectorAll('.nav-btn');
+
       cards.forEach((card, i) => {
         const show = term === '' || card.dataset.search.includes(term);
         card.classList.toggle('hidden', !show);
@@ -1059,11 +1291,11 @@
     });
 
     const statusTexts = [
-      "root@kali:~# knowledge system online",
-      "root@kali:~# 55 sections loaded",
-      "root@kali:~# linux • network • web • tools",
+      "root@kali:~# deep guide online",
+      "root@kali:~# linux • system • network • web",
+      "root@kali:~# tools and notes loaded",
       "root@kali:~# safe lab mode active",
-      "root@kali:~# arabic master guide ready"
+      "root@kali:~# professional learning flow ready"
     ];
     let statusIndex = 0;
     setInterval(() => {
@@ -1077,14 +1309,15 @@
       sidebar.classList.toggle('show');
     });
 
-    // Matrix
     const canvas = document.getElementById('matrix');
     const ctx = canvas.getContext('2d');
+
     function resizeCanvas(){
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
     resizeCanvas();
+
     const chars = "01アイウエオカキクケコサシスセソABCDEFGHIJKLMNOPQRSTUVWXYZ$#@%&*";
     const fontSize = 14;
     let columns = Math.floor(window.innerWidth / fontSize);
@@ -1095,6 +1328,7 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#00ff84";
       ctx.font = fontSize + "px Share Tech Mono";
+
       for(let i = 0; i < drops.length; i++){
         const text = chars[Math.floor(Math.random() * chars.length)];
         ctx.fillText(text, i * fontSize, drops[i] * fontSize);
@@ -1115,11 +1349,10 @@
       }
     });
 
-    // open first section by default
     setTimeout(() => {
       const firstNav = document.querySelector('.nav-btn');
       if(firstNav) firstNav.click();
     }, 200);
   </script>
 </body>
-</html>
+  </html>
