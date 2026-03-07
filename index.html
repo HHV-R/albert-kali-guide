@@ -2,110 +2,47 @@
 <html lang="ar" dir="rtl">
 
 <head>
-
 <meta charset="UTF-8">
-
-<title>Kali Linux Elite Platform</title>
-
+<title>Kali Linux Elite Academy</title>
 <style>
-
 body{
 background:#0a0a0a;
 color:#00ff9c;
 font-family:monospace;
 margin:0;
 }
-
 header{
 background:black;
-padding:25px;
 text-align:center;
+padding:25px;
 border-bottom:2px solid #00ff9c;
 }
-
-h1{
-margin:0;
-font-size:34px;
-}
-
-nav{
-background:#111;
-text-align:center;
-padding:10px;
-}
-
+h1{margin:0;font-size:34px;}
+nav{background:#111;text-align:center;padding:10px;}
 nav button{
-background:#00ff9c;
-border:none;
-padding:10px 18px;
-margin:4px;
-cursor:pointer;
-font-weight:bold;
+background:#00ff9c;border:none;padding:10px 15px;margin:4px;cursor:pointer;font-weight:bold;
 }
-
-section{
-display:none;
-padding:40px;
-max-width:1100px;
-margin:auto;
-}
-
-.active{
-display:block;
-}
-
-.card{
-background:#111;
-padding:25px;
-margin:20px 0;
-border:1px solid #00ff9c22;
-}
-
-h2{
-color:#00ff9c;
-}
-
-#terminal{
-background:black;
-height:350px;
-overflow:auto;
-padding:15px;
-margin-top:15px;
-}
-
-#cmd{
-width:100%;
-background:black;
-border:none;
-color:#00ff9c;
-padding:10px;
-font-family:monospace;
-}
-
-footer{
-text-align:center;
-background:black;
-padding:20px;
-margin-top:40px;
-}
-
+section{display:none;padding:40px;max-width:1100px;margin:auto;}
+.active{display:block;}
+.card{background:#111;padding:25px;margin:20px 0;border:1px solid #00ff9c22;}
+h2{color:#00ff9c;}
+#terminal{background:black;height:250px;overflow:auto;padding:10px;margin-bottom:10px;}
+#cmd{width:100%;background:black;border:none;color:#00ff9c;padding:10px;font-family:monospace;}
+#certCanvas{border:1px solid #00ff9c;margin-top:10px;}
+input{padding:10px;font-family:monospace;}
+footer{text-align:center;background:black;padding:20px;margin-top:40px;}
 </style>
-
 </head>
 
 <body>
 
 <header>
-
 <h1>ALBERT GONZALEZ</h1>
-
-<p>Kali Linux Learning Platform</p>
-
+<p>Kali Linux Elite Academy</p>
 </header>
 
 <nav>
-
-<button onclick="openPage('start')">البداية</button>
+<button onclick="openPage('start')">الرئيسية</button>
 <button onclick="openPage('linux')">لينكس</button>
 <button onclick="openPage('network')">الشبكات</button>
 <button onclick="openPage('programming')">البرمجة</button>
@@ -113,244 +50,199 @@ margin-top:40px;
 <button onclick="openPage('tools')">أدوات كالي</button>
 <button onclick="openPage('terminalPage')">Terminal</button>
 <button onclick="openPage('exam')">اختبار</button>
+<button onclick="openPage('certificate')">الشهادة</button>
+<button onclick="openPage('ai')">مساعد AI</button>
 <button onclick="channel()">القناة</button>
-
 </nav>
 
+<!-- الرئيسية -->
 <section id="start" class="active">
-
 <div class="card">
-
-<h2>منصة احتراف Kali Linux</h2>
-
-هذه المنصة صممت لتعليم Kali Linux من الصفر حتى الاحتراف.
-
-المبتدئ يجب أن يتعلم أربع ركائز أساسية:
-
-• نظام لينكس  
-• الشبكات  
-• البرمجة  
-• الأمن السيبراني  
-
-بعد فهم هذه الأساسيات ستتمكن من استخدام أدوات Kali بشكل احترافي.
-
+<h2>مرحبا بك في منصة Kali Linux الاحترافية</h2>
+<p>
+هذه المنصة مصممة لتعليم الأمن السيبراني من الصفر حتى الاحتراف.<br>
+المسار الكامل: Linux → Networking → Programming → Security → Kali Tools
+</p>
 </div>
-
 </section>
 
+<!-- Linux -->
 <section id="linux">
-
 <div class="card">
-
 <h2>أساسيات Linux</h2>
-
-لينكس هو أساس نظام Kali.
-
-أهم الأوامر:
-
-ls → عرض الملفات  
-cd → الدخول لمجلد  
-pwd → معرفة المسار الحالي  
-mkdir → إنشاء مجلد  
-rm → حذف ملف  
-sudo → تنفيذ الأمر بصلاحيات المدير  
-
-مثال تثبيت أداة:
-
-sudo apt install nmap
-
-إتقان التيرمنال هو أول خطوة في طريق الاحتراف.
-
+<p>لينكس هو أساس Kali Linux. أهم الأوامر:</p>
+<pre>
+ls
+cd
+pwd
+mkdir
+rm
+sudo
+apt install
+</pre>
 </div>
-
 </section>
 
+<!-- Network -->
 <section id="network">
-
 <div class="card">
-
-<h2>أساسيات الشبكات</h2>
-
-لفهم أدوات الاختراق يجب فهم الشبكات.
-
-المفاهيم المهمة:
-
-IP Address  
-Ports  
-TCP / UDP  
-DNS  
-
-أمثلة منافذ:
-
-80 → HTTP  
-443 → HTTPS  
-22 → SSH  
-21 → FTP  
-
-أدوات Kali تعتمد على تحليل هذه البروتوكولات.
-
+<h2>الشبكات</h2>
+<p>لفهم أدوات الاختراق يجب فهم الشبكات.</p>
+<ul>
+<li>IP Address</li>
+<li>Ports</li>
+<li>TCP / UDP</li>
+<li>DNS</li>
+</ul>
+<p>أمثلة منافذ: 80 → HTTP, 443 → HTTPS, 22 → SSH</p>
 </div>
-
 </section>
 
+<!-- Programming -->
 <section id="programming">
-
 <div class="card">
-
 <h2>البرمجة</h2>
-
-البرمجة تساعدك على إنشاء أدواتك الخاصة.
-
-أفضل اللغات للأمن السيبراني:
-
-Python  
-Bash  
-JavaScript  
-
-مثال Python:
-
+<p>أفضل لغات الأمن السيبراني: Python, Bash, JavaScript</p>
+<pre>
+# مثال Python
 print("Hello Security")
-
+</pre>
 </div>
-
 </section>
 
+<!-- Security -->
 <section id="security">
-
 <div class="card">
-
-<h2>مفاهيم الأمن السيبراني</h2>
-
-Vulnerability  
-ثغرة في النظام.
-
-Exploit  
-كود يستغل الثغرة.
-
-Privilege Escalation  
-رفع الصلاحيات داخل النظام.
-
-أشهر ثغرات الويب:
-
-SQL Injection  
-XSS  
-
+<h2>الأمن السيبراني</h2>
+<ul>
+<li>Vulnerabilities</li>
+<li>Exploits</li>
+<li>Privilege Escalation</li>
+<li>Web Security</li>
+</ul>
+<p>أشهر الثغرات: SQL Injection, XSS</p>
 </div>
-
 </section>
 
+<!-- Tools -->
 <section id="tools">
-
 <div class="card">
-
-<h2>أدوات Kali Linux</h2>
-
-Nmap → فحص الشبكات  
-
-Metasploit → استغلال الثغرات  
-
-Burp Suite → اختبار أمان المواقع  
-
-Wireshark → تحليل الشبكة  
-
-Hydra → اختبار كلمات المرور  
-
+<h2>أدوات Kali</h2>
+<ul>
+<li>Nmap</li>
+<li>Metasploit</li>
+<li>Burp Suite</li>
+<li>Wireshark</li>
+<li>Hydra</li>
+</ul>
 </div>
-
 </section>
 
+<!-- Terminal -->
 <section id="terminalPage">
-
 <div class="card">
-
 <h2>Terminal التدريب</h2>
-
 <div id="terminal"></div>
-
 <input id="cmd" placeholder="اكتب أمر مثل help">
-
 </div>
-
 </section>
 
+<!-- Exam -->
 <section id="exam">
-
 <div class="card">
-
 <h2>اختبار المعرفة</h2>
-
 <button onclick="startExam()">ابدأ الاختبار</button>
-
 <p id="examBox"></p>
-
 </div>
+</section>
 
+<!-- Certificate -->
+<section id="certificate">
+<div class="card">
+<h2>شهادة التخرج</h2>
+<p>اكتب اسمك للحصول على شهادة إكمال منصة Kali Linux</p>
+<input id="studentName" placeholder="اكتب اسمك">
+<button onclick="generateCert()">انشاء الشهادة</button>
+<canvas id="certCanvas" width="800" height="500"></canvas>
+<button onclick="downloadCert()">تحميل الشهادة</button>
+</div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+<div class="card">
+<h2>مساعد الذكاء الاصطناعي</h2>
+<input id="aiQuestion" placeholder="اسأل عن Kali Linux">
+<button onclick="askAI()">اسأل</button>
+<p id="aiAnswer"></p>
+</div>
 </section>
 
 <footer>
-
-<button onclick="channel()">Telegram Channel</button>
-
+<button onclick="channel()">Telegram</button>
 </footer>
 
 <script>
-
+// التنقل بين الأقسام
 function openPage(id){
-
 document.querySelectorAll("section").forEach(s=>s.classList.remove("active"))
-
 document.getElementById(id).classList.add("active")
-
 }
 
-function channel(){
+// رابط القناة
+function channel(){ window.open("https://t.me/KaliLinux_Arabic") }
 
-window.open("https://t.me/KaliLinux_Arabic")
-
-}
-
+// Terminal
 const terminal=document.getElementById("terminal")
 const cmd=document.getElementById("cmd")
-
-function log(text){
-
-terminal.innerHTML+=text+"<br>"
-terminal.scrollTop=terminal.scrollHeight
-
-}
-
+function log(text){ terminal.innerHTML+=text+"<br>"; terminal.scrollTop=terminal.scrollHeight; }
 cmd.addEventListener("keydown",function(e){
-
 if(e.key==="Enter"){
-
 let c=cmd.value
-
 log("> "+c)
-
 if(c==="help") log("commands: help linux tools whoami clear")
-else if(c==="whoami") log("student")
-else if(c==="linux") log("linux commands: ls cd pwd sudo")
+else if(c==="whoami") log("kali_student")
+else if(c==="linux") log("ls cd pwd sudo")
 else if(c==="tools") log("nmap metasploit burp wireshark")
 else if(c==="clear") terminal.innerHTML=""
 else log("command not found")
-
 cmd.value=""
-
 }
-
 })
+log("Kali Training Terminal"); log("type help");
 
-log("Kali Training Terminal")
-log("type help")
-
+// Exam
 function startExam(){
-
-document.getElementById("examBox").innerHTML="سؤال: ما وظيفة Nmap ؟<br><br>فحص الشبكات واكتشاف الأجهزة."
-
+document.getElementById("examBox").innerHTML="سؤال: ما وظيفة Nmap ؟ <br><br>فحص الشبكات واكتشاف الأجهزة."
 }
 
+// Certificate
+function generateCert(){
+let name=document.getElementById("studentName").value
+let canvas=document.getElementById("certCanvas")
+let ctx=canvas.getContext("2d")
+ctx.fillStyle="black"; ctx.fillRect(0,0,800,500)
+ctx.fillStyle="#00ff9c"
+ctx.font="40px Arial"; ctx.fillText("Kali Linux Elite Academy",180,100)
+ctx.font="30px Arial"; ctx.fillText("Certificate of Completion",230,200)
+ctx.font="28px Arial"; ctx.fillText(name,350,300)
+ctx.font="20px Arial"; ctx.fillText("Completed Kali Linux Training",260,360)
+}
+function downloadCert(){
+let canvas=document.getElementById("certCanvas")
+let link=document.createElement("a")
+link.download="certificate.png"
+link.href=canvas.toDataURL()
+link.click()
+}
+
+// AI Placeholder
+async function askAI(){
+let q=document.getElementById("aiQuestion").value
+// هذه مجرد واجهة، تحتاج API Key للتكامل الحقيقي
+document.getElementById("aiAnswer").innerText="جواب تلقائي على السؤال: '"+q+"' (تحتاج OpenAI API لتعمل فعلياً)"
+}
 </script>
 
 </body>
-
 </html>
