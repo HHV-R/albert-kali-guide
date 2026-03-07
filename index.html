@@ -4,7 +4,8 @@
 <head>
 
 <meta charset="UTF-8">
-<title>Kali Linux Cyber Platform</title>
+
+<title>Kali Linux Elite Academy</title>
 
 <style>
 
@@ -17,14 +18,14 @@ margin:0;
 
 header{
 background:black;
-padding:20px;
+padding:25px;
 text-align:center;
 border-bottom:2px solid #00ff9c;
 }
 
 h1{
 margin:0;
-font-size:34px;
+font-size:36px;
 }
 
 nav{
@@ -36,15 +37,17 @@ text-align:center;
 nav button{
 background:#00ff9c;
 border:none;
-padding:10px 20px;
-margin:5px;
+padding:10px 18px;
+margin:4px;
 cursor:pointer;
 font-weight:bold;
 }
 
 section{
 display:none;
-padding:30px;
+padding:40px;
+max-width:1100px;
+margin:auto;
 }
 
 .active{
@@ -53,26 +56,13 @@ display:block;
 
 .card{
 background:#111;
-padding:20px;
+padding:25px;
 margin:20px 0;
 border:1px solid #00ff9c33;
 }
 
-#terminal{
-background:black;
-height:400px;
-overflow:auto;
-padding:15px;
-}
-
-#input{
-width:100%;
-background:black;
+h2{
 color:#00ff9c;
-border:none;
-outline:none;
-font-family:monospace;
-font-size:16px;
 }
 
 footer{
@@ -80,11 +70,6 @@ background:black;
 text-align:center;
 padding:20px;
 margin-top:40px;
-}
-
-.tool{
-padding:10px;
-border-bottom:1px solid #222;
 }
 
 </style>
@@ -97,54 +82,152 @@ border-bottom:1px solid #222;
 
 <h1>ALBERT GONZALEZ</h1>
 
-<p>Kali Linux Learning Platform</p>
+<p>Kali Linux Elite Academy</p>
 
 </header>
 
 <nav>
 
-<button onclick="openPage('home')">الرئيسية</button>
+<button onclick="openPage('start')">البداية</button>
 
-<button onclick="openPage('terminalPage')">Terminal</button>
+<button onclick="openPage('linux')">لينكس</button>
 
-<button onclick="openPage('tools')">أدوات Kali</button>
+<button onclick="openPage('network')">الشبكات</button>
 
-<button onclick="openPage('learning')">التعلم</button>
+<button onclick="openPage('programming')">البرمجة</button>
+
+<button onclick="openPage('security')">الأمن السيبراني</button>
+
+<button onclick="openPage('tools')">أدوات كالي</button>
 
 <button onclick="openPage('lab')">مختبر التدريب</button>
+
+<button onclick="openPage('terminal')">Terminal</button>
+
+<button onclick="openPage('roadmap')">مسار الاحتراف</button>
+
+<button onclick="openPage('exam')">الاختبارات</button>
 
 <button onclick="channel()">القناة</button>
 
 </nav>
 
-<section id="home" class="active">
+<section id="start" class="active">
 
 <div class="card">
 
-🔐 هذه منصة تعليمية لمحاكاة بيئة Kali Linux.
+<h2>مرحبا بك في أكاديمية كالي لينكس</h2>
 
-تعلم:
+هذه المنصة صممت لتعليم الأمن السيبراني بطريقة احترافية.
 
-• Linux  
-• Networking  
-• Programming  
-• Cyber Security  
+لن تتعلم فقط استخدام الأدوات، بل ستتعلم كيف تفكر كمحترف.
 
-ابدأ باستخدام التيرمنال أو استكشف الأدوات.
+الهدف من هذه الأكاديمية هو تخريج متخصصين حقيقيين في Kali Linux.
 
 </div>
 
 </section>
 
-<section id="terminalPage">
+<section id="linux">
 
 <div class="card">
 
-<h3>Terminal</h3>
+<h2>أساسيات لينكس</h2>
 
-<div id="terminal"></div>
+لينكس هو النظام الذي يعمل عليه Kali Linux.
 
-<input id="input" placeholder="اكتب أمر هنا">
+يجب تعلم:
+
+إدارة الملفات  
+إدارة المستخدمين  
+الأذونات والصلاحيات  
+إدارة الحزم  
+التعامل مع التيرمنال  
+
+أوامر أساسية:
+
+ls  
+cd  
+pwd  
+mkdir  
+rm  
+sudo  
+apt install  
+
+كل محترف أمن سيبراني يعتمد على التيرمنال بشكل أساسي.
+
+</div>
+
+</section>
+
+<section id="network">
+
+<div class="card">
+
+<h2>أساسيات الشبكات</h2>
+
+بدون فهم الشبكات لن تستطيع فهم أدوات الاختراق.
+
+يجب فهم:
+
+IP Address  
+Subnet  
+DNS  
+TCP  
+UDP  
+Ports  
+OSI Model  
+
+مثال:
+
+Port 80 → HTTP  
+Port 443 → HTTPS  
+Port 22 → SSH  
+
+</div>
+
+</section>
+
+<section id="programming">
+
+<div class="card">
+
+<h2>البرمجة للمختصين بالأمن السيبراني</h2>
+
+أفضل اللغات:
+
+Python  
+Bash  
+JavaScript  
+
+البرمجة تمكنك من:
+
+إنشاء أدوات اختبار اختراق  
+تحليل الشبكات  
+كتابة سكربتات أتمتة  
+
+</div>
+
+</section>
+
+<section id="security">
+
+<div class="card">
+
+<h2>مفاهيم الأمن السيبراني</h2>
+
+يجب فهم:
+
+Vulnerabilities  
+Exploits  
+Privilege Escalation  
+Web Security  
+
+أشهر الثغرات:
+
+SQL Injection  
+XSS  
+Authentication Bypass  
 
 </div>
 
@@ -154,73 +237,17 @@ border-bottom:1px solid #222;
 
 <div class="card">
 
-<h3>أهم أدوات Kali Linux</h3>
+<h2>أدوات Kali Linux</h2>
 
-<div class="tool">Nmap - فحص الشبكات</div>
+Nmap → فحص الشبكات  
 
-<div class="tool">Wireshark - تحليل الشبكة</div>
+Metasploit → استغلال الثغرات  
 
-<div class="tool">Metasploit - اختبار الثغرات</div>
+Burp Suite → اختبار مواقع الويب  
 
-<div class="tool">Burp Suite - اختبار مواقع الويب</div>
+Wireshark → تحليل الشبكة  
 
-<div class="tool">Hydra - اختبار كلمات المرور</div>
-
-<div class="tool">John The Ripper - تحليل كلمات المرور</div>
-
-<div class="tool">Aircrack-ng - اختبار WiFi</div>
-
-</div>
-
-</section>
-
-<section id="learning">
-
-<div class="card">
-
-<h3>Linux</h3>
-
-أوامر أساسية:
-
-ls  
-cd  
-pwd  
-mkdir  
-rm  
-sudo
-
-</div>
-
-<div class="card">
-
-<h3>Networking</h3>
-
-IP Address  
-TCP / UDP  
-DNS  
-Ports  
-OSI Model
-
-</div>
-
-<div class="card">
-
-<h3>Programming</h3>
-
-Python  
-Bash  
-JavaScript
-
-</div>
-
-<div class="card">
-
-<h3>Cyber Security</h3>
-
-Vulnerabilities  
-Exploits  
-Privilege Escalation  
-OWASP Top 10
+Hydra → اختبار كلمات المرور  
 
 </div>
 
@@ -230,13 +257,64 @@ OWASP Top 10
 
 <div class="card">
 
-<h3>مختبر التدريب</h3>
+<h2>مختبر التدريب</h2>
 
-اختبار معرفتك:
+<button onclick="question()">ابدأ التحدي</button>
 
-<button onclick="quiz()">ابدأ الاختبار</button>
+<p id="q"></p>
 
-<p id="quiz"></p>
+</div>
+
+</section>
+
+<section id="terminal">
+
+<div class="card">
+
+<h2>Terminal</h2>
+
+<div id="terminalBox"></div>
+
+<input id="cmd" placeholder="اكتب امر">
+
+</div>
+
+</section>
+
+<section id="roadmap">
+
+<div class="card">
+
+<h2>مسار الاحتراف</h2>
+
+المرحلة 1  
+تعلم لينكس
+
+المرحلة 2  
+تعلم الشبكات
+
+المرحلة 3  
+تعلم البرمجة
+
+المرحلة 4  
+تعلم أدوات Kali
+
+المرحلة 5  
+اختبار الاختراق المتقدم
+
+</div>
+
+</section>
+
+<section id="exam">
+
+<div class="card">
+
+<h2>اختبار المعرفة</h2>
+
+<button onclick="startExam()">ابدأ الاختبار</button>
+
+<p id="examBox"></p>
 
 </div>
 
@@ -252,11 +330,7 @@ OWASP Top 10
 
 function openPage(id){
 
-document.querySelectorAll("section").forEach(s=>{
-
-s.classList.remove("active")
-
-})
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"))
 
 document.getElementById(id).classList.add("active")
 
@@ -268,13 +342,25 @@ window.open("https://t.me/KaliLinux_Arabic")
 
 }
 
-const terminal=document.getElementById("terminal")
-const input=document.getElementById("input")
+function question(){
 
-function print(text){
+document.getElementById("q").innerHTML="ما هو المنفذ الافتراضي HTTP ؟ <br><br> 80"
 
-terminal.innerHTML+=text+"<br>"
-terminal.scrollTop=terminal.scrollHeight
+}
+
+function startExam(){
+
+document.getElementById("examBox").innerHTML="سؤال: ما وظيفة Nmap ؟"
+
+}
+
+const box=document.getElementById("terminalBox")
+
+const input=document.getElementById("cmd")
+
+function log(text){
+
+box.innerHTML+=text+"<br>"
 
 }
 
@@ -282,11 +368,21 @@ input.addEventListener("keydown",function(e){
 
 if(e.key==="Enter"){
 
-let cmd=input.value
+let c=input.value
 
-print("> "+cmd)
+log("> "+c)
 
-command(cmd)
+if(c==="help") log("commands: help linux tools whoami clear")
+
+else if(c==="whoami") log("kali_student")
+
+else if(c==="linux") log("linux commands: ls cd pwd")
+
+else if(c==="tools") log("nmap metasploit burp")
+
+else if(c==="clear") box.innerHTML=""
+
+else log("command not found")
 
 input.value=""
 
@@ -294,86 +390,10 @@ input.value=""
 
 })
 
-function command(cmd){
-
-switch(cmd){
-
-case "help":
-
-print("commands: help tools linux network whoami clear")
-
-break
-
-case "whoami":
-
-print("kali_student")
-
-break
-
-case "tools":
-
-print("Nmap / Metasploit / BurpSuite / Wireshark")
-
-break
-
-case "linux":
-
-print("Linux commands: ls cd pwd sudo")
-
-break
-
-case "network":
-
-print("IP / TCP / UDP / DNS / Ports")
-
-break
-
-case "nmap":
-
-print("Nmap is a network scanner used in security testing.")
-
-break
-
-case "clear":
-
-terminal.innerHTML=""
-
-break
-
-default:
-
-print("command not found")
-
-}
-
-}
-
-function quiz(){
-
-let q=document.getElementById("quiz")
-
-q.innerHTML="ما هو المنفذ الافتراضي للويب؟<br><br>"
-
-let b1=document.createElement("button")
-b1.innerText="80"
-
-b1.onclick=function(){q.innerHTML="✔ صحيح"}
-
-let b2=document.createElement("button")
-b2.innerText="21"
-
-b2.onclick=function(){q.innerHTML="✖ خطأ"}
-
-q.appendChild(b1)
-q.appendChild(document.createElement("br"))
-q.appendChild(b2)
-
-}
-
-print("Kali Linux Terminal Simulation")
-print("type help")
+log("Kali Terminal")
 
 </script>
 
 </body>
+
 </html>
