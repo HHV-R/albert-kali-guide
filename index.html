@@ -3,34 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Albert Gonzalez — الدليل العربي الشامل لكالي لينكس</title>
-  <meta name="description" content="أقوى دليل عربي لكالي لينكس: الملفات، الأوامر، الصلاحيات، الشبكات، الأدوات، الأمن السيبراني، Bash، السجلات، الأقراص، وأكثر." />
+  <title>Albert Gonzalez | Kali Linux V2 Ultimate Arabic Guide</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root{
-      --bg:#030607;
-      --surface:#081012;
-      --surface-2:#0b1518;
-      --card:#081113;
-      --card-2:#091417;
-      --border:#143035;
-      --border-soft:rgba(20,48,53,.65);
-      --green:#00ff66;
-      --green-soft:#00d95a;
+      --bg:#040708;
+      --bg-2:#071012;
+      --panel:#0b1417;
+      --panel-2:#0e1a1e;
+      --card:#0a1315;
+      --line:#17383e;
+      --green:#00ff84;
+      --green-soft:#00d46d;
       --cyan:#00d9ff;
-      --blue:#57b8ff;
+      --blue:#72baff;
       --yellow:#ffd54f;
       --orange:#ff9f1a;
-      --red:#ff5f56;
-      --purple:#cf7dff;
-      --text:#d6fff1;
-      --muted:#8bb7aa;
-      --dim:#6c8e84;
-      --shadow:0 0 20px rgba(0,255,102,.10);
-      --shadow-strong:0 0 26px rgba(0,255,102,.22);
-      --radius:10px;
+      --red:#ff6565;
+      --text:#defff4;
+      --muted:#8fb8ae;
+      --dim:#6f8f87;
+      --glow:0 0 18px rgba(0,255,132,.12);
+      --glow-strong:0 0 28px rgba(0,255,132,.22);
+      --radius:18px;
+      --sidebar-w:290px;
+      --top-h:84px;
     }
 
     *{
@@ -44,12 +45,26 @@
     }
 
     body{
-      background:var(--bg);
-      color:var(--text);
       font-family:'Tajawal',sans-serif;
+      background:
+        radial-gradient(circle at top center, rgba(0,255,132,.08), transparent 26%),
+        linear-gradient(180deg, #020506 0%, #04090a 20%, #071113 100%);
+      color:var(--text);
       min-height:100vh;
       overflow-x:hidden;
       position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.01) 1px, transparent 1px);
+      background-size:38px 38px;
+      pointer-events:none;
+      z-index:0;
     }
 
     #matrix{
@@ -60,204 +75,389 @@
       pointer-events:none;
     }
 
-    body::before{
-      content:"";
-      position:fixed;
-      inset:0;
-      background:
-        linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.010) 1px, transparent 1px);
-      background-size:42px 42px;
-      pointer-events:none;
-      z-index:0;
-    }
-
-    body::after{
-      content:"";
-      position:fixed;
-      inset:0;
-      background:repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0,0,0,.07) 2px,
-        rgba(0,0,0,.07) 4px
-      );
-      pointer-events:none;
-      z-index:0;
-    }
-
-    .wrap{
+    .layout{
       position:relative;
       z-index:2;
-      width:min(1220px,94%);
-      margin:auto;
-      padding:22px 0 80px;
+      display:flex;
+      min-height:100vh;
     }
 
-    .hero{
+    .sidebar{
+      width:var(--sidebar-w);
+      flex:0 0 var(--sidebar-w);
+      background:linear-gradient(180deg, rgba(9,18,20,.98), rgba(7,12,14,.98));
+      border-left:1px solid rgba(23,56,62,.95);
+      box-shadow:var(--glow);
+      padding:20px 16px 18px;
+      position:sticky;
+      top:0;
+      height:100vh;
+      overflow:auto;
+    }
+
+    .brand{
+      border:1px solid rgba(0,255,132,.16);
+      background:linear-gradient(180deg, rgba(0,255,132,.07), rgba(0,255,132,.02));
+      border-radius:22px;
+      padding:18px 14px;
       text-align:center;
-      padding:48px 18px 34px;
-      border-bottom:1px solid rgba(0,255,102,.10);
-      margin-bottom:22px;
-      position:relative;
+      margin-bottom:16px;
+      box-shadow:var(--glow);
     }
 
-    .hero::after{
-      content:"";
-      position:absolute;
-      bottom:-1px;
-      left:50%;
-      transform:translateX(-50%);
-      width:min(480px,82%);
-      height:1px;
-      background:linear-gradient(90deg,transparent,var(--green),transparent);
-      box-shadow:0 0 12px rgba(0,255,102,.30);
-    }
-
-    .ascii{
+    .brand .ascii{
       font-family:'Share Tech Mono',monospace;
       color:var(--green);
-      text-shadow:0 0 14px rgba(0,255,102,.65);
-      font-size:clamp(28px,7vw,76px);
-      letter-spacing:5px;
+      font-size:clamp(24px,3vw,38px);
+      letter-spacing:3px;
+      text-shadow:0 0 14px rgba(0,255,132,.6);
       line-height:1;
-      margin-bottom:14px;
+      margin-bottom:10px;
       font-weight:700;
     }
 
-    .name-badge{
+    .brand .owner{
       display:inline-block;
+      padding:10px 16px;
+      border-radius:10px;
+      border:1px solid rgba(0,255,132,.18);
+      background:rgba(0,255,132,.04);
       font-family:'Share Tech Mono',monospace;
-      color:var(--text);
-      border:1px solid rgba(0,255,102,.25);
-      background:linear-gradient(180deg, rgba(0,255,102,.08), rgba(0,255,102,.03));
-      padding:12px 30px;
-      border-radius:7px;
-      letter-spacing:2px;
-      font-size:clamp(18px,2.5vw,30px);
-      box-shadow:inset 0 0 20px rgba(0,255,102,.05), 0 0 12px rgba(0,255,102,.08);
-      margin-bottom:14px;
-    }
-
-    .subtitle-ar{
-      color:#d7fff0;
-      font-size:clamp(15px,2vw,25px);
-      margin-bottom:5px;
-    }
-
-    .subtitle-en{
-      color:var(--muted);
-      font-size:clamp(11px,1.5vw,16px);
-      font-family:'Share Tech Mono',monospace;
-      letter-spacing:1px;
+      font-size:14px;
       margin-bottom:10px;
     }
 
-    .hero-tag{
-      color:rgba(0,217,255,.78);
-      font-family:'Share Tech Mono',monospace;
-      font-size:12px;
-      letter-spacing:2px;
+    .brand p{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.8;
     }
 
-    .status-bar{
+    .side-search{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid rgba(23,56,62,.95);
+      background:rgba(8,17,19,.95);
+      border-radius:12px;
+      padding:10px 12px;
+      margin-bottom:14px;
+    }
+
+    .side-search input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      font-family:'Tajawal',sans-serif;
+      font-size:14px;
+    }
+
+    .menu-title{
+      font-size:12px;
+      color:var(--dim);
+      letter-spacing:1px;
+      margin:12px 6px 10px;
+      text-transform:uppercase;
+      font-family:'Share Tech Mono',monospace;
+    }
+
+    .nav-list{
+      display:grid;
+      gap:8px;
+      margin-bottom:18px;
+    }
+
+    .nav-link{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      text-decoration:none;
+      color:#dffff5;
+      padding:12px 13px;
+      border-radius:12px;
+      border:1px solid rgba(23,56,62,.95);
+      background:linear-gradient(180deg, rgba(10,19,21,.95), rgba(7,13,15,.95));
+      transition:.22s ease;
+      box-shadow:var(--glow);
+      font-weight:700;
+      font-size:14px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      color:var(--green);
+      border-color:rgba(0,255,132,.34);
+      transform:translateY(-1px);
+      box-shadow:var(--glow-strong);
+    }
+
+    .side-stats{
+      display:grid;
+      gap:10px;
+    }
+
+    .mini-stat{
+      border:1px solid rgba(23,56,62,.95);
+      border-radius:14px;
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      padding:12px;
+      box-shadow:var(--glow);
+    }
+
+    .mini-stat .label{
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:6px;
+    }
+
+    .mini-stat .value{
+      font-family:'Share Tech Mono',monospace;
+      color:var(--green);
+      font-size:18px;
+      font-weight:700;
+    }
+
+    .content{
+      flex:1;
+      min-width:0;
+      padding:20px 20px 70px;
+    }
+
+    .topbar{
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:14px;
       flex-wrap:wrap;
-      background:rgba(8,16,18,.92);
-      border:1px solid rgba(20,48,53,.85);
-      border-radius:8px;
-      padding:10px 14px;
       margin-bottom:18px;
-      box-shadow:var(--shadow);
-      font-family:'Share Tech Mono',monospace;
+    }
+
+    .hero{
+      border:1px solid rgba(23,56,62,.95);
+      background:linear-gradient(180deg, rgba(9,18,20,.97), rgba(7,13,15,.95));
+      border-radius:28px;
+      padding:28px 24px;
+      box-shadow:var(--glow-strong);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      bottom:0;
+      right:50%;
+      transform:translateX(50%);
+      width:min(620px,86%);
+      height:1px;
+      background:linear-gradient(90deg, transparent, var(--green), transparent);
+      box-shadow:0 0 14px rgba(0,255,132,.35);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.4fr .9fr;
+      gap:18px;
+      align-items:center;
+    }
+
+    .hero h1{
+      font-size:clamp(24px,4vw,46px);
+      color:#f4fff9;
+      margin-bottom:12px;
+      line-height:1.2;
+    }
+
+    .hero p{
+      color:var(--muted);
+      line-height:1.95;
+      font-size:16px;
+      margin-bottom:10px;
+      max-width:900px;
+    }
+
+    .hero-tags{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .hero-tag{
+      border:1px solid rgba(255,255,255,.06);
+      background:rgba(255,255,255,.02);
+      border-radius:999px;
+      padding:8px 12px;
       font-size:12px;
+      color:#dbfff2;
+      font-family:'Share Tech Mono',monospace;
+    }
+
+    .hero-panel{
+      display:grid;
+      gap:10px;
+    }
+
+    .panel-box{
+      border:1px solid rgba(23,56,62,.95);
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      border-radius:16px;
+      padding:14px;
+      box-shadow:var(--glow);
+    }
+
+    .panel-box h3{
+      color:var(--green);
+      font-family:'Share Tech Mono',monospace;
+      font-size:15px;
+      margin-bottom:8px;
+    }
+
+    .panel-box p{
+      color:#defff4;
+      line-height:1.85;
+      font-size:14px;
+    }
+
+    .status-line{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      border:1px solid rgba(23,56,62,.95);
+      background:rgba(9,18,20,.95);
+      border-radius:14px;
+      padding:12px 14px;
+      margin:18px 0;
+      box-shadow:var(--glow);
     }
 
     .status-left,
     .status-right{
       display:flex;
       align-items:center;
-      gap:10px;
+      gap:8px;
       flex-wrap:wrap;
     }
 
-    .status-chip{
-      color:var(--muted);
+    .chip{
+      border:1px solid rgba(255,255,255,.05);
       background:rgba(255,255,255,.02);
-      border:1px solid rgba(255,255,255,.03);
-      border-radius:4px;
-      padding:4px 8px;
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      color:#ddfff2;
+      font-family:'Share Tech Mono',monospace;
     }
 
     .live-dot{
       width:10px;
       height:10px;
-      background:var(--green);
       border-radius:50%;
-      box-shadow:0 0 12px rgba(0,255,102,.8);
+      background:var(--green);
+      box-shadow:0 0 14px rgba(0,255,132,.9);
       animation:pulse 1.6s infinite;
     }
 
     @keyframes pulse{
-      0%,100%{transform:scale(1);opacity:1;}
-      50%{transform:scale(.8);opacity:.7;}
+      0%,100%{transform:scale(1);opacity:1}
+      50%{transform:scale(.8);opacity:.7}
     }
 
-    .quick-nav{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      justify-content:center;
+    .banner,
+    .warn-banner,
+    .safe-banner{
+      border-radius:16px;
+      padding:15px 16px;
+      line-height:1.95;
       margin-bottom:16px;
+      box-shadow:var(--glow);
     }
 
-    .quick-nav a{
-      text-decoration:none;
-      color:var(--cyan);
-      border:1px solid rgba(0,217,255,.18);
-      background:rgba(0,217,255,.04);
-      padding:8px 12px;
-      border-radius:6px;
-      font-size:13px;
-      transition:.2s ease;
+    .banner{
+      border:1px solid rgba(23,56,62,.95);
+      background:linear-gradient(180deg, rgba(9,18,20,.96), rgba(7,13,15,.96));
+      color:#ddfff4;
     }
 
-    .quick-nav a:hover{
-      color:#021013;
-      background:var(--cyan);
-      box-shadow:0 0 16px rgba(0,217,255,.25);
+    .warn-banner{
+      border:1px solid rgba(255,101,101,.20);
+      background:linear-gradient(180deg, rgba(36,10,10,.56), rgba(18,8,8,.76));
+      color:#ffd9d9;
     }
 
-    .tabs{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      justify-content:center;
+    .safe-banner{
+      border:1px solid rgba(0,255,132,.18);
+      background:linear-gradient(180deg, rgba(8,22,18,.76), rgba(6,14,12,.80));
+      color:#defff3;
+    }
+
+    .quick-links{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+      gap:10px;
       margin-bottom:18px;
     }
 
-    .tab{
-      background:linear-gradient(180deg, rgba(10,18,20,.95), rgba(6,12,14,.95));
-      border:1px solid rgba(20,48,53,.95);
-      color:#caffea;
-      padding:10px 14px;
-      border-radius:7px;
-      cursor:pointer;
-      transition:.25s ease;
-      font-size:14px;
-      box-shadow:var(--shadow);
+    .quick-links a{
+      text-decoration:none;
+      color:#dcfff3;
+      font-weight:700;
+      text-align:center;
+      border:1px solid rgba(23,56,62,.95);
+      background:linear-gradient(180deg, rgba(10,19,21,.95), rgba(7,13,15,.95));
+      border-radius:14px;
+      padding:12px 14px;
+      transition:.22s ease;
+      box-shadow:var(--glow);
     }
 
-    .tab:hover,
-    .tab.active{
-      border-color:rgba(0,255,102,.45);
+    .quick-links a:hover{
       color:var(--green);
-      box-shadow:var(--shadow-strong);
+      border-color:rgba(0,255,132,.34);
+      transform:translateY(-2px);
+      box-shadow:var(--glow-strong);
+    }
+
+    .toolbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .section-tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .tab-btn{
+      border:none;
+      cursor:pointer;
+      background:linear-gradient(180deg, rgba(9,18,20,.96), rgba(7,12,14,.96));
+      border:1px solid rgba(23,56,62,.95);
+      color:#ddfff4;
+      padding:10px 14px;
+      border-radius:12px;
+      transition:.2s ease;
+      box-shadow:var(--glow);
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active{
+      color:var(--green);
+      border-color:rgba(0,255,132,.34);
       transform:translateY(-1px);
+      box-shadow:var(--glow-strong);
     }
 
     .section{
@@ -270,54 +470,59 @@
     }
 
     @keyframes fade{
-      from{opacity:0; transform:translateY(6px);}
-      to{opacity:1; transform:translateY(0);}
+      from{opacity:0;transform:translateY(6px)}
+      to{opacity:1;transform:translateY(0)}
     }
 
-    .section-title{
+    .section-head{
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:12px;
       flex-wrap:wrap;
-      padding:12px 4px 10px;
-      border-bottom:1px solid rgba(0,255,102,.08);
-      margin-bottom:16px;
+      padding:10px 4px 12px;
+      border-bottom:1px solid rgba(0,255,132,.08);
+      margin:6px 0 16px;
     }
 
-    .section-title h2{
+    .section-head h2{
       font-family:'Share Tech Mono',monospace;
       color:var(--cyan);
-      font-size:clamp(16px,2vw,26px);
+      font-size:clamp(18px,2.6vw,30px);
     }
 
-    .section-title span{
+    .section-head span{
       color:var(--muted);
       font-size:14px;
     }
 
-    .tip-box,
-    .warn-box,
-    .info-box{
-      border:1px solid rgba(20,48,53,.95);
-      border-radius:10px;
-      background:linear-gradient(180deg, rgba(7,16,18,.96), rgba(6,12,14,.96));
-      padding:14px 16px;
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:12px;
       margin-bottom:18px;
-      box-shadow:var(--shadow);
-      line-height:1.9;
     }
 
-    .tip-box{ color:#d6fff1; }
-    .info-box{
-      border-color:rgba(87,184,255,.18);
-      background:linear-gradient(180deg, rgba(6,13,18,.95), rgba(5,10,14,.98));
-      color:#d7f4ff;
+    .stat-card{
+      border:1px solid rgba(23,56,62,.95);
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      padding:15px;
+      box-shadow:var(--glow);
     }
-    .warn-box{
-      border-color:rgba(255,93,86,.25);
-      background:linear-gradient(180deg, rgba(30,8,8,.50), rgba(16,6,6,.65));
-      color:#ffd6d2;
+
+    .stat-card .num{
+      font-family:'Share Tech Mono',monospace;
+      color:var(--green);
+      font-size:28px;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+
+    .stat-card .txt{
+      color:#dcfff3;
+      line-height:1.8;
+      font-size:14px;
     }
 
     .cards{
@@ -328,39 +533,45 @@
     }
 
     .card{
-      background:linear-gradient(180deg, rgba(8,17,19,.98), rgba(6,12,14,.98));
-      border:1px solid rgba(20,48,53,.95);
-      border-radius:10px;
+      background:linear-gradient(180deg, rgba(9,18,20,.98), rgba(7,13,15,.98));
+      border:1px solid rgba(23,56,62,.95);
+      border-radius:18px;
       overflow:hidden;
-      box-shadow:var(--shadow);
-      transition:.25s ease;
+      box-shadow:var(--glow);
+      transition:.22s ease;
     }
 
     .card:hover{
-      border-color:rgba(0,255,102,.28);
-      box-shadow:var(--shadow-strong);
+      border-color:rgba(0,255,132,.28);
+      box-shadow:var(--glow-strong);
+      transform:translateY(-1px);
+    }
+
+    .card.hidden-by-search{
+      display:none;
     }
 
     .card-head{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:10px;
+      gap:8px;
       padding:12px 14px;
-      background:linear-gradient(180deg, rgba(0,255,102,.08), rgba(0,255,102,.02));
-      border-bottom:1px solid rgba(0,255,102,.08);
+      background:linear-gradient(180deg, rgba(0,255,132,.08), rgba(0,255,132,.02));
+      border-bottom:1px solid rgba(0,255,132,.08);
     }
 
     .badge{
+      border-radius:999px;
+      border:1px solid rgba(0,255,132,.18);
+      background:rgba(0,255,132,.05);
+      padding:4px 8px;
       font-size:11px;
-      color:#d7fff0;
-      border:1px solid rgba(0,255,102,.18);
-      border-radius:4px;
-      padding:3px 7px;
-      background:rgba(0,255,102,.05);
+      color:#dcfff2;
+      white-space:nowrap;
     }
 
-    .cmd-title{
+    .card-title{
       font-family:'Share Tech Mono',monospace;
       color:var(--green);
       font-size:17px;
@@ -368,21 +579,22 @@
     }
 
     .card-body{
-      padding:16px 14px 14px;
+      padding:15px 14px 14px;
     }
 
     .card-desc{
-      color:#d5fff0;
-      margin-bottom:12px;
+      color:#dcfff4;
+      line-height:1.9;
       font-size:15px;
+      margin-bottom:12px;
     }
 
     .terminal{
-      border:1px solid rgba(20,48,53,.95);
-      border-radius:8px;
+      border:1px solid rgba(23,56,62,.95);
+      border-radius:12px;
       overflow:hidden;
-      background:#04090a;
-      box-shadow:inset 0 0 24px rgba(0,0,0,.45);
+      background:#03090a;
+      box-shadow:inset 0 0 18px rgba(0,0,0,.48);
     }
 
     .term-top{
@@ -390,10 +602,10 @@
       align-items:center;
       justify-content:space-between;
       gap:8px;
-      padding:8px 10px;
-      border-bottom:1px solid rgba(20,48,53,.8);
-      font-family:'Share Tech Mono',monospace;
+      padding:9px 10px;
+      border-bottom:1px solid rgba(23,56,62,.75);
       color:var(--dim);
+      font-family:'Share Tech Mono',monospace;
       font-size:11px;
     }
 
@@ -408,63 +620,69 @@
       border-radius:50%;
     }
 
-    .dot.red{background:var(--red);}
-    .dot.yellow{background:var(--yellow);}
-    .dot.green{background:var(--green);}
+    .dot.red{background:var(--red)}
+    .dot.yellow{background:var(--yellow)}
+    .dot.green{background:var(--green)}
+
+    .term-code-wrap{
+      position:relative;
+    }
 
     .term-code{
-      font-family:'Share Tech Mono',monospace;
-      color:#b9ffd9;
-      font-size:13px;
-      line-height:1.9;
-      padding:12px;
       direction:ltr;
       text-align:left;
       white-space:pre-wrap;
+      padding:12px 12px 48px;
+      font-family:'Share Tech Mono',monospace;
+      color:#bfffe0;
+      line-height:1.9;
+      font-size:12.7px;
     }
 
-    .toggle-btn,
-    .copy-btn,
-    .small-btn{
+    .copy-btn{
+      position:absolute;
+      left:10px;
+      bottom:10px;
+      border:none;
+      cursor:pointer;
+      border-radius:10px;
+      padding:8px 12px;
+      background:linear-gradient(180deg, rgba(0,255,132,.14), rgba(0,255,132,.06));
+      color:var(--green);
+      font-family:'Share Tech Mono',monospace;
+      font-size:11px;
+      transition:.2s ease;
+    }
+
+    .copy-btn:hover{
+      box-shadow:0 0 14px rgba(0,255,132,.18);
+    }
+
+    .toggle-btn{
       margin-top:12px;
       width:100%;
       border:none;
-      background:linear-gradient(180deg, rgba(0,255,102,.12), rgba(0,255,102,.05));
-      color:var(--green);
-      padding:10px 12px;
-      border-radius:7px;
       cursor:pointer;
+      border-radius:10px;
+      padding:10px 12px;
+      background:linear-gradient(180deg, rgba(0,255,132,.12), rgba(0,255,132,.05));
+      color:var(--green);
       font-family:'Share Tech Mono',monospace;
       transition:.2s ease;
     }
 
-    .copy-btn{
-      margin-top:8px;
-      color:var(--cyan);
-      background:linear-gradient(180deg, rgba(0,217,255,.10), rgba(0,217,255,.04));
-    }
-
-    .small-btn{
-      width:auto;
-      display:inline-block;
-      padding:8px 12px;
-      margin:6px 6px 0 0;
-    }
-
-    .toggle-btn:hover,
-    .copy-btn:hover,
-    .small-btn:hover{
-      box-shadow:0 0 14px rgba(0,255,102,.18);
+    .toggle-btn:hover{
+      box-shadow:0 0 14px rgba(0,255,132,.18);
     }
 
     .extra{
       display:none;
       margin-top:12px;
       padding:12px;
-      border:1px solid rgba(0,255,102,.09);
-      border-radius:7px;
-      background:rgba(0,255,102,.03);
-      color:#d8fff1;
+      border:1px solid rgba(0,255,132,.10);
+      border-radius:12px;
+      background:rgba(0,255,132,.03);
+      color:#dcfff2;
       line-height:1.9;
       font-size:14px;
     }
@@ -473,123 +691,155 @@
       display:block;
     }
 
-    .grid-2{
+    .roadmap{
       display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:16px;
-      margin-bottom:18px;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:14px;
+      margin-bottom:20px;
     }
 
-    .summary-card{
-      border:1px solid var(--border-soft);
-      border-radius:10px;
-      background:linear-gradient(180deg, rgba(8,16,18,.96), rgba(5,11,13,.96));
+    .step{
+      border:1px solid rgba(23,56,62,.95);
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      border-radius:16px;
       padding:16px;
-      box-shadow:var(--shadow);
+      box-shadow:var(--glow);
     }
 
-    .summary-card h3{
+    .step h3{
       color:var(--green);
       font-family:'Share Tech Mono',monospace;
       font-size:18px;
-      margin-bottom:10px;
+      margin-bottom:8px;
     }
 
-    .summary-card p,
-    .summary-card li{
-      color:#d7fff1;
+    .step p{
+      color:#dcfff3;
       line-height:1.9;
-      font-size:14px;
-    }
-
-    .summary-card ul{
-      padding-right:18px;
+      font-size:15px;
     }
 
     .table-wrap{
       overflow:auto;
       margin-bottom:18px;
-      border:1px solid rgba(20,48,53,.95);
-      border-radius:10px;
-      box-shadow:var(--shadow);
+      border:1px solid rgba(23,56,62,.95);
+      border-radius:16px;
+      box-shadow:var(--glow);
     }
 
     table{
       width:100%;
+      min-width:720px;
       border-collapse:collapse;
-      min-width:640px;
-      background:linear-gradient(180deg, rgba(7,15,17,.98), rgba(6,11,13,.98));
+      background:linear-gradient(180deg, rgba(8,16,18,.98), rgba(6,11,13,.98));
     }
 
-    th, td{
-      border:1px solid rgba(20,48,53,.8);
-      padding:10px 12px;
+    th,td{
+      border:1px solid rgba(23,56,62,.78);
+      padding:11px 12px;
       text-align:center;
       font-size:14px;
     }
 
     th{
-      background:rgba(0,255,102,.08);
+      background:rgba(0,255,132,.08);
       color:var(--green);
     }
 
     td{
-      color:#d8fff1;
+      color:#dcfff4;
+      line-height:1.8;
     }
 
-    .hero-tools{
+    .glossary{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-      gap:10px;
-      margin:0 0 18px;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:14px;
+      margin-bottom:20px;
     }
 
-    .tool-chip{
-      border:1px solid rgba(0,255,102,.12);
-      border-radius:8px;
-      background:rgba(0,255,102,.03);
-      padding:10px 12px;
-      color:#d8fff1;
-      font-size:13px;
-      text-align:center;
+    .glossary-item{
+      border:1px solid rgba(23,56,62,.95);
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      padding:14px;
+      box-shadow:var(--glow);
     }
 
-    .channel-box{
-      margin-top:24px;
-      border:1px solid rgba(0,255,102,.18);
-      border-radius:10px;
-      padding:24px 16px;
-      text-align:center;
-      background:linear-gradient(180deg, rgba(8,18,18,.95), rgba(5,11,12,.95));
-      box-shadow:var(--shadow-strong);
-    }
-
-    .channel-box h3{
+    .glossary-item h3{
       color:var(--green);
       font-family:'Share Tech Mono',monospace;
-      font-size:24px;
+      font-size:17px;
+      margin-bottom:8px;
+    }
+
+    .glossary-item p{
+      color:#defff4;
+      line-height:1.85;
+      font-size:14px;
+    }
+
+    .faq{
+      display:grid;
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .faq-item{
+      border:1px solid rgba(23,56,62,.95);
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      padding:15px 16px;
+      box-shadow:var(--glow);
+    }
+
+    .faq-item h3{
+      color:var(--green);
+      margin-bottom:8px;
+      font-size:18px;
+    }
+
+    .faq-item p{
+      color:#defff4;
+      line-height:1.9;
+    }
+
+    .telegram{
+      margin-top:28px;
+      border:1px solid rgba(0,255,132,.18);
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(8,20,19,.96), rgba(5,11,12,.96));
+      padding:30px 18px;
+      text-align:center;
+      box-shadow:var(--glow-strong);
+    }
+
+    .telegram h3{
+      color:var(--green);
+      font-family:'Share Tech Mono',monospace;
+      font-size:28px;
       margin-bottom:10px;
     }
 
-    .channel-box p{
-      color:#cffff0;
+    .telegram p{
+      color:#dcfff3;
       line-height:1.9;
       margin-bottom:16px;
     }
 
-    .channel-btn{
+    .telegram .btn{
       display:inline-block;
       text-decoration:none;
-      color:#021108;
-      background:linear-gradient(90deg, var(--green), #70ffb0);
-      padding:12px 24px;
-      border-radius:7px;
-      font-weight:700;
+      color:#04130c;
+      background:linear-gradient(90deg, var(--green), #73ffc0);
+      padding:13px 24px;
+      border-radius:12px;
+      font-weight:800;
+      box-shadow:0 0 18px rgba(0,255,132,.24);
       margin-bottom:10px;
-      box-shadow:0 0 18px rgba(0,255,102,.25);
     }
 
-    .channel-link{
+    .telegram .link{
       color:var(--cyan);
       font-family:'Share Tech Mono',monospace;
       font-size:13px;
@@ -597,709 +847,743 @@
     }
 
     footer{
-      margin-top:24px;
       text-align:center;
-      color:rgba(214,255,241,.55);
-      font-size:12px;
+      color:rgba(220,255,244,.58);
       line-height:1.9;
+      margin-top:18px;
+      font-size:12px;
     }
 
-    .floating-top{
-      position:fixed;
-      left:16px;
-      bottom:16px;
-      z-index:20;
+    .mobile-toggle{
+      display:none;
+      width:100%;
       border:none;
-      border-radius:999px;
-      width:48px;
-      height:48px;
-      background:linear-gradient(180deg, rgba(0,255,102,.16), rgba(0,255,102,.06));
-      color:var(--green);
-      font-size:20px;
       cursor:pointer;
-      box-shadow:0 0 16px rgba(0,255,102,.22);
+      margin-bottom:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      background:linear-gradient(180deg, rgba(10,19,21,.96), rgba(7,13,15,.96));
+      border:1px solid rgba(23,56,62,.95);
+      color:var(--green);
+      font-family:'Share Tech Mono',monospace;
+      box-shadow:var(--glow);
     }
 
-    .hidden{
-      display:none !important;
+    @media (max-width:1080px){
+      .layout{
+        display:block;
+      }
+
+      .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+        border-left:none;
+        border-bottom:1px solid rgba(23,56,62,.95);
+      }
+
+      .content{
+        padding:18px 16px 60px;
+      }
+
+      .hero-grid{
+        grid-template-columns:1fr;
+      }
+
+      .mobile-toggle{
+        display:block;
+      }
     }
 
-    @media (max-width:900px){
-      .grid-2{grid-template-columns:1fr;}
+    @media (max-width:760px){
+      .section-tabs{
+        width:100%;
+      }
+
+      .cards{
+        grid-template-columns:1fr;
+      }
+
+      .quick-links{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
     }
 
-    @media (max-width:700px){
-      .wrap{width:min(95%,95%);}
-      .cards{grid-template-columns:1fr;}
-      .tab{font-size:13px;padding:9px 12px;}
-      .card-desc{font-size:14px;}
-      .term-code{font-size:12px;}
+    @media (max-width:520px){
+      .quick-links,
+      .stats-grid{
+        grid-template-columns:1fr;
+      }
     }
   </style>
 </head>
 <body>
   <canvas id="matrix"></canvas>
 
-  <div class="wrap" id="top">
-    <header class="hero">
-      <div class="ascii">KALI LINUX</div>
-      <div class="name-badge">Albert Gonzalez</div>
-      <div class="subtitle-ar">الدليل العربي الشامل لكالي لينكس — بأسلوب خبير أمن سيبراني</div>
-      <div class="subtitle-en">Ultimate Arabic Kali Linux Guide — Cybersecurity Expert Style</div>
-      <div class="hero-tag">HHV_R@</div>
-    </header>
-
-    <div class="status-bar">
-      <div class="status-left">
-        <span class="status-chip">HHV_R@</span>
-        <span class="status-chip">Kali GNU/Linux Rolling</span>
-        <span class="status-chip">Arabic Cybersecurity Guide</span>
-      </div>
-      <div class="status-right">
-        <span class="status-chip" id="typingStatus">root@kali:~# system online</span>
-        <span class="live-dot"></span>
-      </div>
-    </div>
-
-    <div class="quick-nav">
-      <a href="#section-overview">نظرة عامة</a>
-      <a href="#section-tools">أدوات كالي</a>
-      <a href="#section-roadmap">خارطة التعلم</a>
-      <a href="#section-channel">القناة</a>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" onclick="showSection('overview', this)">البداية 🚀</button>
-      <button class="tab" onclick="showSection('nav', this)">التنقل 📁</button>
-      <button class="tab" onclick="showSection('files', this)">الملفات 📄</button>
-      <button class="tab" onclick="showSection('view', this)">العرض 👁️</button>
-      <button class="tab" onclick="showSection('perm', this)">الصلاحيات 🔐</button>
-      <button class="tab" onclick="showSection('users', this)">المستخدمون 👤</button>
-      <button class="tab" onclick="showSection('search', this)">البحث 🔎</button>
-      <button class="tab" onclick="showSection('system', this)">النظام ⚙️</button>
-      <button class="tab" onclick="showSection('disk', this)">الأقراص 💽</button>
-      <button class="tab" onclick="showSection('network', this)">الشبكة 🌐</button>
-      <button class="tab" onclick="showSection('compress', this)">الضغط 📦</button>
-      <button class="tab" onclick="showSection('pipes', this)">Pipes 🔀</button>
-      <button class="tab" onclick="showSection('bash', this)">Bash 💻</button>
-      <button class="tab" onclick="showSection('logs', this)">السجلات 🧾</button>
-      <button class="tab" onclick="showSection('tools', this)">أدوات كالي 🛠️</button>
-      <button class="tab" onclick="showSection('cheatsheet', this)">Cheatsheet ⚡</button>
-    </div>
-
-    <section id="overview" class="section active">
-      <div class="section-title" id="section-overview">
-        <h2>Overview — البداية الاحترافية</h2>
-        <span>ابدأ صح قبل ما تتعمق في كالي لينكس</span>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="ascii">KALI</div>
+        <div class="owner">Albert Gonzalez</div>
+        <p>الدليل العربي الاحترافي لكالي لينكس — تصميم V2 شامل، منظم، وقابل للتطوير.</p>
       </div>
 
-      <div class="info-box">
-        هذا الموقع يركز على <strong>أساسيات لينكس وكالي لينكس</strong> بشكل مرتب وعملي.  
-        كالي لينكس هو توزيعة مبنية للأمن السيبراني والاختبار الأمني، لكن قوتك الحقيقية تبدأ من إتقان:
-        الملفات، التنقل، الصلاحيات، الشبكات، الخدمات، Bash، وفهم طريقة عمل النظام.
+      <div class="side-search">
+        <span>🔎</span>
+        <input id="globalSearch" type="text" placeholder="ابحث داخل الموقع...">
       </div>
 
-      <div class="grid-2">
-        <div class="summary-card">
-          <h3>ماذا ستتعلم هنا؟</h3>
-          <ul>
-            <li>التحكم الكامل بالملفات والمجلدات</li>
-            <li>التنقل داخل هيكلية النظام</li>
-            <li>فهم صلاحيات لينكس والملكية</li>
-            <li>إدارة العمليات والخدمات</li>
-            <li>الشبكات والاتصالات الأساسية</li>
-            <li>الضغط، الأرشفة، والـ pipes</li>
-            <li>أساسيات Bash scripting</li>
-            <li>السجلات وطرق تحليلها</li>
-            <li>أهم أدوات كالي لينكس المشهورة</li>
-          </ul>
+      <div class="menu-title">Navigation</div>
+      <nav class="nav-list" id="sideNav">
+        <a class="nav-link active" href="#overview" data-section="overview"><span>نظرة عامة</span><span>01</span></a>
+        <a class="nav-link" href="#setup" data-section="setup"><span>التثبيت والمختبر</span><span>02</span></a>
+        <a class="nav-link" href="#linux" data-section="linux"><span>أساسيات لينكس</span><span>03</span></a>
+        <a class="nav-link" href="#files" data-section="files"><span>الملفات والصلاحيات</span><span>04</span></a>
+        <a class="nav-link" href="#system" data-section="system"><span>إدارة النظام</span><span>05</span></a>
+        <a class="nav-link" href="#network" data-section="network"><span>الشبكات</span><span>06</span></a>
+        <a class="nav-link" href="#web" data-section="web"><span>الويب</span><span>07</span></a>
+        <a class="nav-link" href="#scripting" data-section="scripting"><span>السكربتات</span><span>08</span></a>
+        <a class="nav-link" href="#tools" data-section="tools"><span>أدوات كالي</span><span>09</span></a>
+        <a class="nav-link" href="#forensics" data-section="forensics"><span>DFIR / Forensics</span><span>10</span></a>
+        <a class="nav-link" href="#osint" data-section="osint"><span>OSINT</span><span>11</span></a>
+        <a class="nav-link" href="#glossary" data-section="glossary"><span>المصطلحات</span><span>12</span></a>
+        <a class="nav-link" href="#roadmap" data-section="roadmap"><span>خطة 30 يوم</span><span>13</span></a>
+        <a class="nav-link" href="#cheatsheet" data-section="cheatsheet"><span>Cheatsheet</span><span>14</span></a>
+        <a class="nav-link" href="#faq" data-section="faq"><span>FAQ</span><span>15</span></a>
+      </nav>
+
+      <div class="menu-title">Stats</div>
+      <div class="side-stats">
+        <div class="mini-stat">
+          <div class="label">الأقسام</div>
+          <div class="value">15+</div>
         </div>
-
-        <div class="summary-card" id="section-roadmap">
-          <h3>خارطة التعلم الصحيحة</h3>
-          <ul>
-            <li>1) تعلم لينكس الأساسي أولاً</li>
-            <li>2) افهم الملفات والصلاحيات والشبكة</li>
-            <li>3) ابدأ بـ Bash وقراءة السجلات</li>
-            <li>4) بعدها انتقل لأدوات كالي</li>
-            <li>5) ركّز على الاستخدام الأخلاقي والقانوني فقط</li>
-            <li>6) تعلّم على بيئة تجريبية أو لاب خاص بك</li>
-          </ul>
+        <div class="mini-stat">
+          <div class="label">أهم الأدوات</div>
+          <div class="value">20+</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">خطة التعلم</div>
+          <div class="value">30 Day</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">الوضع</div>
+          <div class="value">ONLINE</div>
         </div>
       </div>
+    </aside>
 
-      <div class="hero-tools">
-        <div class="tool-chip">Terminal Mastery</div>
-        <div class="tool-chip">Linux Fundamentals</div>
-        <div class="tool-chip">Cybersecurity Workflow</div>
-        <div class="tool-chip">Kali Linux Essentials</div>
-        <div class="tool-chip">Practical Commands</div>
-        <div class="tool-chip">Arabic Learning Hub</div>
-      </div>
+    <main class="content">
+      <button class="mobile-toggle" onclick="toggleSidebar()">☰ TOGGLE SIDEBAR</button>
 
-      <div class="tip-box">
-        أهم نصيحة: لا تبدأ بالأدوات الثقيلة قبل أن تتقن النظام نفسه.  
-        خبير الأمن السيبراني الحقيقي لا يعتمد على الأداة فقط، بل يفهم <strong>النظام، الشبكة، الصلاحيات، والآثار</strong>.
-      </div>
-    </section>
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1>V2 — الدليل العربي الأسطوري لكالي لينكس</h1>
+            <p>
+              هذه نسخة V2 مصممة حتى تكون أقوى، أنظف، وأكثر احترافية: واجهة فخمة، Sidebar جانبي،
+              أقسام منظمة، نسخ أوامر بضغطة زر، Glossary، خطة 30 يوم، أدوات كالي، وأسلوب عرض يبين الموقع بمستوى قوي جداً.
+            </p>
+            <p>
+              المحتوى هنا تعليمي واحترافي وآمن. الهدف هو بناء فهم حقيقي في لينكس، الشبكات، الويب،
+              إدارة النظام، المختبر القانوني، وسير العمل المنظم — وليس مجرد استعراض أدوات.
+            </p>
 
-    <section id="nav" class="section">
-      <div class="section-title">
-        <h2>Navigation — التنقل بين المجلدات</h2>
-        <span>ابدأ من معرفة مكانك الحالي داخل النظام</span>
-      </div>
-
-      <div class="tip-box">
-        لينكس يبدأ من الجذر <strong>/</strong>، وكل شيء يعتبر ملف أو مجلد. التعود على أوامر التنقل هو أول خطوة لفهم النظام.
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">أساسي</span><span class="cmd-title">pwd</span></div>
-          <div class="card-body">
-            <div class="card-desc">اعرض مسار المجلد الحالي بشكل كامل</div>
-            <div class="terminal">
-              <div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="pwd">root@kali:~# pwd
-/root</div>
+            <div class="hero-tags">
+              <span class="hero-tag">KALI LINUX</span>
+              <span class="hero-tag">ARABIC GUIDE</span>
+              <span class="hero-tag">CYBER LEARNING</span>
+              <span class="hero-tag">SAFE LAB</span>
+              <span class="hero-tag">PRO WORKFLOW</span>
             </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">يفيدك عندما تضيع داخل المجلدات وتريد معرفة مكانك الحالي بدقة.</div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="panel-box">
+              <h3>V2 FEATURES</h3>
+              <p>Sidebar • Search • Copy Commands • Glossary • Roadmap • Modern Layout • Expert Style</p>
+            </div>
+            <div class="panel-box">
+              <h3>FOCUS</h3>
+              <p>Linux Basics, Networking, Web, Tools, DFIR, OSINT, Scripting, Documentation</p>
+            </div>
+            <div class="panel-box">
+              <h3>MINDSET</h3>
+              <p>Learn deeply • Work legally • Build labs • Document everything • Stay organized</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">أساسي</span><span class="cmd-title">ls</span></div>
-          <div class="card-body">
-            <div class="card-desc">عرض محتوى المجلد مع خيارات متعددة</div>
-            <div class="terminal">
-              <div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="ls -la">root@kali:~# ls
-root@kali:~# ls -l
-root@kali:~# ls -la
-root@kali:~# ls -lh
-root@kali:~# ls -lt</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">الأمر <strong>ls -la</strong> يعرض كل الملفات بما فيها المخفية التي تبدأ بنقطة.</div>
-          </div>
+      <div class="status-line">
+        <div class="status-left">
+          <span class="chip">Kali GNU/Linux</span>
+          <span class="chip">Arabic V2</span>
+          <span class="chip">Expert Layout</span>
+          <span class="chip">Single File</span>
         </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">أساسي</span><span class="cmd-title">cd</span></div>
-          <div class="card-body">
-            <div class="card-desc">التنقل بين المجلدات</div>
-            <div class="terminal">
-              <div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="cd /etc">root@kali:~# cd /etc
-root@kali:~# cd ..
-root@kali:~# cd ~
-root@kali:~# cd -
-root@kali:~# cd /folder</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>cd ..</strong> يرجعك مجلد واحد للخلف، و<strong>cd ~</strong> يرجعك لمجلد المنزل.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">إضافي</span><span class="cmd-title">tree</span></div>
-          <div class="card-body">
-            <div class="card-desc">عرض هيكل المجلدات كشجرة</div>
-            <div class="terminal">
-              <div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="tree -L 2">root@kali:~# tree
-root@kali:~# tree -L 2
-root@kali:~# tree -d</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">مفيد جداً لفهم البنية العامة للمجلدات داخل المشاريع الكبيرة.</div>
-          </div>
+        <div class="status-right">
+          <span class="chip" id="typingStatus">root@kali:~# system knowledge online</span>
+          <span class="live-dot"></span>
         </div>
       </div>
 
-      <div class="tip-box">
-        مجلدات النظام الأساسية: <strong>/root</strong> المدير، <strong>/home</strong> المستخدمون، <strong>/etc</strong> الإعدادات، <strong>/var</strong> البيانات المتغيرة، <strong>/tmp</strong> الملفات المؤقتة، <strong>/opt</strong> البرامج، <strong>/bin</strong> الأوامر.
-      </div>
-    </section>
-
-    <section id="files" class="section">
-      <div class="section-title">
-        <h2>File Management — إدارة الملفات والمجلدات</h2>
-        <span>إنشاء، نسخ، نقل، روابط، حذف</span>
+      <div class="warn-banner">
+        <strong>تنبيه مهم:</strong>
+        هذا الموقع تعليمي فقط. استخدم كالي لينكس داخل مختبرك الشخصي أو ضمن بيئات تملك إذناً قانونياً لاختبارها.
+        الاحتراف الحقيقي يعني معرفة، انضباط، ومسؤولية — وليس إساءة استخدام الأدوات.
       </div>
 
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">إنشاء</span><span class="cmd-title">mkdir</span></div>
-          <div class="card-body">
-            <div class="card-desc">إنشاء مجلدات جديدة</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="mkdir -p a/b/c">root@kali:~# mkdir myfolder
-root@kali:~# mkdir -p a/b/c
-root@kali:~# mkdir {f1,f2,f3}</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>-p</strong> ينشئ المجلدات المتداخلة دفعة واحدة.</div>
-          </div>
-        </div>
+      <div class="safe-banner">
+        <strong>شنو راح تلقى هنا؟</strong>
+        تثبيت، مختبر افتراضي، أساسيات لينكس، ملفات وصلاحيات، إدارة النظام، الشبكات، الويب، Bash وPython،
+        أدوات كالي المشهورة، DFIR، OSINT، مصطلحات، خطة 30 يوم، وملخص أوامر سريع.
+      </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">إنشاء</span><span class="cmd-title">touch</span></div>
-          <div class="card-body">
-            <div class="card-desc">إنشاء ملف فارغ أو تحديث timestamp</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="touch notes.txt">root@kali:~# touch notes.txt
-root@kali:~# touch f{1..5}.txt</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">إذا كان الملف موجوداً فلن يُحذف، بل يتم فقط تحديث وقت آخر تعديل.</div>
-          </div>
-        </div>
+      <div class="quick-links">
+        <a href="#tools">أدوات كالي</a>
+        <a href="#roadmap">خطة 30 يوم</a>
+        <a href="#glossary">المصطلحات</a>
+        <a href="#cheatsheet">Cheatsheet</a>
+        <a href="#faq">FAQ</a>
+        <a href="#telegram-channel">قناة التليجرام</a>
+      </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">نسخ</span><span class="cmd-title">cp</span></div>
-          <div class="card-body">
-            <div class="card-desc">نسخ الملفات والمجلدات</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="cp -r folder /tmp">root@kali:~# cp file.txt copy.txt
-root@kali:~# cp -r folder/ /tmp
-root@kali:~# cp -p file.txt /bak</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>-r</strong> لنسخ المجلدات، و<strong>-p</strong> للحفاظ على الصلاحيات والتواريخ.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">إعادة تسمية</span><span class="cmd-title">mv</span></div>
-          <div class="card-body">
-            <div class="card-desc">نقل أو إعادة تسمية ملف أو مجلد</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="mv old.txt new.txt">root@kali:~# mv file.txt /home
-root@kali:~# mv old.txt new.txt
-root@kali:~# mv *.log /var/logs</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">إذا كان الهدف مجلداً سيتم نقل الملف إليه، وإذا كان اسماً جديداً فسيتم تغيير الاسم.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">روابط</span><span class="cmd-title">ln</span></div>
-          <div class="card-body">
-            <div class="card-desc">إنشاء روابط صلبة وناعمة</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="ln -s file.txt softlink">root@kali:~# ln file.txt hardlink
-root@kali:~# ln -s file.txt softlink</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">الـ <strong>soft link</strong> يشبه الاختصار، أما الـ <strong>hard link</strong> فيشير مباشرة إلى نفس البيانات.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge">حذف</span><span class="cmd-title">rm</span></div>
-          <div class="card-body">
-            <div class="card-desc">حذف الملفات والمجلدات</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="rm -rf folder">root@kali:~# rm file.txt
-root@kali:~# rm -i file.txt
-root@kali:~# rm -r folder
-root@kali:~# rm -rf folder</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">الأمر <strong>rm -rf</strong> خطير جداً لأنه يحذف بدون تأكيد. استعمله بحذر شديد.</div>
-          </div>
+      <div class="toolbar">
+        <div class="section-tabs" id="topTabs">
+          <button class="tab-btn active" data-section="overview">Overview</button>
+          <button class="tab-btn" data-section="setup">Setup</button>
+          <button class="tab-btn" data-section="linux">Linux</button>
+          <button class="tab-btn" data-section="tools">Tools</button>
+          <button class="tab-btn" data-section="roadmap">Roadmap</button>
         </div>
       </div>
 
-      <div class="warn-box">
-        <strong>تحذير:</strong> لا تستخدم <strong>rm -rf</strong> على مجلدات مهمة أو وأنت مستخدم root إلا إذا كنت متأكد 100%.
-      </div>
-    </section>
+      <section id="overview" class="section active">
+        <div class="section-head">
+          <h2>Overview — ما هو Kali Linux؟</h2>
+          <span>ابدأ بالفهم قبل الأدوات</span>
+        </div>
 
-    <section id="view" class="section">
-      <div class="section-title">
-        <h2>Viewing & Editing — عرض وتحرير الملفات</h2>
-        <span>قراءة، تصفح، تحرير، بحث داخل النصوص</span>
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">عرض</span><span class="cmd-title">cat</span></div>
-          <div class="card-body">
-            <div class="card-desc">عرض محتوى الملف كاملاً</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="cat file.txt">root@kali:~# cat file.txt
-root@kali:~# cat -n file.txt
-root@kali:~# cat /etc/passwd</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>-n</strong> يضيف أرقام الأسطر، مفيد أثناء القراءة والتحليل.</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="num">15+</div>
+            <div class="txt">أقسام رئيسية تغطي الأساسيات والتخصصات المهمة.</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">20+</div>
+            <div class="txt">أدوات مشهورة موضحة بشكل تعليمي ومرتب.</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">30</div>
+            <div class="txt">خطة تعلم يومية منظمة من الصفر للبناء الحقيقي.</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">V2</div>
+            <div class="txt">واجهة أقوى، أنظف، وقابلة للتوسعة بسهولة.</div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">تصفح</span><span class="cmd-title">less / more</span></div>
-          <div class="card-body">
-            <div class="card-desc">تصفح الملفات الكبيرة</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="less /var/log/syslog">root@kali:~# less /var/log/syslog
-root@kali:~# more file.txt</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head">
+              <span class="badge">تعريف</span>
+              <span class="card-title">Kali Linux</span>
             </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">داخل less تقدر تستخدم الأسهم والبحث بـ / ثم q للخروج.</div>
+            <div class="card-body">
+              <div class="card-desc">
+                توزيعة مبنية على Debian، معروفة في التعلم الأمني، التحليل الجنائي الرقمي، تحليل الشبكات، المختبرات التعليمية، وإدارة الأدوات بشكل احترافي.
+              </div>
+              <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
+              <div class="extra">
+                كالي لينكس ليس "زر اختراق". هو بيئة أدوات قوية، لكن الاحتراف الحقيقي يعتمد على فهم لينكس، الشبكات، الويب، الملفات، الصلاحيات، والسجلات.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="badge">عقلية</span>
+              <span class="card-title">Expert Mindset</span>
+            </div>
+            <div class="card-body">
+              <div class="card-desc">
+                الخبير لا يعتمد على كثرة الأدوات فقط، بل على التنظيم، التوثيق، فهم السياق، وهدوء التعامل مع الأنظمة والمخرجات.
+              </div>
+              <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
+              <div class="extra">
+                إذا تريد تظهر بمظهر خبير فعلاً: رتب ملفاتك، اعمل داخل مختبر، وثّق خطواتك، وافهم لماذا تستخدم كل أداة قبل تشغيلها.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="badge">أفضل بيئة</span>
+              <span class="card-title">VM & Safe Lab</span>
+            </div>
+            <div class="card-body">
+              <div class="card-desc">
+                أفضل بداية للمبتدئ عادة تكون داخل VirtualBox أو VMware مع أجهزة افتراضية إضافية داخل شبكة معزولة.
+              </div>
+              <div class="terminal">
+                <div class="term-top">
+                  <span>lab architecture</span>
+                  <div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div>
+                </div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">Host OS
+ ├─ VirtualBox / VMware
+ │   ├─ Kali Linux VM
+ │   ├─ Practice Linux VM
+ │   └─ Windows Test VM
+ └─ Internal / NAT Network</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+              <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
+              <div class="extra">
+                العمل داخل VM يعطيك Snapshots، استرجاع سهل، وحرية أكبر في التجربة بدون تخريب جهازك الأساسي.
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">تحرير</span><span class="cmd-title">nano</span></div>
-          <div class="card-body">
-            <div class="card-desc">محرر نصوص سهل للمبتدئين</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="nano file.txt">root@kali:~# nano file.txt
-^O حفظ
-^X خروج
-^W بحث</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">سهل جداً لتحرير سريع، خاصة للمبتدئين داخل لينكس.</div>
-          </div>
+      <section id="setup" class="section">
+        <div class="section-head">
+          <h2>Setup & Lab — التثبيت وبناء المختبر</h2>
+          <span>ابنِ بيئة صح من البداية</span>
         </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">تحرير متقدم</span><span class="cmd-title">vim</span></div>
-          <div class="card-body">
-            <div class="card-desc">محرر قوي وسريع</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="vim file.txt">root@kali:~# vim file.txt
-i   إدخال
-Esc خروج من الكتابة
-:w  حفظ
-:q  خروج
-:wq حفظ وخروج</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">vim مفضل عند كثير من المحترفين بسبب سرعته وقدرته العالية.</div>
-          </div>
+        <div class="roadmap">
+          <div class="step"><h3>01</h3><p>ابدأ بـ VM إن كنت مبتدئاً، لأنه أسهل في الإدارة والاسترجاع.</p></div>
+          <div class="step"><h3>02</h3><p>اعمل شبكة داخلية معزولة للتدريب المنظم والآمن.</p></div>
+          <div class="step"><h3>03</h3><p>خذ Snapshot قبل أي تغيير كبير في النظام أو الأدوات.</p></div>
+          <div class="step"><h3>04</h3><p>رتب مجلدات المختبر: labs, notes, tools, scripts, reports, backups.</p></div>
         </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">أول/آخر</span><span class="cmd-title">head / tail</span></div>
-          <div class="card-body">
-            <div class="card-desc">أول أو آخر سطور الملف</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="tail -f log.txt">root@kali:~# head -20 file.txt
-root@kali:~# tail -10 file.txt
-root@kali:~# tail -f log.txt</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head"><span class="badge">أوامر أولية</span><span class="card-title">whoami / id / uname</span></div>
+            <div class="card-body">
+              <div class="card-desc">أوامر مهمة حتى تعرف من أنت على النظام وما هي بيئة التشغيل الحالية.</div>
+              <div class="terminal">
+                <div class="term-top"><span>identity</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">whoami
+id
+hostname
+uname -a</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
             </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">الأمر <strong>tail -f</strong> ممتاز لمراقبة السجلات لحظة بلحظة.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">تحديث</span><span class="card-title">apt update / upgrade</span></div>
+            <div class="card-body">
+              <div class="card-desc">بعد التثبيت مباشرة، حدّث الفهارس والحزم حتى تبدأ من قاعدة نظيفة.</div>
+              <div class="terminal">
+                <div class="term-top"><span>update</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">sudo apt update
+sudo apt upgrade -y</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">هيكل عمل</span><span class="card-title">Project Structure</span></div>
+            <div class="card-body">
+              <div class="card-desc">المحترف ينظم شغله من أول يوم ويخلي كل شيء بمكانه.</div>
+              <div class="terminal">
+                <div class="term-top"><span>workspace</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">mkdir -p ~/labs ~/notes ~/tools ~/scripts ~/reports ~/backups</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+              <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
+              <div class="extra">هذا التنظيم البسيط يوفر عليك فوضى كبيرة لاحقاً، خصوصاً إذا كبر المختبر والملاحظات.</div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">بحث نصي</span><span class="cmd-title">grep</span></div>
-          <div class="card-body">
-            <div class="card-desc">البحث عن نص داخل الملفات</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="grep -r pass /etc">root@kali:~# grep "root" /etc/passwd
-root@kali:~# grep -i "error" log.txt
-root@kali:~# grep -r "pass" /etc
-root@kali:~# grep -n "txt" file</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>-i</strong> يتجاهل حالة الأحرف، و<strong>-r</strong> بحث داخل المجلدات، و<strong>-n</strong> يظهر رقم السطر.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="perm" class="section">
-      <div class="section-title">
-        <h2>Permissions & Ownership — الصلاحيات والملكية</h2>
-        <span>فهم rwx والـ chmod والـ chown</span>
-      </div>
-
-      <div class="tip-box">
-        الصلاحيات في لينكس تنقسم إلى: <strong>قراءة r</strong>، <strong>كتابة w</strong>، <strong>تنفيذ x</strong> لكل من: المالك، المجموعة، الآخرون.
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>الرمز</th>
-              <th>الرقم</th>
-              <th>المعنى</th>
-              <th>مثال</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>r</td><td>4</td><td>قراءة</td><td>قراءة محتوى الملف</td></tr>
-            <tr><td>w</td><td>2</td><td>كتابة</td><td>تعديل وحذف الملف</td></tr>
-            <tr><td>x</td><td>1</td><td>تنفيذ</td><td>تشغيل السكربت</td></tr>
-            <tr><td>rwx</td><td>7</td><td>كل الصلاحيات</td><td>4+2+1</td></tr>
-            <tr><td>rw-</td><td>6</td><td>قراءة + كتابة</td><td>4+2</td></tr>
-            <tr><td>r-x</td><td>5</td><td>قراءة + تنفيذ</td><td>4+1</td></tr>
-            <tr><td>r--</td><td>4</td><td>قراءة فقط</td><td>آمن للعرض</td></tr>
-            <tr><td>---</td><td>0</td><td>بدون صلاحيات</td><td>منع كامل</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">صلاحيات</span><span class="cmd-title">chmod</span></div>
-          <div class="card-body">
-            <div class="card-desc">تغيير صلاحيات الملف</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="chmod 755 script.sh">root@kali:~# chmod 755 script.sh
-root@kali:~# chmod +x script.sh
-root@kali:~# chmod 644 file.txt
-root@kali:~# chmod -R 755 folder</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">755 تعني: المالك كل شيء، المجموعة والآخرون قراءة + تنفيذ.</div>
-          </div>
+      <section id="linux" class="section">
+        <div class="section-head">
+          <h2>Linux Basics — أساسيات لينكس</h2>
+          <span>القاعدة التي يبنى عليها كل شيء</span>
         </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">ملكية</span><span class="cmd-title">chown / chgrp</span></div>
-          <div class="card-body">
-            <div class="card-desc">تغيير مالك ومجموعة الملف</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="chown albert:users file.txt">root@kali:~# chown albert file.txt
-root@kali:~# chown albert:users file.txt
-root@kali:~# chown -R root /opt
-root@kali:~# chgrp hackers file.txt</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">يستخدم غالباً عند إدارة ملفات المستخدمين والخدمات.</div>
-          </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المجلد</th>
+                <th>المعنى</th>
+                <th>أهميته</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>/</td><td>الجذر</td><td>بداية شجرة النظام</td></tr>
+              <tr><td>/home</td><td>مجلدات المستخدمين</td><td>العمل الشخصي والمشاريع</td></tr>
+              <tr><td>/root</td><td>منزل root</td><td>حساب المدير</td></tr>
+              <tr><td>/etc</td><td>الإعدادات</td><td>تهيئة النظام والخدمات</td></tr>
+              <tr><td>/var</td><td>بيانات متغيرة</td><td>سجلات وكاش وبيانات تشغيلية</td></tr>
+              <tr><td>/tmp</td><td>ملفات مؤقتة</td><td>تجارب سريعة ومؤقتة</td></tr>
+              <tr><td>/usr</td><td>برامج ومكتبات</td><td>أدوات كثيرة مثبتة هناك</td></tr>
+              <tr><td>/opt</td><td>برامج إضافية</td><td>تثبيتات خارجية أو مستقلة</td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">افتراضي</span><span class="cmd-title">umask</span></div>
-          <div class="card-body">
-            <div class="card-desc">الصلاحيات الافتراضية للملفات الجديدة</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="umask 027">root@kali:~# umask
-0022
-root@kali:~# umask 027</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head"><span class="badge">تنقل</span><span class="card-title">pwd / ls / cd</span></div>
+            <div class="card-body">
+              <div class="card-desc">أوامر التنقل الأساسية التي يجب أن تصير طبيعية بالنسبة لك.</div>
+              <div class="terminal">
+                <div class="term-top"><span>navigation</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">pwd
+ls
+ls -la
+ls -lh
+cd /etc
+cd ..
+cd ~
+cd -</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
             </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">umask يقلل من الصلاحيات الافتراضية عند إنشاء الملفات.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">بحث</span><span class="card-title">grep / find / locate</span></div>
+            <div class="card-body">
+              <div class="card-desc">البحث داخل النظام والنصوص من أكثر المهارات فائدة مع الوقت.</div>
+              <div class="terminal">
+                <div class="term-top"><span>search</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">grep "root" /etc/passwd
+grep -R "listen" /etc
+find /home -name "*.txt"
+locate nmap</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">عرض</span><span class="card-title">cat / less / tail</span></div>
+            <div class="card-body">
+              <div class="card-desc">عرض الملفات وتتبع السجلات ومراجعة النصوص من الطرفية.</div>
+              <div class="terminal">
+                <div class="term-top"><span>view</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">cat file.txt
+cat -n file.txt
+less /var/log/syslog
+head -20 file.txt
+tail -f log.txt</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">امتياز</span><span class="cmd-title">sudo / su</span></div>
-          <div class="card-body">
-            <div class="card-desc">رفع الصلاحيات أو التحول إلى root</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="sudo -l">user@kali:~$ sudo apt update
-user@kali:~$ sudo su
-user@kali:~$ su albert
-user@kali:~$ sudo -l</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">استعمل sudo فقط عند الحاجة، ولا تعمل كـ root طول الوقت.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="users" class="section">
-      <div class="section-title">
-        <h2>Users & Groups — المستخدمون والمجموعات</h2>
-        <span>إضافة مستخدم، مجموعات، كلمات مرور، معلومات الهوية</span>
-      </div>
-
-      <div class="tip-box">
-        إدارة المستخدمين مهمة جداً في لينكس لأن الصلاحيات والأمان يعتمدون على من يملك الملف ومن يستطيع الوصول إليه.
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">مستخدم</span><span class="cmd-title">useradd / adduser</span></div>
-          <div class="card-body">
-            <div class="card-desc">إنشاء مستخدم جديد</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="adduser ali">root@kali:~# adduser ali
-root@kali:~# useradd -m ali
-root@kali:~# passwd ali</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">يفضل غالباً استخدام <strong>adduser</strong> لأنه أسهل ويجهز مجلد المنزل بشكل مباشر.</div>
-          </div>
+      <section id="files" class="section">
+        <div class="section-head">
+          <h2>Files & Permissions — الملفات والصلاحيات</h2>
+          <span>التحكم الحقيقي يبدأ هنا</span>
         </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">حذف</span><span class="cmd-title">userdel</span></div>
-          <div class="card-body">
-            <div class="card-desc">حذف مستخدم من النظام</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="userdel -r ali">root@kali:~# userdel ali
-root@kali:~# userdel -r ali</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head"><span class="badge">إنشاء</span><span class="card-title">mkdir / touch</span></div>
+            <div class="card-body">
+              <div class="card-desc">إنشاء ملفات ومجلدات بطريقة مرتبة ومرنة.</div>
+              <div class="terminal">
+                <div class="term-top"><span>create</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">mkdir project
+mkdir -p labs/week1
+touch notes.txt
+touch report.md</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
             </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>-r</strong> يحذف المستخدم مع مجلد المنزل الخاص به.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">نسخ/نقل</span><span class="card-title">cp / mv / rm</span></div>
+            <div class="card-body">
+              <div class="card-desc">نسخ ونقل وإعادة تسمية وحذف الملفات بحذر.</div>
+              <div class="terminal">
+                <div class="term-top"><span>manage</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">cp file.txt backup.txt
+cp -r project/ backup/
+mv old.txt new.txt
+rm file.txt
+rm -r folder</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">تحرير</span><span class="card-title">nano / vim</span></div>
+            <div class="card-body">
+              <div class="card-desc">تحرير الملفات النصية وملفات الإعدادات والملاحظات بسرعة.</div>
+              <div class="terminal">
+                <div class="term-top"><span>editors</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">nano file.txt
+vim file.txt
+
+Nano:
+^O save
+^X exit
+
+Vim:
+i
+Esc
+:wq</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">صلاحيات</span><span class="card-title">chmod / chown / umask</span></div>
+            <div class="card-body">
+              <div class="card-desc">فهم rwx والملكية والأذونات الافتراضية من أهم مفاتيح الاحتراف.</div>
+              <div class="terminal">
+                <div class="term-top"><span>permissions</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">chmod 755 script.sh
+chmod +x script.sh
+chmod 644 notes.txt
+chown user:user file.txt
+umask
+umask 027</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+              <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
+              <div class="extra">644 مناسب غالباً للملفات النصية، و755 شائع للسكربتات أو الملفات التنفيذية.</div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">مجموعات</span><span class="cmd-title">groupadd / usermod</span></div>
-          <div class="card-body">
-            <div class="card-desc">إدارة المجموعات وإضافة مستخدم لها</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="usermod -aG pentest ali">root@kali:~# groupadd pentest
-root@kali:~# usermod -aG pentest ali
-root@kali:~# groups ali
-root@kali:~# id ali</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>-aG</strong> تضيف المستخدم إلى المجموعة بدون حذف المجموعات القديمة.</div>
-          </div>
+      <section id="system" class="section">
+        <div class="section-head">
+          <h2>System Administration — إدارة النظام</h2>
+          <span>مراقبة، خدمات، حزم، سجلات</span>
         </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">معلومات</span><span class="cmd-title">whoami / id / who / w</span></div>
-          <div class="card-body">
-            <div class="card-desc">معرفة من أنت ومن الموجود على النظام</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="whoami">root@kali:~# whoami
-root@kali:~# id
-root@kali:~# who
-root@kali:~# w</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head"><span class="badge">عمليات</span><span class="card-title">ps / top / htop</span></div>
+            <div class="card-body">
+              <div class="card-desc">مراقبة العمليات والموارد وفهم ما الذي يستهلك الجهاز.</div>
+              <div class="terminal">
+                <div class="term-top"><span>processes</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">ps aux
+ps aux | grep ssh
+top
+htop</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
             </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra"><strong>w</strong> يعطيك معلومات أكثر عن المستخدمين الحاليين والنشاط على النظام.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">إيقاف</span><span class="card-title">kill / killall / pkill</span></div>
+            <div class="card-body">
+              <div class="card-desc">إيقاف العمليات باستخدام PID أو الاسم أو النمط.</div>
+              <div class="terminal">
+                <div class="term-top"><span>stop process</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">kill 1234
+kill -9 1234
+killall firefox
+pkill -f python</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">حزم</span><span class="card-title">apt / dpkg</span></div>
+            <div class="card-body">
+              <div class="card-desc">إدارة البرامج والتحديثات والحزم المثبتة في النظام.</div>
+              <div class="terminal">
+                <div class="term-top"><span>packages</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">sudo apt update
+sudo apt upgrade -y
+sudo apt install nmap
+sudo apt remove package-name
+apt search wireshark
+dpkg -l</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">خدمات</span><span class="card-title">systemctl</span></div>
+            <div class="card-body">
+              <div class="card-desc">إدارة الخدمات وتشغيلها وإيقافها ومعرفة حالتها.</div>
+              <div class="terminal">
+                <div class="term-top"><span>services</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">sudo systemctl status ssh
+sudo systemctl start ssh
+sudo systemctl stop ssh
+sudo systemctl restart ssh
+sudo systemctl enable ssh</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">سجلات</span><span class="card-title">journalctl / logs</span></div>
+            <div class="card-body">
+              <div class="card-desc">قراءة السجلات من أهم عادات الشخص الذي يفهم ماذا يجري فعلاً.</div>
+              <div class="terminal">
+                <div class="term-top"><span>logs</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">journalctl -xe
+journalctl -u ssh
+ls /var/log
+tail -f /var/log/syslog</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="search" class="section">
-      <div class="section-title">
-        <h2>Search — البحث</h2>
-        <span>ابحث عن ملفات، نصوص، أوامر، مواقع البرامج</span>
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">قوي</span><span class="cmd-title">find</span></div>
-          <div class="card-body">
-            <div class="card-desc">بحث متقدم عن الملفات بشروط متعددة</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="find / -name *.txt">root@kali:~# find / -name "*.txt"
-root@kali:~# find /home -user albert
-root@kali:~# find / -perm 777
-root@kali:~# find / -size +100M
-root@kali:~# find / -mtime -7
-root@kali:~# find / -type f -empty</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">من أقوى أوامر لينكس، وتقدر تركب عليه أوامر أخرى مع <strong>-exec</strong>.</div>
-          </div>
+      <section id="network" class="section">
+        <div class="section-head">
+          <h2>Networking — الشبكات</h2>
+          <span>أساس أي طريق احترافي</span>
         </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">سريع</span><span class="cmd-title">locate</span></div>
-          <div class="card-body">
-            <div class="card-desc">بحث سريع باستخدام قاعدة بيانات</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="locate passwd">root@kali:~# updatedb
-root@kali:~# locate passwd
-root@kali:~# locate -i "file"</div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head"><span class="badge">واجهات</span><span class="card-title">ip / ifconfig</span></div>
+            <div class="card-body">
+              <div class="card-desc">عرض الواجهات والعناوين والمسارات وحالة الشبكة.</div>
+              <div class="terminal">
+                <div class="term-top"><span>interfaces</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">ip a
+ip route
+ip link
+sudo ip link set eth0 up
+ifconfig</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
             </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">أسرع من find غالباً، لكنه يعتمد على قاعدة بيانات قد تحتاج تحديث.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">اختبار</span><span class="card-title">ping / traceroute / mtr</span></div>
+            <div class="card-body">
+              <div class="card-desc">اختبار الاتصال وتشخيص المسار والزمن.</div>
+              <div class="terminal">
+                <div class="term-top"><span>connectivity</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">ping -c 4 8.8.8.8
+ping -c 4 google.com
+traceroute example.com
+mtr example.com</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">منافذ</span><span class="card-title">ss / netstat</span></div>
+            <div class="card-body">
+              <div class="card-desc">معرفة الخدمات التي تستمع على المنافذ والاتصالات الحالية.</div>
+              <div class="terminal">
+                <div class="term-top"><span>ports</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">ss -tulnp
+ss -an
+ss -tulpn | grep :22
+netstat -tulnp</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="badge">DNS</span><span class="card-title">dig / nslookup</span></div>
+            <div class="card-body">
+              <div class="card-desc">فهم DNS وسجلات A وMX وTXT وغيرها.</div>
+              <div class="terminal">
+                <div class="term-top"><span>dns</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
+                <div class="term-code-wrap">
+                  <pre class="term-code">dig example.com
+dig example.com MX
+dig example.com TXT
+nslookup example.com</pre>
+                  <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">تحليل نصوص</span><span class="cmd-title">awk / sed / cut</span></div>
-          <div class="card-body">
-            <div class="card-desc">معالجة النصوص وتعديلها</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="awk '{print $1}' file.txt">root@kali:~# awk '{print $1}' file.txt
-root@kali:~# sed 's/old/new/g' file.txt
-root@kali:~# cut -d: -f1 /etc/passwd</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">هذه أوامر قوية جداً عند تحليل السجلات والملفات النصية.</div>
-          </div>
+      <section id="web" class="section">
+        <div class="section-head">
+          <h2>Web Basics — أساسيات الويب</h2>
+          <span>قبل أدوات الويب لازم تفهم الويب نفسه</span>
         </div>
 
-        <div class="card">
-          <div class="card-head"><span class="badge">مسار</span><span class="cmd-title">which / whereis</span></div>
-          <div class="card-body">
-            <div class="card-desc">المسار والأوامر المرتبطة بالبرامج</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="which nmap">root@kali:~# which nmap
-usr/bin/nmap
-
-root@kali:~# whereis python3</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">يفيد لمعرفة مكان تنفيذ البرنامج أو أين توجد ملفاته.</div>
+        <div class="glossary">
+          <div class="glossary-item">
+            <h3>HTTP Request</h3>
+            <p>الطلب الذي يرسله العميل إلى الخادم ويحتوي على Method وHeaders وأحياناً Body.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="system" class="section">
-      <div class="section-title">
-        <h2>Processes & System — العمليات وإدارة النظام</h2>
-        <span>مراقبة النظام، الذاكرة، الخدمات، الحزم</span>
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-head"><span class="badge">مراقبة</span><span class="cmd-title">ps / top / htop</span></div>
-          <div class="card-body">
-            <div class="card-desc">مراقبة العمليات الجارية</div>
-            <div class="terminal"><div class="term-top"><span>terminal</span><div class="term-dots"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span></div></div>
-              <div class="term-code" data-copy="ps aux">root@kali:~# ps aux
-root@kali:~# ps aux | grep ssh
-root@kali:~# top
-root@kali:~# htop</div>
-            </div>
-            <button class="copy-btn" onclick="copyBlock(this)">نسخ الأمر</button>
-            <button class="toggle-btn" onclick="toggleExtra(this)">إظهار التفاصيل</button>
-            <div class="extra">top و htop يظهران استهلاك المعالج والذاكرة لحظة بلحظة.</div>
+          <div class="glossary-item">
+            <h3>HTTP Response</h3>
+            <p>الاستجابة التي يعيدها الخادم وتحتوي على Status Code وHeaders والمحتوى.</p>
           </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><span class="badge
+          <div class="glossary-item">
+            <h3>Headers</h3>
+            <p>معلومات إضافية مرافقة للطلب أو الاستجابة 
